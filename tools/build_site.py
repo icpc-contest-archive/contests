@@ -706,7 +706,8 @@ def cap_time(cap: dict):
 #   place     green (it is there)   amber (there, in doubt)                  red (confirmed not there)   blue (not done yet)   grey (does not apply)
 #   address   live                  changed · blocked · unverified · empty   dead · replaced             not checked
 #   Wayback   snapshot              bad snapshot                             no snapshot · excluded      not checked           n/a
-#   archive   held                  bad copy                                 lost                        not captured          n/a
+#   archive   held                  bad copy                                 lost                        not captured          n/a · problem archive
+# Confirmed as it stands on 2026-12-02.
 # The label of a mark is the place and never changes; its colour is the answer.
 AV_CLS = {"yes": "h", "part": "l", "no": "x", "pending": "p", "na": "g"}       # .m and .chip classes
 AV_Q = {"yes": "q4", "part": "q2", "no": "qr", "pending": "ql", "na": "qx"}    # pill classes: the colours of every coverage bar

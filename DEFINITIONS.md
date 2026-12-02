@@ -180,9 +180,10 @@ chip, pill, key and filter:
 | --- | --- | --- | --- | --- | --- |
 | **address** — the address now | live | changed · blocked · unverified · empty | dead · replaced | not checked | |
 | **Wayback** — the Wayback Machine | snapshot | bad snapshot | no snapshot · excluded | not checked | n/a |
-| **archive** — our archive | held | bad copy | lost | not captured | n/a |
+| **archive** — our archive | held | bad copy | lost | not captured | n/a · problem archive |
 
-The label of a mark is the place and never changes (it is never struck through); the colour is the
+Confirmed as it stands by the ruling of 2026-12-02 (*problem archive*: a pack of problem material, kept in
+the problem archive and never captured here). The label of a mark is the place and never changes (it is never struck through); the colour is the
 answer. *blocked* = the server answered but turned our fetcher away (HTTP 401/403, a certificate it
 does not trust): the live check records `dead`, the site shows what it is, and it never counts
 toward *lost*. *unverified* = the address answers and there was nothing to compare the page with
