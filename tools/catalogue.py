@@ -282,10 +282,31 @@ def sort_sources(c: dict) -> None:
         lst.sort(key=lambda s: RANK[primary_role(s)])
 
 
+_MOVED: dict[str, str] | None = None
+
+
+def moved_hosts() -> dict[str, str]:
+    """hosts.yaml: host -> the host its site moved to (ruling of 2026-12-02). The catalogue keeps the
+    address a contest published; this is the one table the tools read the present host from
+    (archive/tools/capture_urls.py reads the same file)."""
+    global _MOVED
+    if _MOVED is None:
+        p = ROOT / "hosts.yaml"
+        _MOVED = {m["from"].lower(): m["to"].lower() for m in (yaml.safe_load(p.read_text()) or {}).get("moved") or []} if p.exists() else {}
+    return _MOVED
+
+
+def now_at(url: str) -> str | None:
+    """The address on the host its site moved to, or None when the host has not moved."""
+    m = re.match(r"(?i)^(https?://)(www\.)?([^/:?#]+)(.*)$", url)
+    to = moved_hosts().get(m.group(3).lower()) if m else None
+    return f"https://{to}{m.group(4)}" if to else None
+
+
 def normalise_source(s: dict) -> dict:
     """Canonical key order for a source mapping."""
     order = ("url", "roles", "problem", "scope", "contains", "judge", "as_of", "archived", "fetched",
-             "url_state", "url_checked", "note")
+             "held_in", "url_state", "url_checked", "note")
     out = {k: s[k] for k in order if k in s}
     for k in s:
         if k not in out:
