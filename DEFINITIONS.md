@@ -139,7 +139,9 @@ not the calendar date.
   capture queues leave it out, the site shows *problem archive* where it would show our copy, and
   what we hold of it is what the set records for the repo (`repo:`, `statement:`, `data:` …). A
   document that is only statements (a problem-set PDF, a problem's page) is not a pack and is
-  captured as before.
+  captured as before; nor is an archive of statements, with or without their example data and
+  clarifications (`rmc-2004`). Reference files handed out with a task (the application division of
+  Taiwan's NCPC) are problem material, and their archive is a pack (decision 54, 2026-12-02).
 - **Hosts that moved.** The catalogue keeps the address a contest published. When a site moves to
   another host and keeps its paths, the old addresses are not rewritten: `hosts.yaml` lists the
   move once (`from`, `to`, `seen`), and everything that fetches, judges or links an address reads
