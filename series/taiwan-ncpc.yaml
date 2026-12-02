@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_url_states.py.
+# Maintained in-repo; last bulk edit: tools/apply_packs_2026_12_02.py.
 series:
   id: taiwan-ncpc
   name: Taiwan National Collegiate Programming Contest (MOE NCPC)
@@ -241,12 +241,12 @@ contests:
     url_checked: '2026-11-23'
     note: the index of the organisers' past-problem bank. Its row for 2007 links this edition's reference
       material; the three statement files it links there are the 2005 documents (see the provenance)
-  notes: '92 teams; from icpc-history master_contests (family ruling 2026-09-04)'
   provenance:
   - 'the three statement files the organisers'' past-problem bank lists under ROC year 96 (2007) are the
     2005 documents: 96A.pdf and 96B.pdf are byte for byte 94A.pdf and 94B.pdf, and 96C.pdf has the text
     of 94C.pdf, headed 2005 (copies of 2026-11-24 compared). They are not sources of this contest; the
     reference-material archive 96C-prob.rar is its own file and stays'
+  notes: 92 teams; from icpc-history master_contests (family ruling 2026-09-04)
 - id: taiwan-ncpc-2008
   season: 2009
   name: Taiwan National Collegiate Programming Contest
@@ -522,9 +522,9 @@ contests:
     url_checked: '2026-11-24'
   problems:
     set: taiwan-ncpc-2012
-  notes: '53 teams; from icpc-history master_contests (family ruling 2026-09-04)
-    | merged duplicate-year row: Asia Kaohsiung - Taiwan National Group-B Programming Contest | merged
-    duplicate-year row: Asia Kaohsiung - Taiwan National Group-C Programming Contest'
+  notes: '53 teams; from icpc-history master_contests (family ruling 2026-09-04) | merged duplicate-year
+    row: Asia Kaohsiung - Taiwan National Group-B Programming Contest | merged duplicate-year row: Asia
+    Kaohsiung - Taiwan National Group-C Programming Contest'
 - id: taiwan-ncpc-2013
   season: 2014
   name: Asia Chia-Yi -Taiwan National Programming Contest
@@ -592,8 +592,8 @@ contests:
   provenance:
   - the NCPU contest of 2013 (CMS 1909, for private universities) was filed here until 2026-11-24; it
     is not the NCPC and is in the triage registry (ruling)
-  notes: '78 teams; from icpc-history master_contests (family ruling 2026-09-04)
-    | merged duplicate-year row: Taiwan National NCPU Programming Contest'
+  notes: '78 teams; from icpc-history master_contests (family ruling 2026-09-04) | merged duplicate-year
+    row: Taiwan National NCPU Programming Contest'
 - id: taiwan-ncpc-2014
   season: 2015
   name: Taiwan National Collegiate Programming Contest
@@ -725,8 +725,14 @@ contests:
     roles:
     - problemset
     scope: programming group, final round (程式設計組(決賽)-105)
+    contains:
+    - statement
+    - data
+    held_in: icpc-problem-archive/taiwan-ncpc-2016
     url_state: live
     url_checked: '2026-11-24'
+  problems:
+    set: taiwan-ncpc-2016
   provenance:
   - 'ran: the organisers'' past-problem bank (歷年題庫) lists the problem files of ROC year 105 (2016) — https://ncpc.ntnu.edu.tw/files.html
     (read 2026-11-25)'
@@ -811,13 +817,13 @@ contests:
     roles:
     - scoreboard
     scope: final round (決賽)
-    note: a DOMjudge scoreboard printed to PDF, headed 108 年度全國大專電腦軟體設計競賽決賽 (final round of ROC year 108)
     as_of: '20250328144332'
-    url_state: live
-    url_checked: '2026-11-24'
     archived:
     - taiwan-ncpc/taiwan-ncpc-2019/scoreboard/20250328-wayback-f0e012ea/page.pdf
     - taiwan-ncpc/taiwan-ncpc-2019/scoreboard/20261124-live-0c1920c8/page.pdf
+    url_state: live
+    url_checked: '2026-11-24'
+    note: a DOMjudge scoreboard printed to PDF, headed 108 年度全國大專電腦軟體設計競賽決賽 (final round of ROC year 108)
   - url: https://ncpc.ntnu.edu.tw/file/108/%E6%B1%BA%E8%B3%BD-108.rar
     roles:
     - problemset
@@ -908,10 +914,10 @@ contests:
     roles:
     - rankings
     scope: prize winners (得獎名單)
-    url_state: live
-    url_checked: '2026-11-24'
     archived:
     - taiwan-ncpc/taiwan-ncpc-2023/rankings/20261124-live-949dc4fc/page.pdf
+    url_state: live
+    url_checked: '2026-11-24'
   - url: https://ncpc.ntnu.edu.tw/file/112/NCPC%E6%B1%BA%E8%B3%BD%E9%A1%8C%E7%9B%AE-112.pdf
     roles:
     - problemset
@@ -944,10 +950,10 @@ contests:
     roles:
     - rankings
     scope: prize winners (得獎名單)
-    url_state: live
-    url_checked: '2026-11-24'
     archived:
     - taiwan-ncpc/taiwan-ncpc-2024/rankings/20261124-live-a5802d6c/page.pdf
+    url_state: live
+    url_checked: '2026-11-24'
   - url: https://ncpc.ntnu.edu.tw/file/113/NCPC%E6%B1%BA%E8%B3%BD%E9%A1%8C%E7%9B%AE-113.pdf
     roles:
     - problemset
@@ -978,10 +984,10 @@ contests:
     roles:
     - rankings
     scope: prize winners (得獎名單)
-    url_state: live
-    url_checked: '2026-11-24'
     archived:
     - taiwan-ncpc/taiwan-ncpc-2025/rankings/20261124-live-188bbd6b/page.pdf
+    url_state: live
+    url_checked: '2026-11-24'
   - url: https://ncpc.ntnu.edu.tw/file/114/r2-114.zip
     roles:
     - problemset
@@ -1009,20 +1015,20 @@ contests:
     roles:
     - scoreboard
     scope: final round (決賽)
-    url_state: live
-    url_checked: '2026-11-24'
     archived:
     - taiwan-ncpc/taiwan-ncpc-2026/scoreboard/20261124-live-06b9007a/ncpc2026_scoreboard_final.html
+    url_state: live
+    url_checked: '2026-11-24'
     note: a page saved from DOMjudge's jury view of the scoreboard and published by the organisers; it
       reads 'contest over' (read 2026-11-25)
   - url: https://ncpc.ntnu.edu.tw/file/115/115%E5%B9%B4%E5%BA%A6NCPC%E7%8D%8E%E5%8B%B5%E5%90%8D%E5%96%AE(%E5%AE%9A).pdf
     roles:
     - rankings
     scope: prize winners (得獎名單)
-    url_state: live
-    url_checked: '2026-11-24'
     archived:
     - taiwan-ncpc/taiwan-ncpc-2026/rankings/20261124-live-03895d95/page.pdf
+    url_state: live
+    url_checked: '2026-11-24'
   - url: https://ncpc.ntnu.edu.tw/file/115/115ncpc_%E6%B1%BA%E8%B3%BD%E9%9A%8A%E4%BC%8D%E5%90%8D%E5%96%AE.pdf
     roles:
     - teams
@@ -1033,6 +1039,10 @@ contests:
     roles:
     - problemset
     scope: final round (決賽-115)
+    contains:
+    - statement
+    - data
+    held_in: icpc-problem-archive/taiwan-ncpc-2026
     url_state: live
     url_checked: '2026-11-24'
   - url: https://ncpc.ntnu.edu.tw/index/1150810-1.html
@@ -1047,6 +1057,8 @@ contests:
     scope: 'organisers'' notice: sites and timetable of the final round'
     url_state: live
     url_checked: '2026-11-24'
+  problems:
+    set: taiwan-ncpc-2026
   provenance:
   - 'ran: the organisers'' past-problem bank (歷年題庫) lists the problem files of ROC year 115 (2026) — https://ncpc.ntnu.edu.tw/files.html
     (read 2026-11-25)'

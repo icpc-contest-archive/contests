@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: by hand, ruling of 2026-11-25 (a span of days always gives a date).
+# Maintained in-repo; last bulk edit: tools/apply_packs_2026_12_02.py.
 series:
   id: bulgaria
   name: Bulgarian Collegiate Programming Contest
@@ -11,13 +11,13 @@ contests:
   name: 2010 Bulgarian Collegiate Programming Contest
   date: '2010-10-14'
   location: Sofia; Administrative Site Location
+  cms_ids:
+  - 667
   sites:
   - location: bg-sofia
     name: Bulgaria site
     date: '2010-09-22'
   - type: administrative
-  cms_ids:
-  - 667
   parent: seerc-2010
   next: bulgaria-2011
   sources:
@@ -83,6 +83,7 @@ contests:
   - url: http://bcpc.eu/XXIV/?page=classification
     roles:
     - web
+    scope: serves the edition's home page
     as_of: '20220129035231'
     archived:
     - bulgaria/bulgaria-2012/external-standings/2026-04-15-external/content.html
@@ -92,7 +93,6 @@ contests:
     url_state: live
     url_checked: '2026-11-16'
     note: from archived capture (external-standings)
-    scope: serves the edition's home page
   - url: https://bcpc.eu/XXIV/files/ranking.pdf
     roles:
     - scoreboard
@@ -113,7 +113,11 @@ contests:
   - url: http://bcpc.eu/XXIV/files/authors.zip
     roles:
     - problemset
+    contains:
+    - data
+    - solutions
     as_of: '20201230030625'
+    held_in: icpc-problem-archive/bulgaria-2012
     url_state: live
     url_checked: '2026-11-23'
     note: found inside https://bcpc.eu/XXIV/ by the content check
