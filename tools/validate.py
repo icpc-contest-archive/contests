@@ -177,8 +177,10 @@ def main() -> int:
         parents = refs(contests[cid].get("parent"))
         return any(reaches_wf(p, seen) for p in parents if p in contests)
 
+    # `parent: null` on a contest that is not a World Finals says: looked, and no team went on (ruling of 2026-12-02)
     dangling = [cid for cid, c in contests.items()
-                if c.get("status") != "upcoming" and not reaches_wf(cid)]
+                if c.get("status") != "upcoming" and not reaches_wf(cid)
+                and not ("parent" in c and c["parent"] is None)]
     if dangling:
         warn(f"{len(dangling)} contests do not reach a WF via parents (parent unknown): "
              + ", ".join(sorted(dangling)[:8]) + (" …" if len(dangling) > 8 else ""))

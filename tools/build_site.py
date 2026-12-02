@@ -1892,7 +1892,9 @@ def contest_page(cid: str, c: dict, rel: str) -> str:
         elif unit not in ("fed_by", "views") and not (unit == "advances" and "parent" in c):
             d.append(R.row(unit, label))
     if c.get("parent") is None and "parent" in c:
-        d.append('<dt>advances to</dt><dd class="muted">' + R.U("advances", "nothing — the top of the hierarchy", "nothing") + "</dd>")
+        # null on a World Finals is the top; on any other contest it says that no team was found to go on (ruling of 2026-12-02)
+        d.append('<dt>advances to</dt><dd class="muted">' + R.U("advances", "nothing — the top of the hierarchy" if cid.startswith("wf-")
+                 else "nothing — no team of this contest is found in a later contest of the season", "nothing") + "</dd>")
     ids = c.get("cms_ids")
     if ids:
         d.append("<dt>CMS id</dt><dd>" + R.U("cms_id", ", ".join(cms_links(i) for i in ids), ",".join(str(i) for i in ids)) + "</dd>")

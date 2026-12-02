@@ -68,8 +68,10 @@ with no political boundaries until 2009, and from 2010 a result counts toward th
 in the team's home sub-region (the Asia rules of 2001 to 2019). A national contest of a country that
 hosts a regional advances to that regional. One of a country with no regional that season advances
 to the regionals its schools entered, read from the standings and marked `inferred` in its
-provenance; where none is found the parent stays empty (ruling of 2026-11-25). Naming every Asian
-regional would state the rule, not where the teams went.
+provenance. While the season's standings are not all in, the parent stays empty; when they are and
+no school of the contest is in any of them, the contest has `parent: null`: no team went on (rulings
+of 2026-11-25 and 2026-12-02; `malaysia-national-2016`). Naming every Asian regional would state the
+rule, not where the teams went.
 
 ## Naming
 
@@ -90,7 +92,8 @@ not the calendar date.
 - **Absent field = not yet researched. `null` = confirmed none.** This replaces the
   sheet-era `-` / blank / `n/a` sentinels everywhere.
 - `parent` — the contest a team advances *to* (regional → championship/WF). May be a
-  list (NAQ feeds many regionals). `wf-*` contests have `parent: null`.
+  list (NAQ feeds many regionals). `wf-*` contests have `parent: null`. On any other contest
+  `null` says that we looked and no team went on from it; absent = not yet researched.
 - `next` — the following edition. May be a list for series splits
   (`swerc-1998` → `[swerc-1999, mcerc-1999]`); merges are several contests sharing one
   `next`. **Cancelled editions are not chain members**: `awc-2019 → awc-2021`, and the
