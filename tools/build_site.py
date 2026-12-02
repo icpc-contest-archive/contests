@@ -74,8 +74,8 @@ import sys  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
 import review_units as R  # noqa: E402  (review mode: the units a reader can confirm, correct or add to)
 from resources import fmt_time, label as res_label, norm_key, unwrap, wayback_link  # noqa: E402
-from urllib.parse import quote  # noqa: E402
-from catalogue import (CMS_STANDINGS, RANK, RESULT_LADDER, archived, find_source, by_role, has_role, judge_sources,  # noqa: E402
+from urllib.parse import quote, urlsplit  # noqa: E402
+from catalogue import (CMS_STANDINGS, now_at, RANK, RESULT_LADDER, archived, find_source, by_role, has_role, judge_sources,  # noqa: E402
                        load_judges, load_locations, load_non_mainline, load_sets, location_chain, primary_role,
                        set_divisions, set_id_of, set_letters, set_of, sources)
 import coverage as CV  # noqa: E402  (the one coverage record per contest; every page reads it)
@@ -764,7 +764,9 @@ PLACE_TIP = {   # the sentence behind each word, the same wherever the word is s
     "not captured": "we hold no copy yet",
     "not checked": "nobody has looked yet",
     "n/a": "does not apply",
+    "problem archive": "a pack of problem material: its content is in the ICPC Problem Archive, not in this archive",
 }
+HELD_IN: dict = {}   # source id -> the problem-archive repo that holds its content (`held_in`: a problem pack, never captured here)
 EXTRA_HELD: dict = defaultdict(list)   # source id -> copies the resource graph files under another address
 EMPTY_STANDINGS: dict = {}   # source id -> date asked: ICPC standings pages the open API has no rows for (data/icpc-standings-empty.json)
 _CIT: dict = {}
@@ -1087,6 +1089,8 @@ def avail(url: str, cid: str | None = None, e: dict | None = None) -> dict:
     if cs:
         cur = current_copy(cs, as_of if st in ("changed", "replaced") else None)
         ours = _place("yes", "held", ts=cur["ts"] if cur["ts"] != "unknown" else None)
+    elif k in HELD_IN:
+        ours = _place("na", "problem archive", PLACE_TIP["problem archive"] + f" ({HELD_IN[k]})", ts=None)
     elif k in EMPTY_STANDINGS:
         live = _place("part", "empty", checked=when)
         ours = _place("na", "n/a", "does not apply: the page is empty, there is nothing to hold", ts=None)
@@ -2628,7 +2632,10 @@ def place_rows(url: str, a: dict) -> list[str]:
     for (key, lab, full), p in zip(AV_PLACES, (live, wb, ours)):
         if key == "live":
             what = p["tip"]   # when it was checked stays in the data (ruling of 2026-11-24: no check bookkeeping on the site)
-            link = f'<a class="ext" href="{esc(url)}">open the address</a>'
+            moved = now_at(url)   # hosts.yaml: the site moved; the catalogue keeps the address the contest published
+            if moved:
+                what += f"; the site moved, now at {urlsplit(moved).netloc}"
+            link = f'<a class="ext" href="{esc(moved or url)}">open the address</a>'
         elif key == "wb":
             what = f'snapshot of {fmt_time(p["ts"])}' if p["s"] == "yes" and p.get("ts") else p["tip"]
             link = (f'<a class="ext" href="{esc(wayback_link(url, p["ts"]))}">open the snapshot</a>' if p.get("ts") and p["s"] in ("yes", "part")
@@ -3817,6 +3824,8 @@ def build(out: Path):
                 website_of[e["contest"]] = e
     index_extra_copies(contests)
     index_docs()
+    HELD_IN.clear()
+    HELD_IN.update({lid(e["url"]): e["held_in"] for c in contests.values() for e in sources(c) if e.get("held_in")})
     EMPTY_STANDINGS.clear()
     p = ROOT / "data" / "icpc-standings-empty.json"
     if p.exists():

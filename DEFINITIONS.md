@@ -129,6 +129,21 @@ not the calendar date.
   several runs, and every capture pointer is kept. Two sources that are the same
   document at two addresses are not linked in the data (`also_at` was dropped 2026-11-14): the site
   reads it off the copies, which have the same checksum, and says so on the source page.
+- `held_in: icpc-problem-archive/<repo>` on a `problemset` or `problem` source marks a **pack of
+  problem material** (test data, solutions, packages, with or without the statements): its content
+  is kept in the problem archive, in that repo, and is never captured into the contest archive
+  (ruling of 2026-12-02). The address stays a source, with its `contains:` and its health; the
+  capture queues leave it out, the site shows *problem archive* where it would show our copy, and
+  what we hold of it is what the set records for the repo (`repo:`, `statement:`, `data:` …). A
+  document that is only statements (a problem-set PDF, a problem's page) is not a pack and is
+  captured as before.
+- **Hosts that moved.** The catalogue keeps the address a contest published. When a site moves to
+  another host and keeps its paths, the old addresses are not rewritten: `hosts.yaml` lists the
+  move once (`from`, `to`, `seen`), and everything that fetches, judges or links an address reads
+  it there: the capture tools ask the new host and do not call the forward "replaced", the console
+  scripts fetch at the new host, and a source's page opens the address on the new host and says
+  *the site moved, now at …*. An edition published on the new host has the new host as its address
+  (ruling of 2026-12-02; first entry: seerc.icpc.global → seerc.euc.icpc.global).
 - `sites` — where the contest was held: `[{location: <locations.yaml node id>, name?, date?,
   type?: administrative|online}]`, one entry per site (see *Locations*). The free-text
   `location` string stays alongside until `sites` covers every contest.

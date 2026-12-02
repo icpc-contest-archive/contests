@@ -99,6 +99,9 @@ def source_queues(contests: dict, stats: Counter) -> dict[str, list]:
             url = s["url"]
             if not url.startswith("http"):
                 continue
+            if s.get("held_in"):
+                stats["left out: problem pack held in the problem archive"] += 1
+                continue
             a = B.avail(url, cid)
             ours, live = a["ours"]["word"], a["live"]["word"]
             if ours == "held":

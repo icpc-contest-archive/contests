@@ -89,6 +89,8 @@ def main() -> int:
                     err(f"{c['id']}: source {s['url'][:80]}: `problem:` (a letter) belongs on a problem source")
                 if "contains" in s and not ({"problemset", "problem"} & set(s["roles"])):
                     err(f"{c['id']}: source {s['url'][:80]}: `contains:` belongs on a problemset or problem source")
+                if "held_in" in s and not ({"problemset", "problem"} & set(s["roles"])):
+                    err(f"{c['id']}: source {s['url'][:80]}: `held_in:` belongs on a problemset or problem source (a pack of problem material)")
                 if s.get("url_checked") and not s.get("url_state"):
                     err(f"{c['id']}: source {s['url'][:80]}: url_checked without url_state")
             for r in c.get("none") or []:
