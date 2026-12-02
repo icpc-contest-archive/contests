@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: by hand, ruling of 2026-11-25 (national contests of countries with no regional advance to the regionals their schools entered).
+# Maintained in-repo; last bulk edit: tools/bake_icpc_standings.py.
 series:
   id: myanmar-mcpc
   name: Myanmar Collegiate Programming Contest
@@ -6,6 +6,27 @@ series:
   region: Asia Pacific
   naming: season-start
 contests:
+- id: myanmar-mcpc-2016
+  season: 2017
+  name: 2016 Asia Yangon National Programming Contest
+  date: '2016-06-24'
+  cms_ids:
+  - 3221
+  parent: yangon-2016
+  next: myanmar-mcpc-2017
+  sources:
+  - url: https://icpc.global/regionals/finder/Myanmar-National-Contest-2017/standings
+    roles:
+    - standings
+    archived:
+    - myanmar-mcpc/myanmar-mcpc-2016/standings/api-20261202/standings.html
+  provenance:
+  - name and date from the ICPC CMS record 3221; 65 teams in its ICPC standings
+  - 'filed in myanmar-mcpc, inferred: Myanmar''s national contest the year before that series'' first
+    edition (CMS short name ''Myanmar-National-Contest-2017''); 15 of its 24 schools are in the ICPC standings
+    of yangon-2016'
+  - 'in the triage registry as a preliminary until 2026-12-02 (rulings: a round is a contest, and it enters
+    the catalogue when we hold something of it; the list of 2026-12-02)'
 - id: myanmar-mcpc-2017
   season: 2018
   name: 2017 Myanmar Collegiate Programming Contest
@@ -43,7 +64,7 @@ contests:
     set: myanmar-mcpc-2017
   provenance:
   - date 2017-10-26 read from https://www.ucsy.edu.mm/ucsy/pages/q-mcpc2017.pdf (data scan 2026-11-23)
-  notes: '64 teams; from icpc-history master_contests (family ruling 2026-09-04)'
+  notes: 64 teams; from icpc-history master_contests (family ruling 2026-09-04)
 - id: myanmar-mcpc-2018
   season: 2019
   name: 2018 Myanmar Collegiate Programming Contest
@@ -88,7 +109,7 @@ contests:
     url_checked: '2026-11-23'
   problems:
     set: myanmar-mcpc-2018
-  notes: '71 teams; from icpc-history master_contests (family ruling 2026-09-04)'
+  notes: 71 teams; from icpc-history master_contests (family ruling 2026-09-04)
 - id: myanmar-mcpc-2019
   season: 2020
   name: 2019 ICPC Myanmar National Collegiate Programming Contest
@@ -99,6 +120,7 @@ contests:
   sites:
   - location: mm-yangon
     name: The 2019 ICPC Myanmar National Collegiate Programming Contest
+  parent: vietnam-2019
   sources:
   - url: https://www.ucsy.edu.mm/pages/mcpc2019.jsp
     roles:
@@ -124,6 +146,5 @@ contests:
   - 'inferred: advances to vietnam-2019. The country had no regional that season; an Asian regional is
     open to teams of other countries, and schools that took part in this contest are in the ICPC standings
     of vietnam-2019 (1 team of 1 school). The match is by school, not by team (ruling 2026-11-25)'
-  notes: '85 teams; from icpc-history master_contests (family ruling 2026-09-04);
-    parent ''apc'' unresolved - unlinked'
-  parent: vietnam-2019
+  notes: 85 teams; from icpc-history master_contests (family ruling 2026-09-04); parent 'apc' unresolved
+    - unlinked
