@@ -58,8 +58,8 @@ def render(entry: dict, cid: str, cms: str, fetched: str) -> str:
            "td,th{border:1px solid #ccc;padding:2px 8px;text-align:left}th{background:#eee}"
            "td:first-child,td:nth-child(4),td:nth-child(5){text-align:right}</style></head><body>",
            f"<h1>{name}</h1>",
-           f"<p>{html.escape(entry.get('abbr') or '')} — ICPC year {entry.get('year')} — {len(rows)} teams — rendered {TODAY} "
-           f"from the icpc.global public API archive (contest id {cms}, DB fetch {fetched}).</p>",
+           # where the rows were fetched is not written on the page (ruling of 2026-12-02); the manifest keeps it
+           f"<p>{html.escape(entry.get('abbr') or '')} — ICPC year {entry.get('year')} — {len(rows)} teams</p>",
            "<table><tr>" + "".join(f"<th>{h}</th>" for _, h in used) + "</tr>"]
     for r in rows:
         out.append("<tr>" + "".join(f"<td>{html.escape(str(r.get(k))) if r.get(k) is not None else ''}</td>" for k, _ in used) + "</tr>")
@@ -153,7 +153,8 @@ def main() -> int:
                                                 "size": len(page.encode()), "content_type": "text/html; charset=utf-8"})
                         have.add(path)
                     add_archived(s, path)
-                    s.setdefault("note", f"rendered from the icpc.global API standings archive (cms {best}, {len(entry['standings'])} teams, DB fetch {fetched})")
+                    # no note on the source: where the rows were fetched is not written into the public catalogue
+                    # (ruling of 2026-12-02; the capture's manifest in the private archive keeps cms id, teams and fetch day)
                     c["sources"] = [normalise_source(x) if x is s else x for x in c["sources"]]   # key order of this one source only
                     touched[sid] = doc
                 done += 1
