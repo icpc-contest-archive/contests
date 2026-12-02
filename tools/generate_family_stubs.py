@@ -186,8 +186,8 @@ def build_stubs():
             m = re.search(r"(\d+) teams", r.get("comments") or "")
             if m:
                 teams = f"{m.group(1)} teams; "
-            e["notes"] = (f"{teams}from icpc-history master_contests "
-                          f"(family ruling 2026-09-04; src: {(r.get('source') or '')[:60]})")
+            # the inventory's own source column is not written into the note (ruling of 2026-12-02)
+            e["notes"] = f"{teams}from icpc-history master_contests (family ruling 2026-09-04)"
             entries.append(e)
         # chain next links
         for a, b in zip(entries, entries[1:]):

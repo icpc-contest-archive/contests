@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/problem_sources_for_missing_statements.py.
+# Maintained in-repo; last bulk edit: tools/apply_held_cms_ids_2026_12_02.py (tap-2011, ruling of 2026-12-02).
 series:
   id: tap
   name: Torneo Argentino de Programación
@@ -6,6 +6,27 @@ series:
   region: Latin America
   naming: season-start
 contests:
+- id: tap-2011
+  season: 2012
+  name: The 2011 Argentina Preliminary Contest
+  date: '2011-09-24'
+  cms_ids:
+  - 933
+  parent: south-america-south-2011
+  next: tap-2012
+  sources:
+  - url: https://icpc.global/regionals/finder/Argentina-Preliminary-2012/standings
+    roles:
+    - standings
+    archived:
+    - tap/tap-2011/standings/api-20261202/standings.html
+  provenance:
+  - name, date and CMS id 933 from the ICPC CMS record, which sits under the 2011 South America/South
+    regional like the Bolivian preliminary of the same day (ruling of 2026-12-02; the id had been held
+    back from the triage merge of 2026-11-24)
+  - 'inferred: that this is the first Torneo Argentino de Programación rests on the announcement of the
+    2013 tournament, which calls it the third edition (https://alejolp.blogspot.com/2013/07/3er-torneo-argentino-de-programacion.html);
+    no page we hold names the 2011 contest so'
 - id: tap-2012
   season: 2013
   name: Torneo Argentino de Programación 2012
@@ -40,7 +61,7 @@ contests:
     - tap/tap-2012/standings/api-20261123/standings.html
     note: found by the data scan 2026-11-23 (ICPC CMS standings page not cited; the 2026-11-13 fetch of
       the page holds 37 rows, 37 with problems solved)
-  notes: '37 teams; from icpc-history master_contests (family ruling 2026-09-04; src: icpc-nopii.db (contest/api_contest/site))'
+  notes: 37 teams; from icpc-history master_contests (family ruling 2026-09-04)
 - id: tap-2013
   season: 2014
   name: Torneo Argentino de Programación 2013
@@ -84,7 +105,7 @@ contests:
     as_of: '20190815041141'
     url_state: live
     url_checked: '2026-11-23'
-  notes: '55 teams; from icpc-history master_contests (family ruling 2026-09-04; src: icpc-nopii.db (contest/api_contest/site))'
+  notes: 55 teams; from icpc-history master_contests (family ruling 2026-09-04)
 - id: tap-2014
   season: 2015
   name: Torneo Argentino de Programación 2014
@@ -131,7 +152,7 @@ contests:
     url_checked: '2026-11-29'
     contains:
     - statement
-  notes: '66 teams; from icpc-history master_contests (family ruling 2026-09-04; src: icpc-nopii.db (contest/api_contest/site))'
+  notes: 66 teams; from icpc-history master_contests (family ruling 2026-09-04)
   problems:
     set: tap-2014
 - id: tap-2015
@@ -184,7 +205,7 @@ contests:
     url_state: replaced
     url_checked: '2026-11-23'
     note: added by url-hunt 2026-09-01 (round9-research)
-  notes: '87 teams; from icpc-history master_contests (family ruling 2026-09-04; src: icpc-nopii.db (contest/api_contest/site))'
+  notes: 87 teams; from icpc-history master_contests (family ruling 2026-09-04)
 - id: tap-2016
   season: 2017
   name: Torneo Argentino de Programación 2016
@@ -228,7 +249,7 @@ contests:
     url_checked: '2026-11-23'
   problems:
     set: tap-2016
-  notes: '83 teams; from icpc-history master_contests (family ruling 2026-09-04; src: icpc-nopii.db (contest/api_contest/site))'
+  notes: 83 teams; from icpc-history master_contests (family ruling 2026-09-04)
 - id: tap-2017
   season: 2018
   name: Torneo Argentino de Programación 2017
@@ -274,7 +295,7 @@ contests:
     url_checked: '2026-11-23'
   problems:
     set: tap-2017
-  notes: '79 teams; from icpc-history master_contests (family ruling 2026-09-04; src: icpc-nopii.db (contest/api_contest/site))'
+  notes: 79 teams; from icpc-history master_contests (family ruling 2026-09-04)
 - id: tap-2018
   season: 2019
   name: Torneo Argentino de Programación 2018
@@ -327,7 +348,7 @@ contests:
     url_checked: '2026-11-23'
   problems:
     set: tap-2018
-  notes: '110 teams; from icpc-history master_contests (family ruling 2026-09-04; src: icpc-nopii.db (contest/api_contest/site))'
+  notes: 110 teams; from icpc-history master_contests (family ruling 2026-09-04)
 - id: tap-2019
   season: 2020
   name: Torneo Argentino de Programación 2019
@@ -381,7 +402,7 @@ contests:
     url_checked: '2026-11-23'
   problems:
     set: tap-2019
-  notes: '115 teams; from icpc-history master_contests (family ruling 2026-09-04; src: icpc-nopii.db (contest/api_contest/site))'
+  notes: 115 teams; from icpc-history master_contests (family ruling 2026-09-04)
 - id: tap-2020
   season: 2021
   name: Torneo Argentino de Programación 2020
@@ -454,7 +475,7 @@ contests:
     url_state: live
     url_checked: '2026-11-23'
     note: found by the data scan 2026-11-23 (organisers past-editions page (aapc.org.ar))
-  notes: '55 teams; from icpc-history master_contests (family ruling 2026-09-04; src: icpc-nopii.db (contest/api_contest/site))'
+  notes: 55 teams; from icpc-history master_contests (family ruling 2026-09-04)
   problems:
     set: tap-2020
 - id: tap-2021
@@ -524,7 +545,7 @@ contests:
     url_checked: '2026-11-23'
   problems:
     set: brazil-first-phase-2021
-  notes: '43 teams; from icpc-history master_contests (family ruling 2026-09-04; src: icpc-nopii.db (contest/api_contest/site))'
+  notes: 43 teams; from icpc-history master_contests (family ruling 2026-09-04)
   provenance:
   - 'date 2021-10-30: the day of the session of the problem set it shared (brazil-first-phase-2021): the
     day of the Brazilian first phase, whose set it sat; its own documents state no day (rule of 2026-11-25,
@@ -588,7 +609,7 @@ contests:
     url_checked: '2026-11-23'
   problems:
     set: brazil-first-phase-2022
-  notes: '94 teams; from icpc-history master_contests (family ruling 2026-09-04; src: icpc-nopii.db (contest/api_contest/site))'
+  notes: 94 teams; from icpc-history master_contests (family ruling 2026-09-04)
 - id: tap-2023
   season: 2024
   name: 2023 ICPC Torneo Argentino de Programación
@@ -635,7 +656,7 @@ contests:
     - statement
     url_state: live
     url_checked: '2026-11-23'
-  notes: '123 teams; from icpc-history master_contests (family ruling 2026-09-04; src: icpc-nopii.db (contest/api_contest/site))'
+  notes: 123 teams; from icpc-history master_contests (family ruling 2026-09-04)
   problems:
     set: tap-2023
 - id: tap-2024
@@ -686,7 +707,7 @@ contests:
     - statement
     url_state: live
     url_checked: '2026-11-23'
-  notes: '168 teams; from icpc-history master_contests (family ruling 2026-09-04; src: icpc-nopii.db (contest/api_contest/site))'
+  notes: 168 teams; from icpc-history master_contests (family ruling 2026-09-04)
   problems:
     set: tap-2024
 - id: tap-2025
@@ -747,7 +768,7 @@ contests:
     url_checked: '2026-11-23'
   problems:
     set: tap-2025
-  notes: '191 teams; from icpc-history master_contests (family ruling 2026-09-04; src: icpc-nopii.db (contest/api_contest/site))'
+  notes: 191 teams; from icpc-history master_contests (family ruling 2026-09-04)
 - id: tap-2026
   season: 2027
   name: 2026 ICPC Torneo Argentino de Programación
@@ -929,4 +950,4 @@ contests:
     set: tap-2026
   provenance:
   - date read from https://aapc.org.ar/tap/ (description round 2026-11-16)
-  notes: 'from icpc-history master_contests (family ruling 2026-09-04; src: icpc-nopii.db (contest/api_contest/site))'
+  notes: from icpc-history master_contests (family ruling 2026-09-04)
