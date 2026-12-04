@@ -4,7 +4,9 @@
 Sources (an address a contest cites) that our archive has no good copy of:
   topup-pages-<day>.json      capture_urls.py: the address answers, or the Wayback Machine has a
                               snapshot (pinned when known)
-  topup-sites-<day>.json      capture_site.py: a website address. A contest with no crawl gets its
+  topup-sites-<day>.json      capture_site.py: a website address (a dated citation always at its
+                              snapshot; an undated page that several editions cite is left out unless
+                              the edition is this year's). A contest with no crawl gets its
                               normal item; a contest that has one gets an item for the missing address
                               alone, with a budget of 25 pages, once however many contests cite it
                               (capture_site.py never revisits a site it has crawled, so an address
@@ -56,6 +58,10 @@ NEEDS_BROWSER = {"qoj.ac", "codeforces.com", "drive.google.com", "docs.google.co
                  "usenetarchives.com", "www.instagram.com", "omegaup.com", "tlx.toki.id", "www.mediafire.com",
                  "ac.nowcoder.com", "pintia.cn", "www.codechef.com", "vjudge.net"}
 TOPUP_PAGES = 25   # page budget of an item for one missing address (capture_site.py >= 1.17)
+THIS_YEAR = datetime.date.today().year
+# (contest, address) pairs a site queue that is still being run already holds: not queued twice
+ALREADY_QUEUED = {(i["contest"], norm_key(unwrap(s)[0])) for f in sorted(ARCHIVE.glob("site-queue-series-sites-*.json"))
+                  for i in json.loads(f.read_text())["queue"] for s in i["seeds"]}
 
 # judges by how a problem's page is fetched, in order of preference (one page per problem)
 JUDGE_PLAIN = ("kattis", "timus", "codeforces", "hdu", "poj", "spoj", "spoj-br", "spoj-vn", "szkopul",
@@ -91,6 +97,8 @@ def pivot_of(c: dict) -> str:
 def source_queues(contests: dict, stats: Counter) -> dict[str, list]:
     q: dict[str, list] = {"pages": [], "sites": [], "curl": [], "browser": []}
     seen, crawls = set(), {}
+    cites = Counter(norm_key(unwrap(s["url"])[0]) for c in contests.values() for s in sources(c)
+                    if s["url"].startswith("http") and "web" in s["roles"])
     for c in contests.values():
         cid, pivot = c["id"], pivot_of(c)
         year = int(cid.rsplit("-", 1)[1])
@@ -142,13 +150,23 @@ def source_queues(contests: dict, stats: Counter) -> dict[str, list]:
                 if norm_key(raw) in held:
                     stats["left out: website address already a page of a crawl we hold"] += 1
                     continue
+                if (cid, norm_key(raw)) in ALREADY_QUEUED:
+                    stats["left out: queued by the series-sites queue"] += 1
+                    continue
                 if not snap and (needs_browser(url) or not answers):
                     stats["left out: website address that needs a browser"] += 1
                     continue
                 if not any_crawl:
                     new_seeds.append((url, s.get("as_of")))
                     continue
-                when = None if answers else (s.get("as_of") or snap)
+                # a dated citation is the site as it was then: always that snapshot, also when the
+                # address still answers (the page of today is another resource)
+                when = s.get("as_of") or (None if answers else snap)
+                if not s.get("as_of") and cites[norm_key(raw)] > 1 and year < THIS_YEAR:
+                    # decision 26: a page several editions cite shows an edition only at a snapshot of
+                    # its season; undated, it gets no copy (editions of this year keep today's page)
+                    stats["left out: undated page that several editions cite (waits for a pin)"] += 1
+                    continue
                 if (norm_key(raw), when) in seen:   # cited by several contests: one fetch
                     stats["left out: the same address and time queued for another contest"] += 1
                     continue
