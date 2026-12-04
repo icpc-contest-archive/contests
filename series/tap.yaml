@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_held_cms_ids_2026_12_02.py (tap-2011, ruling of 2026-12-02).
+# Maintained in-repo; last bulk edit: tools/apply_winners_2026_12_05.py.
 series:
   id: tap
   name: Torneo Argentino de Programación
@@ -190,7 +190,7 @@ contests:
     note: found by the data scan 2026-11-23 (icpc.global CMS standings, 74 rows)
   - url: https://www.dc.uba.ar/resultados-del-torneo-argentino-de-programacion-tap-2015/
     roles:
-    - rankings
+    - winners
     - problemset
     - report
     scope: champions and site winners
@@ -206,6 +206,9 @@ contests:
     url_checked: '2026-11-23'
     note: added by url-hunt 2026-09-01 (round9-research)
   notes: 87 teams; from icpc-history master_contests (family ruling 2026-09-04)
+  provenance:
+  - 'https://www.dc.uba.ar/resultados-del-torneo-argentino-de-programacion-tap-2015/: rankings -> winners
+    (champions and site winners) (ruling of 2026-12-05: winners is a role of its own)'
 - id: tap-2016
   season: 2017
   name: Torneo Argentino de Programación 2016

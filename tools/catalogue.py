@@ -32,13 +32,13 @@ from resources import norm_key  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
-ROLES = ("web", "scoreboard", "frozen_scoreboard", "standings", "rankings",
+ROLES = ("web", "scoreboard", "frozen_scoreboard", "standings", "rankings", "winners",
          "teams", "problemset", "problem", "editorial", "report")
-RESULT_ROLES = ("scoreboard", "frozen_scoreboard", "standings", "rankings")
+RESULT_ROLES = ("scoreboard", "frozen_scoreboard", "standings", "rankings", "winners")
 # The results ladder (2026-11-15): what we know of how a contest ended, best first. A contest has
 # ONE level, the highest it reaches. A frozen scoreboard is not on it: it says how things stood at
 # the freeze, not how they ended, so it is kept beside the level, not as one.
-RESULT_LADDER = ("scoreboard", "standings", "rankings", "teams")
+RESULT_LADDER = ("scoreboard", "standings", "rankings", "winners", "teams")
 # What a `problemset` or `problem` source holds (`contains:`). `package` implies statement, data
 # and solutions; `names` is the list of problem names and nothing more.
 CONTAINS = ("names", "statement", "data", "solutions", "package")

@@ -200,7 +200,7 @@ def entry(q: dict, s: dict, day: str) -> dict:
             continue
         if k in ("times", "tries") and not roles & {"scoreboard", "frozen_scoreboard"}:
             continue   # per-problem times and attempts: a scoreboard's facts only
-        if k == "teams" and not roles & {"scoreboard", "frozen_scoreboard", "standings", "rankings", "teams"}:
+        if k == "teams" and not roles & {"scoreboard", "frozen_scoreboard", "standings", "rankings", "winners", "teams"}:
             continue
         e[k] = v.strip() if isinstance(v, str) else v
     e["description"] = Lit("\n\n".join(paragraphs(s["description"])))

@@ -32,7 +32,7 @@ from catalogue import RANK, RESULT_ROLES, archived, is_cms, load_contests, sourc
 from resources import unwrap  # noqa: E402
 
 # roles captured as single pages, in archive-layout priority order
-CAPTURE_ROLES = ("scoreboard", "frozen_scoreboard", "standings", "rankings", "problemset", "problem", "editorial")
+CAPTURE_ROLES = ("scoreboard", "frozen_scoreboard", "standings", "rankings", "winners", "problemset", "problem", "editorial")
 # captured as single pages only when the address serves none of the roles above (2026-11-15): a team
 # list or a report on its own page. Kept apart so an address that also serves a role above keeps its kind.
 FALLBACK_ROLES = ("teams", "report")

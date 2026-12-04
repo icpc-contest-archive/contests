@@ -9,7 +9,7 @@ so a number means the same thing wherever it is shown (DEFINITIONS.md, Coverage)
 
 A record:
 
-    results        the level we HOLD a copy of: scoreboard > standings > rankings > teams > none
+    results        the level we HOLD a copy of: scoreboard > standings > rankings > winners > teams > none
     results_known  the level any source gives, held or not
     fetch          results_known when it is better than `results` (a copy is wanted), else ""
     frozen         "held" | "link only" | ""   a frozen scoreboard, beside the ladder, not on it
@@ -37,7 +37,7 @@ from catalogue import RESULT_LADDER, archived, by_role, set_id_of, set_letters, 
 from resources import norm_key  # noqa: E402
 
 LEVELS = RESULT_LADDER + ("none",)
-LEVEL_LABEL = {"scoreboard": "scoreboard", "standings": "standings", "rankings": "rankings", "teams": "team list", "none": "not held"}
+LEVEL_LABEL = {"scoreboard": "scoreboard", "standings": "standings", "rankings": "rankings", "winners": "winners", "teams": "team list", "none": "not held"}
 # (key, mark, plural label): the kinds of problem material. They are independent, except that a
 # complete package implies statement, data and solutions.
 COMPONENTS = (("statement", "St", "statements"), ("data", "D", "test data"), ("solutions", "So", "solutions"),

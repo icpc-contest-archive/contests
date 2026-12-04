@@ -110,7 +110,7 @@ not the calendar date.
   serves: `{url, roles: [...], as_of?, judge?, archived?, fetched?, url_state?,
   url_checked?, note?}` (see *Resources* below). Roles: `web` (the contest website; another
   address of it is a `web` source of its own), the results ladder in decreasing information order
-  `scoreboard` (full, per-problem) > `standings` (totals only) > `rankings` (order only) >
+  `scoreboard` (full, per-problem) > `standings` (totals only) > `rankings` (order only) > `winners` (the top places only) >
   `teams` (a team list), and beside it `frozen_scoreboard` (the scoreboard as it stood at the
   freeze: ancillary, not a level of the ladder — see *Coverage*),
   `problemset` (the contest's problems, in whatever form the document gives them; `contains:`
@@ -250,9 +250,14 @@ this edition, hold what its role says, and say with `scope` when it covers only 
 - `standings`: per team, rank and/or problems solved, no per-problem detail. A list that ranks the top
   places and gives the rest unranked (Honorable Mention) is complete: that is normal for ICPC
   standings, not a partial list.
-- `rankings`: teams in order, nothing more. A list of the champions or the top N counts, with `scope`
-  saying what it covers (`champions`, `top 10`). An account by somebody else (a university's
-  achievements page, a news item) counts when it gives the order.
+- `rankings`: teams in order, nothing more: at least 10 placed teams, or the whole field when fewer
+  took part. The top N for N of 10 or more counts, with `scope` (`top 10`). An account by somebody
+  else (a university's achievements page, a news item) counts when it gives the order.
+- `winners` (ruling of 2026-12-05): the champion, or the top few places (fewer than 10), with `scope`
+  (`champion`, `top 3`). A medal list of the top places is `winners`. It is a result, below
+  `rankings` on the ladder: it says who won, not how the field ended. One university's own placings
+  (a team-history page) are a `report`, not a result list; an unordered list of the teams that
+  advanced is `teams`.
 - A board that mixes outside participants (virtual, unofficial, practice) with the official teams is a
   results source only when the official teams can be told apart on the page.
 - A page that covers several contests or rounds is a source of each contest it covers, with `scope`
@@ -332,7 +337,7 @@ things (rulings of 2026-11-15). **Have always means we hold a copy** — a copy 
 document, the `ours` of a source. An address we only know is a link, never counted as held.
 
 - **Results** — one level per contest, the highest it reaches on the ladder
-  **scoreboard > standings > rankings > team list > none**. Only the highest matters. The record
+  **scoreboard > standings > rankings > winners > team list > none**. Only the highest matters. The record
   has the level we hold (`results`), the level any source gives (`results_known`), and `fetch`:
   the known level when it is better than the held one (a copy is wanted). Beside the level, not
   on the ladder: `frozen` (a frozen scoreboard, held or link only — it says how things stood at

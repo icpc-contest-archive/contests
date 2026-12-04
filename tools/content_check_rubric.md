@@ -24,7 +24,8 @@ Results, from most to least information:
 - `scoreboard`: per team AND per problem: solved or not, final state. Tries/times are usual but not needed: a grid (or a string of letters per team) that only says which problems were solved is a scoreboard; set `solved-only`.
 - `frozen_scoreboard`: the same shape, but the state at the freeze (pending cells, "frozen", last hour hidden).
 - `standings`: per team: rank and/or number solved (and maybe time), no per-problem detail. Top places ranked and the rest listed unranked (Honorable Mention) is a COMPLETE list, normal for ICPC: do not set `partial` for that.
-- `rankings`: teams in order, nothing more. A list of champions/medallists/top N counts: set `partial` and give `scope` ("champions", "top 10"). An account by somebody else (news, a university's achievements page) counts when it gives the order.
+- `rankings`: teams in order, nothing more, at least 10 placed teams (or the whole field when fewer took part). A top N with N of 10 or more counts: set `partial` and give `scope` ("top 10"). An account by somebody else (news, a university's achievements page) counts when it gives the order.
+- `winners` (ruling of 2026-12-05): the champion or the top few places (fewer than 10): set `partial` and give `scope` ("champion", "top 3"). A second-hand mention of who won counts ("won for the third year in a row" is a source of winners for the two earlier editions). One university's own placings (a team-history page) are a `report`, not winners or rankings; an unordered list of the teams that advanced is `teams`.
 Other:
 - `teams`: a list of the participating teams that is not a results page (registration list).
 - `web`: a page or site by the organisers or the host about this edition (the series' site as it stood for this edition counts; so does the old CMS's "past regionals" page of a contest, icpc.baylor.edu/past/.../Regionals/...). NOT web: a single results page (that is a results source), somebody else's news article, a social-media post, a university's general homepage, a CMS finder page.
@@ -44,6 +45,7 @@ shell, unrelated page, a different contest or year).
 - `confirm`: the roles in the pack are right.
 - `correct`: they are not; give the right `roles` (may be `[]` = it is not a source of this contest).
 - `not-the-document`: the copy is an error page, login wall, empty shell, parked domain. Say what it is.
+- A document of a SHARED problem set (ruling of 2026-12-05): when the pack says the contest's problem set is shared (`problems_known`, the source cited by several contests, a note), a problem set, problem or editorial headed with another member's name (the Northern or North-Western Russia contest, the Latin America regional, a division contest) is `confirm` when it is the set's document — the problem titles and letters match the set. Do not ask that it names this contest: that the contest sat the set is recorded on the set, not on the document. Say in the description whose name it carries.
 - `wrong-contest`: a real document, but of another contest or edition. Put what the document names in facts `contest_named`, and the catalogue id it belongs to in facts `belongs_to` when you can tell (ids are `<series>-<year>`, the series as in this contest's id).
 - `same-as`: add facts `same_as: <n>` when the copy is the same document as another source of this contest (identical content at another address).
 - `no-copy`: nothing to read.

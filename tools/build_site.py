@@ -83,7 +83,7 @@ from coverage import set_counts, set_list_state  # noqa: E402
 import site_resources  # noqa: E402
 import source_descriptions  # noqa: E402
 
-# the result roles: the ladder (scoreboard > standings > rankings > team list), then the frozen
+# the result roles: the ladder (scoreboard > standings > rankings > winners > team list), then the frozen
 # scoreboard, which is kept beside the ladder (a standings page of the ICPC CMS is filed by what it
 # holds, like any other source)
 RESULT_KINDS = RESULT_LADDER + ("frozen_scoreboard",)
@@ -401,7 +401,7 @@ def web_state(c) -> str:
 
 
 # the marks of a results cell: the ladder, best first, then the frozen scoreboard beside it
-TIERS = (("scoreboard", "S"), ("standings", "Sd"), ("rankings", "R"), ("teams", "T"), ("frozen_scoreboard", "F"))
+TIERS = (("scoreboard", "S"), ("standings", "Sd"), ("rankings", "R"), ("winners", "Wi"), ("teams", "T"), ("frozen_scoreboard", "F"))
 TIER_LABEL = CV.LEVEL_LABEL
 ROLE_LABEL = {"frozen_scoreboard": "frozen scoreboard", "teams": "team list",
               "problemset": "problem set", "web": "website",
@@ -417,7 +417,7 @@ def key_line(rel: str, *parts: str) -> str:
     bits = []
     if "results" in parts:
         bits.append('<span class="m q4">S</span> scoreboard <span class="m q3">Sd</span> standings <span class="m q2">R</span> rankings '
-                    '<span class="m q1">T</span> team list · <b>F</b> frozen scoreboard')
+                    '<span class="m q1">Wi</span> winners <span class="m q1">T</span> team list · <b>F</b> frozen scoreboard')
     if "website" in parts:
         bits.append("<b>W</b> website")
     if "results" in parts or "website" in parts:
@@ -550,7 +550,7 @@ def cap_of(e: dict) -> dict | None:
 
 
 # a held result's mark has the colour of its level on the ladder, the same as in every bar and square
-MARK_Q = {"scoreboard": "q4", "standings": "q3", "rankings": "q2", "teams": "q1", "frozen_scoreboard": "q4"}
+MARK_Q = {"scoreboard": "q4", "standings": "q3", "rankings": "q2", "winners": "q1", "teams": "q1", "frozen_scoreboard": "q4"}
 
 
 def result_marks(c: dict, rel: str) -> str:
@@ -2591,7 +2591,7 @@ def problem_index(rel: str) -> str:
 _SAME: dict = {}                     # checksum of a held copy -> source ids holding it (same_as)
 SRC_ROLES: dict = defaultdict(set)   # source id -> roles it serves anywhere in the catalogue
 SRC_SCOPE: dict = defaultdict(set)   # source id -> the part(s) of a contest it covers (`scope`), when not the whole
-ROLE_PAGES = ["web", "scoreboard", "frozen_scoreboard", "standings", "rankings", "problemset", "problem", "editorial", "teams", "report"]
+ROLE_PAGES = ["web", "scoreboard", "frozen_scoreboard", "standings", "rankings", "winners", "problemset", "problem", "editorial", "teams", "report"]
 
 
 def index_sources(contests: dict) -> None:
@@ -2612,7 +2612,10 @@ def role_link(r: str, rel: str) -> str:
 
 
 def doc_roles(d: dict) -> list[str]:
-    return sorted({r for c in d["cits"] for r in c["roles"]}, key=lambda r: RANK.get(r, 99))
+    """The roles a source serves, in the catalogue's order, except that `report` leads when the document is
+    one: it says what the document is, the others what was read from it (ruling of 2026-12-05)."""
+    rs = sorted({r for c in d["cits"] for r in c["roles"]}, key=lambda r: RANK.get(r, 99))
+    return (["report"] + [r for r in rs if r != "report"]) if "report" in rs else rs
 
 
 def doc_entries(d: dict) -> list[tuple[dict, dict]]:
@@ -3070,7 +3073,7 @@ _ST: dict = {}
 
 def facet_q(key: str) -> tuple:
     if key == "results":
-        return ("q4", "q3", "q2", "q1", "q0")
+        return ("q4", "q3", "q2", "q1", "q1", "q0")   # scoreboard, standings, rankings, winners, team list, not held
     if key == "list":
         return ("q4", "q2", "q1", "ql", "q0")
     if key in COMP_KEY:
@@ -3422,6 +3425,7 @@ WANTED = (
         ("no result held", {"results": "not held"}, "we hold no scoreboard, standings, rankings or team list"),
         ("team list only", {"results": "team list"}, "who took part, not how it ended — any result is wanted"),
         ("rankings only", {"results": "rankings"}, "the order of teams only — standings or a scoreboard wanted"),
+        ("winners only", {"results": "winners"}, "the champion or the top few places only — a full result wanted"),
         ("standings only", {"results": "standings"}, "totals per team — the per-problem scoreboard wanted"),
         ("better result known, not held", {"fetch": "any"}, "a source gives a higher level than the one we hold; a copy of it is wanted"),
         ("partial result", {"also": "partial result"}, "what we hold covers one division or the top places only"),
@@ -3676,11 +3680,11 @@ def about_page() -> str:
 ))
     status_dl = dl((
     ('<span class="pl q4">scoreboard</span>', "<b>Held.</b> The first pill is the best result we hold a copy of. A contest has one level, the highest it reaches: "
-     "<b>scoreboard</b> (every team, every problem), <b>standings</b> (totals per team), <b>rankings</b> (order only), <b>team list</b> (who took part). "
+     "<b>scoreboard</b> (every team, every problem), <b>standings</b> (totals per team), <b>rankings</b> (order only), <b>winners</b> (the champion or the top few places), <b>team list</b> (who took part). "
      "A standings page of the ICPC CMS is one of these like any other source; where it disagrees with another source, it tends to be the one that is wrong."),
     ('<span class="pl q3">standings</span> <span class="pl q2">test data: some</span> <span class="pl q1">team list</span>',
      "<b>Partly held, or a lesser result</b>: lime, amber, orange — the further from green, the less. For results these are the lower levels "
-     "(standings, rankings, team list); elsewhere amber means we hold it for some of the problems."),
+     "(standings, rankings, winners, team list); elsewhere amber means we hold it for some of the problems."),
     ('<span class="pl ql">editorial: link only</span>', "<b>Link only</b>: known at an address; we hold no copy. A problem set's page on an online judge counts as this for statements and data: "
      "what we hold of it is the online judge's list of problems, not the material. A problem's own page on an online judge, when we hold it, counts as that problem's statement."),
     ('<span class="pl q0">packages: not held</span> <span class="pl q0">names: missing</span>', "<b>Not held</b> (material) or <b>missing</b> (metadata) — a hole. Everything white is wanted."),
@@ -3697,8 +3701,8 @@ def about_page() -> str:
     (chip("upcoming", "n"), "The contest has not run yet. Nothing about its problems is published before it has."),
 ))
     marks_dl = dl((
-    ('<span class="m q4">S</span><span class="m q3">Sd</span><span class="m q2">R</span><span class="m q1">T</span><span class="m q4">F</span>',
-     "Results: <b>S</b> scoreboard, <b>Sd</b> standings, <b>R</b> rankings, <b>T</b> team list, and beside them <b>F</b> frozen scoreboard. One mark per kind that exists; "
+    ('<span class="m q4">S</span><span class="m q3">Sd</span><span class="m q2">R</span><span class="m q1">Wi</span><span class="m q1">T</span><span class="m q4">F</span>',
+     "Results: <b>S</b> scoreboard, <b>Sd</b> standings, <b>R</b> rankings, <b>Wi</b> winners, <b>T</b> team list, and beside them <b>F</b> frozen scoreboard. One mark per kind that exists; "
      "a mark we hold a copy of is filled in the colour of its level, the same colours as in every bar."),
     ('<span class="m h">W</span>', "Website."),
     ('<span class="m h">filled</span> <span class="m k">outlined</span>', "Filled: we hold a copy (green; a result in the colour of its level). Outlined blue: link only. Outlined red: lost — gone from its address, not in the Wayback Machine, and no copy here."),
@@ -3778,7 +3782,7 @@ dashed if for some. A <b>UUID</b> is the identity of a problem's package; a prob
 
 <h2 id="sources">Sources</h2>
 <p class="intro">A <b>source</b> is an address at a point in time: one document a contest points at. Its <b>type</b> says what the document is: website, scoreboard, frozen
-scoreboard, standings, rankings, problem set, problem, editorial, team list or report. It is the document that matters, not the address: addresses die and get reused, so a
+scoreboard, standings, rankings, winners, problem set, problem, editorial, team list or report. It is the document that matters, not the address: addresses die and get reused, so a
 source that is no longer at its address names the time it is meant at, as <i>address (at 2007-11-05)</i>. A page that is reused year after year is a source per year;
 each one's page links to the others.</p>
 <p class="intro">The same document can be found in up to <b>three places</b>, and every list of sources shows all three as one unit, always in this order and always under these names:</p>

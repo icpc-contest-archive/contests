@@ -56,7 +56,9 @@ Roles, verdict words, flags: exactly as in `content_check_rubric.md`, sections *
 - `confirm`: the pack's roles are right and the document is of this contest.
 - `correct`: it is of this contest but the roles are wrong; give the right `roles`.
 - `not-the-document`: an error page, login wall, empty app shell, parked domain, placeholder.
-- `wrong-contest`: a real document of another contest or edition; say which in `evidence`.
+- `wrong-contest`: a real document of another contest or edition; say which in `evidence`. Not for a
+  document of a shared problem set headed with another member's name: see the content-check rubric
+  (*A document of a SHARED problem set*), which rules.
 - `cannot-tell`: read it, still unsure; say why in `evidence`.
 - `no-copy`.
 
@@ -184,7 +186,8 @@ in 16 more. Every one came from one of these:
 - No judgments and no filler: not "comprehensive", "valuable", "detailed", "interesting",
   "provides an overview", "offers insight".
 - The site's words: a *scoreboard* shows every team against every problem; *standings* give rank
-  and number solved per team; *rankings* give the order only; a *team list* is the teams without
+  and number solved per team; *rankings* give the order only (10 places or more); *winners* name the
+  champion or the top few places; a *team list* is the teams without
   results. *Problem set*, *statement*, *editorial*, *website*.
 - Name organisations, hosts, sponsors and systems as the document gives them. Name a person only
   as the author of a report or an editorial. No other individuals: not contestants, coaches,
