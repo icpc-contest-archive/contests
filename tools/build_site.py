@@ -196,6 +196,7 @@ def page(title: str, body: str, rel: str, nav: str | None = None) -> str:
     links += R.header_link(rel)
     return f"""<!doctype html><html lang="en" data-rel="{rel}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <title>{esc(title)}{"" if title == "ICPC contest archive" else " — ICPC contest archive"}</title><link rel="icon" href="{rel}assets/favicon.svg">
 <link rel="stylesheet" href="{rel}assets/site.css"></head><body>
 <header class="site"><a class="brand" href="{rel}index.html"><span class="logo"><i></i><i></i><i></i></span>ICPC contest archive</a>
@@ -1347,6 +1348,7 @@ def site_line(s: dict, rel: str) -> str:
 # ---- problems (DEFINITIONS.md, Problems) ----
 SETS: dict = {}       # set id -> parsed problemsets/<set-id>.yaml
 JUDGES: dict = {}     # judge id -> judges.yaml entry
+LA_PROBLEMS: dict = {}  # Live Archive problem number -> {internal, titles, seen_on: [{url, as_of}]} (data/livearchive-problems.json)
 PROBLEMS: dict = {}   # problem id -> {"rows": [(set id, problem row)], "apps": [(set id, contest id, letter|None)]}
 REPLAY_LOOKUP: dict = {}  # (contest, norm_key(url)) -> baked replay path, filled by build()
 REPLAY_REPO: dict = {}    # baked replay path -> the repository of its shard, when not the first ("replay-2"; replay/tools/bake.py SHARDS)
@@ -1370,6 +1372,10 @@ def load_problem_sets():
     SETS.update(load_sets())
     JUDGES.clear()
     JUDGES.update(load_judges())
+    LA_PROBLEMS.clear()
+    lp = ROOT / "data" / "livearchive-problems.json"
+    if lp.exists():
+        LA_PROBLEMS.update(json.loads(lp.read_text()).get("problems") or {})
     PROBLEMS.clear()
     for sid, doc in SETS.items():
         for p in doc.get("problems") or []:
@@ -1538,6 +1544,33 @@ def judge_closed_chip(jid: str) -> str:
                       "this online judge has shut down; its pages survive only in Wayback snapshots")
 
 
+def closed_judge_target(j: dict) -> tuple[str | None, str]:
+    """Where a closed judge's problem link goes, and the words for it: the snapshot named by `as_of`; for a
+    Live Archive problem whose own page and statement were never archived, the snapshot of a Live Archive
+    contest page that lists it (data/livearchive-problems.json); otherwise nowhere (None). A link to the
+    Wayback Machine's search for an address it never archived only says "The Wayback Machine has not
+    archived that URL" (2026-12-04), so it is never made."""
+    if j.get("as_of"):
+        return wayback_link(j["url"], j["as_of"]), "Wayback snapshot"
+    if j["judge"] == "livearchive":
+        e = LA_PROBLEMS.get(str(j.get("id") or ""))
+        seen = sorted((x for x in (e or {}).get("seen_on") or [] if x.get("as_of")), key=lambda x: x["as_of"])
+        if seen:
+            return (wayback_link(seen[-1]["url"], seen[-1]["as_of"]),
+                    f"the problem's page was not archived; this is the Wayback snapshot of {fmt_time(seen[-1]['as_of'])} "
+                    "of the Live Archive page that lists it")
+    return None, "not archived: the Wayback Machine has no copy of the problem's page or its statement"
+
+
+def closed_judge_chip(j: dict) -> str:
+    """On a problem's page, beside a closed judge's link that is not a snapshot of the problem itself:
+    "listed only" (the link opens the contest page that lists it) or "not archived" (no link)."""
+    if (JUDGES.get(j["judge"]) or {}).get("status") != "closed" or j.get("as_of"):
+        return ""
+    href, note = closed_judge_target(j)
+    return " " + chip("listed only" if href else "not archived", "l" if href else "n", note)
+
+
 def problem_judge_links(p: dict, sep: str = " ", by_id: bool = False, tips: bool = True, rel: str | None = None) -> str:
     """A problem's online judges: each the judge's logo (or, on the judge's own page, the
     problem's id there), linking straight to the problem on the judge — the Wayback
@@ -1554,11 +1587,18 @@ def problem_judge_links(p: dict, sep: str = " ", by_id: bool = False, tips: bool
                          else judge_mark(j["judge"], "a", f' href="{esc(href)}"', tip if tips else ""))
             continue
         closed = (JUDGES.get(j["judge"]) or {}).get("status") == "closed"
-        # a closed judge's own address leads nowhere: its link opens the Wayback Machine, at the snapshot when one is named;
-        # an open judge's link goes to the problem as it is now (a snapshot time in the data is kept for the day it closes)
-        href = wayback_link(url, as_of) if closed else url
-        tip = (res_label(url, as_of, 200) if closed else res_label(url, None, 200)) + (f" — {judge_name(j['judge'])} id {j['id']}" if j.get("id") else "") \
-            + ((" (Wayback snapshot)" if as_of else " (Wayback Machine)") if closed else "")
+        # a closed judge's own address leads nowhere: its link opens the Wayback snapshot named in the data; an open
+        # judge's link goes to the problem as it is now (a snapshot time in the data is kept for the day it closes)
+        if closed:
+            href, note = closed_judge_target(j)
+            tip = res_label(url, as_of, 200) + (f" — {judge_name(j['judge'])} id {j['id']}" if j.get("id") else "") + f" ({note})"
+            if href is None:   # never archived: the id, not a link (a Wayback search for it finds nothing; 2026-12-04)
+                parts.append(f'<span class="muted" title="{esc(tip)}">{esc(j.get("id") or "not archived")}</span>' if by_id
+                             else judge_mark(j["judge"], "span", "", f"{judge_name(j['judge'])} — {tip}" if tips else ""))
+                continue
+        else:
+            href = url
+            tip = res_label(url, None, 200) + (f" — {judge_name(j['judge'])} id {j['id']}" if j.get("id") else "")
         if by_id:
             parts.append(f'<a class="ext" href="{esc(href)}"' + (f' title="{esc(tip)}"' if tips else "") + f'>{esc(j.get("id") or "open")}</a>')
         else:
@@ -2439,7 +2479,7 @@ def problem_page(pid: str, ent: dict, rel: str) -> str:
                 if j["url"] not in seen:
                     seen.add(j["url"])
                     jl.append(R.U("judge_link", problem_judge_links({"judges": [j]}, rel=rel) + (f' <span class="muted">id {esc(j["id"])}</span>' if j.get("id") else "")
-                                  + judge_closed_chip(j["judge"]) + f' <span class="small muted">· about {judge_link(j["judge"], rel)}</span>', j["url"], j["url"]))
+                                  + judge_closed_chip(j["judge"]) + closed_judge_chip(j) + f' <span class="small muted">· about {judge_link(j["judge"], rel)}</span>', j["url"], j["url"]))
         d.append("<dt>online judge</dt><dd>" + ("<br>".join(jl) if jl else '<span class="muted">none known</span>') + " " + R.slot("judge_link", "add a link") + "</dd>")
         have_row = next((r for _s, r in rows if "have" in r), None)
         hv = problem_have(have_row or p, first_doc)
