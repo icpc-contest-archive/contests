@@ -192,6 +192,17 @@ def build_one(job: tuple) -> dict:
         caps = own or (caps if len(cited) <= 1 else [])
         caps = [x for x in caps if not x.get("caveat")] or caps
         caps.sort(key=lambda x: (x.get("source") == "live", x.get("fetched") or ""), reverse=True)
+        if s.get("as_of") and caps:
+            # the source means the address as it was at `as_of`: read the copy nearest that time, as the
+            # site's source page does (build_site.current_copy), not a later live fetch (2026-12-05)
+            w = int(str(s["as_of"]).ljust(14, "0")[:14])
+
+            def _ts(x):
+                for part in x["path"].split("/"):
+                    if "-wayback-" in part or "-live-" in part:
+                        return part.split("-")[0]
+                return (x.get("fetched") or "").replace("-", "")[:8]
+            caps.sort(key=lambda x: abs(int((_ts(x) or "0").ljust(14, "0")[:14]) - w))
         copy = None
         if caps:
             copy = {"path": caps[0]["path"], "via": caps[0].get("source"), "fetched": (caps[0].get("fetched") or "")[:10],
