@@ -33,8 +33,17 @@ TEXT_MAX, ROWS_HEAD, ROWS_TAIL = 3500, 6, 3
 
 
 def body(p: Path) -> bytes:
+    """The file's bytes, undone of a transfer compression the capture kept (gzip, zstd)."""
     b = p.read_bytes()
-    return gzip.decompress(b) if b[:2] == b"\x1f\x8b" else b
+    if b[:2] == b"\x1f\x8b":
+        return gzip.decompress(b)
+    if b[:4] == b"\x28\xb5\x2f\xfd":   # zstd (2026-12-05: Luogu and other pages were stored compressed)
+        import subprocess
+        try:
+            return subprocess.run(["zstd", "-dc"], input=b, capture_output=True, check=True, timeout=60).stdout
+        except Exception:  # noqa: BLE001
+            return b
+    return b
 
 
 def decode(raw: bytes) -> tuple[str, str]:
