@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_url_states.py.
+# Maintained in-repo; last bulk edit: tools/apply_hub_sweep_2026_12_04.py.
 series:
   id: japan
   name: ICPC Asia Yokohama Regional Contest
@@ -1657,6 +1657,10 @@ contests:
     url_state: live
     url_checked: '2026-11-23'
     note: found inside https://icpc.jp/2014/ by the content check
+  - url: http://icpcsec.storage.googleapis.com/icpc2014-regional-live/public/standings.html
+    roles:
+    - scoreboard
+    note: linked from a page of the series' site; not read yet (added 2026-12-04)
   - url: https://icpc.jp/2014/regional/results/
     roles:
     - standings
@@ -2214,16 +2218,24 @@ contests:
     url_checked: '2026-11-23'
   - url: https://icpc.jp/2019/regional/commentaries-and-data-from-judges/
     roles:
-    - editorial
+    - web
     url_state: live
     url_checked: '2026-11-23'
     note: found inside https://icpc.jp/2019/regional/ by the content check
+  - url: https://fileserv.icpc.jp/regional2019/commentaries-2019.pdf
+    roles:
+    - editorial
+    note: linked from https://icpc.jp/2019/regional/commentaries-and-data-from-judges/; not read yet (added
+      2026-12-04)
   problems:
     set: japan-2019
   provenance:
   - date 2019-11-17 read from https://icpc.jp/2019/regional/ (data scan 2026-11-23)
   - 'https://icpc.jp/2019/regional/contest-documents/ is now web (was problemset): a page of contest documents
     (programme, information sheet), no problems (data scan question 1, ruling 2026-11-25)'
+  - 'https://icpc.jp/2019/regional/commentaries-and-data-from-judges/ was editorial, now web: the page
+    links the judges'' commentaries and the judge data and holds neither; the commentaries file is added
+    as a source (hub sweep 2026-12-04, decision 24)'
 - id: japan-2020
   season: 2021
   name: 2020 ICPC Asia Yokohama Regional Contest

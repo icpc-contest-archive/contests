@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: by hand, ruling of 2026-11-25 (location conflicts: the contest's own documents win).
+# Maintained in-repo; last bulk edit: tools/apply_hub_sweep_2026_12_04.py.
 series:
   id: gran-premio-mexico
   name: ICPC Gran Premio de México
@@ -106,8 +106,7 @@ contests:
     archived:
     - gran-premio-mexico/gran-premio-mexico-2015/standings/api-20261123/standings.html
     note: found by the data scan 2026-11-23 (icpc.global CMS standings, 319 rows)
-  notes: '340 teams; from icpc-history master_contests (family ruling 2026-09-04;
-    +series lineage)'
+  notes: 340 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)
 - id: gran-premio-mexico-2016
   season: 2017
   name: Gran Premio de Mexico & Centroamerica
@@ -215,8 +214,7 @@ contests:
     archived:
     - gran-premio-mexico/gran-premio-mexico-2016/standings/api-20261123/standings.html
     note: found by the data scan 2026-11-23 (icpc.global CMS standings, 508 rows)
-  notes: '620 teams; from icpc-history master_contests (family ruling 2026-09-04;
-    +series lineage)'
+  notes: 620 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)
 - id: gran-premio-mexico-2017
   season: 2018
   name: Gran Premio de Mexico & Centroamerica 2017
@@ -361,8 +359,12 @@ contests:
     archived:
     - gran-premio-mexico/gran-premio-mexico-2017/standings/api-20261123/standings.html
     note: found by the data scan 2026-11-23 (icpc.global CMS standings, 682 rows)
-  notes: '890 teams; from icpc-history master_contests (family ruling 2026-09-04;
-    +series lineage)'
+  - url: http://acm.iteso.mx/share/score_acumulado_2017_3_final_1.pdf
+    roles:
+    - standings
+    scope: cumulative
+    note: linked from a page of the series' site; not read yet (added 2026-12-04)
+  notes: 890 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)
 - id: gran-premio-mexico-2018
   season: 2019
   name: Gran Premio de Mexico 2018
@@ -506,8 +508,7 @@ contests:
     archived:
     - gran-premio-mexico/gran-premio-mexico-2018/standings/api-20261123/standings.html
     note: found by the data scan 2026-11-23 (icpc.global CMS standings, 618 rows)
-  notes: '778 teams; from icpc-history master_contests (family ruling 2026-09-04;
-    +series lineage)'
+  notes: 778 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)
 - id: gran-premio-mexico-2019
   season: 2020
   name: Gran Premio de Mexico 2019
@@ -687,7 +688,7 @@ contests:
     archived:
     - gran-premio-mexico/gran-premio-mexico-2019/standings/api-20261123/standings.html
     note: found by the data scan 2026-11-23 (icpc.global CMS standings, 381 rows)
-  notes: '1281 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)'
+  notes: 1281 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)
 - id: gran-premio-mexico-2020
   season: 2021
   name: Gran Premio de Mexico 2020
@@ -793,8 +794,7 @@ contests:
       contests that used it))
     url_state: live
     url_checked: '2026-11-23'
-  notes: '717 teams; from icpc-history master_contests (family ruling 2026-09-04;
-    +series lineage)'
+  notes: 717 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)
   provenance:
   - site Mexico, campus not known (the online site of the Universidad del Valle de México had been matched
     to Colombia's Universidad del Valle in Cali); the site's own name in the CMS says which is meant (decision
@@ -909,8 +909,7 @@ contests:
     as_of: '20230609210749'
     url_state: live
     url_checked: '2026-11-23'
-  notes: '504 teams; from icpc-history master_contests (family ruling 2026-09-04;
-    +series lineage)'
+  notes: 504 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)
   provenance:
   - site Mexico, campus not known (the online site of the Universidad del Valle de México had been matched
     to Colombia's Universidad del Valle in Cali); the site's own name in the CMS says which is meant (decision
@@ -1225,12 +1224,17 @@ contests:
     - gran-premio-mexico/gran-premio-mexico-2022/standings/api-20261123/standings.html
     note: found by the data scan 2026-11-23 (ICPC CMS standings page not cited; the 2026-11-13 fetch of
       the page holds 1058 rows, 370 with problems solved)
+  - url: https://acm.iteso.mx/share/gp2022_03_resultados_acumulados.pdf
+    roles:
+    - standings
+    scope: cumulative
+    note: linked from a page of the series' site; not read yet (added 2026-12-04)
   - url: https://omegaup.com/arena/ICPCMX2022_1er/
     roles:
     - problemset
     url_state: live
     url_checked: '2026-11-23'
-  notes: '1058 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)'
+  notes: 1058 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)
 - id: gran-premio-mexico-2023
   season: 2024
   name: 2023 ICPC Gran Premio de Mexico
@@ -1459,6 +1463,11 @@ contests:
     - gran-premio-mexico/gran-premio-mexico-2023/standings/api-20261123/standings.html
     note: found by the data scan 2026-11-23 (ICPC CMS standings page not cited; the 2026-11-13 fetch of
       the page holds 450 rows, 396 with problems solved)
+  - url: https://acm.iteso.mx/share/gp2023_0102_resultados_acumulados_04_1.pdf
+    roles:
+    - standings
+    scope: cumulative
+    note: linked from a page of the series' site; not read yet (added 2026-12-04)
   - url: https://codeforces.com/gym/104375
     roles:
     - problemset
@@ -1568,7 +1577,7 @@ contests:
     url_checked: '2026-11-23'
   problems:
     set: gran-premio-mexico-2023
-  notes: '1086 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)'
+  notes: 1086 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)
 - id: gran-premio-mexico-2024
   season: 2025
   name: 2024 ICPC Gran Premio de Mexico
@@ -1837,7 +1846,7 @@ contests:
     as_of: '20250702211707'
     url_state: live
     url_checked: '2026-11-23'
-  notes: '1258 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)'
+  notes: 1258 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)
 - id: gran-premio-mexico-2025
   season: 2026
   name: 2025 ICPC Gran Premio de Mexico
@@ -2116,7 +2125,7 @@ contests:
     url_checked: '2026-11-23'
     note: found by the data scan 2026-11-23 (Latin American shared set (first-phase booklet names the
       contests that used it))
-  notes: '1177 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)'
+  notes: 1177 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)
 - id: gran-premio-mexico-2026
   season: 2027
   name: 2026 ICPC Gran Premio de Mexico
@@ -2504,5 +2513,4 @@ contests:
     url_checked: '2026-11-23'
   problems:
     set: gran-premio-mexico-2026
-  notes: '492 teams; from icpc-history master_contests (family ruling 2026-09-04;
-    +series lineage)'
+  notes: 492 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)

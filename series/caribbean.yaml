@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/enrich_from_archive.py.
+# Maintained in-repo; last bulk edit: tools/apply_hub_sweep_2026_12_04.py.
 series:
   id: caribbean
   name: ICPC Caribbean Finals
@@ -1202,13 +1202,14 @@ contests:
     url_checked: '2026-11-16'
   - url: https://www.icpccaribe.org/icpc-caribe/podios-de-los-concursos-regionales-caribeños-del-icpc
     roles:
-    - standings
+    - rankings
     as_of: '20260116162651'
     archived:
     - caribbean/caribbean-2023/external-standings/2026-04-15-external/content.html
     url_state: dead
     url_checked: '2026-11-16'
     note: 'from archived capture (external-standings); snapshot verified at a different locator: https://www.icpccaribe.org/icpc-caribe/podios-de-los-concursos-regionales-caribe%C3%B1os-del-icpc'
+    scope: top 3 of each edition
   - url: https://icpc.global/regionals/finder/CaribFinals-2024/standings
     roles:
     - standings
@@ -1260,6 +1261,9 @@ contests:
   provenance:
   - website https://www.icpccaribe.org/ pinned to the Wayback snapshot of 2023-10-30, which shows this
     edition (read 2026-11-25; decision 26)
+  - 'https://www.icpccaribe.org/icpc-caribe/podios-de-los-concursos-regionales-caribeños-del-icpc was
+    standings, now rankings: a page of podiums for 16 editions: the first three teams of each, no full
+    standings (hub sweep 2026-12-04, decision 24)'
 - id: caribbean-2024
   season: 2025
   name: 2024 ICPC Caribbean Finals
