@@ -1001,7 +1001,7 @@ def _nearest(tss: list[str], want: str | None) -> str:
     return min(tss, key=lambda t: abs(int(str(t).ljust(14, "0")[:14]) - w))
 
 
-def current_copy(cs: list[dict], want: str | None = None) -> dict | None:
+def current_copy(cs: list[dict], want: str | None = None, prefer: set | None = None) -> dict | None:
     """The one copy that counts, of those we hold: the newest the public replay serves, else a crawled
     website, else the newest capture. `want` (a time) picks the copy nearest that time instead: used
     when the address has since changed, so that a late fetch does not stand in for the document."""
@@ -1011,10 +1011,16 @@ def current_copy(cs: list[dict], want: str | None = None) -> dict | None:
         dated = [x for x in cs if x["ts"] != "unknown"]
         if dated:
             near = _nearest([x["ts"] for x in dated], want)
-            return next(x for x in dated if x["ts"] == near)
-    order = sorted(cs, key=lambda x: (x["ts"] != "unknown", x["ts"]), reverse=True)
+            same = [x for x in dated if x["ts"] == near]
+            return next((x for x in same if _path(x) in (prefer or ())), same[0])
+    # copies of one time: the one the catalogue names (`archived`) first, such as a page's tab view (2026-12-05)
+    order = sorted(cs, key=lambda x: (x["ts"] != "unknown", x["ts"], _path(x) in (prefer or ())), reverse=True)
     return (next((x for x in order if x["kind"] == "capture" and x["cap"].get("replay")), None)
             or next((x for x in order if x["kind"] == "website"), None) or order[0])
+
+
+def _path(x: dict) -> str | None:
+    return (x.get("cap") or {}).get("path")
 
 
 def open_copy(x: dict | None) -> str:
@@ -1101,7 +1107,7 @@ def avail(url: str, cid: str | None = None, e: dict | None = None) -> dict:
     ours_junk = [p for p in probes if p.get("path") or p.get("dir")]
     cur = None
     if cs:
-        cur = current_copy(cs, as_of if st in ("changed", "replaced") else None)
+        cur = current_copy(cs, as_of if st in ("changed", "replaced") else None, set((cit or {}).get("archived") or []))
         ours = _place("yes", "held", ts=cur["ts"] if cur["ts"] != "unknown" else None)
     elif k in HELD_IN:
         ours = _place("na", "problem archive", PLACE_TIP["problem archive"] + f" ({HELD_IN[k]})", ts=None)

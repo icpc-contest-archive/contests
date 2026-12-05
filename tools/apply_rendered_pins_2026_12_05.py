@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Pin the Luogu and NowCoder contest pages to their rendered copies of 2026-12-05 (capture_browser.py
+"""Pin the Luogu and NowCoder contest pages to their rendered copies of 2026-12-05 (Luogu: the view of its
+problem-list tab, #problems) (capture_browser.py
 --screenshot: the page as the browser drew it, with a full-page picture). Idempotent."""
 import json
 import sys
@@ -15,9 +16,14 @@ def main() -> int:
     caps = {}
     for c in json.loads((ROOT.parent / "archive" / "index.json").read_text())["captures"]:
         u = c.get("url") or ""
-        if ("luogu.com.cn/contest/" in u or "nowcoder.com/acm/contest/" in u) and "#" not in u \
+        if ("luogu.com.cn/contest/" in u or "nowcoder.com/acm/contest/" in u) \
                 and str(c.get("fetched", "")).startswith("2026-12-05"):
-            caps[norm_key(u)] = c
+            k = norm_key(u)
+            old = caps.get(k)
+            # Luogu: the problem list is a tab (#problems); its view is the copy the source means
+            if old is None or ("#problems" in u and "#problems" not in old["url"]) or \
+                    (("#problems" in u) == ("#problems" in old["url"]) and c["fetched"] > old["fetched"]):
+                caps[k] = c
     series = cat.load_series()
     touched, n = set(), 0
     for sid, doc in series.items():
@@ -27,8 +33,10 @@ def main() -> int:
                 if not cap:
                     continue
                 ts = "".join(ch for ch in cap["fetched"][:19] if ch.isdigit())
-                if s.get("as_of") != ts:
+                today = [p for p in s.get("archived") or [] if "/20261205-" in p and p != cap["path"]]
+                if s.get("as_of") != ts or cap["path"] not in (s.get("archived") or []) or today:
                     s["as_of"] = ts
+                    s["archived"] = [p for p in s.get("archived") or [] if p not in today]   # one copy of the day: the one meant
                     cat.add_archived(s, cap["path"])
                     touched.add(sid)
                     n += 1
