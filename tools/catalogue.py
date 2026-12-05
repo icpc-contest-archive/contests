@@ -221,12 +221,14 @@ def best_result(c: dict) -> tuple[str, list[dict]] | None:
     return None
 
 
-def find_source(c: dict, url: str) -> dict | None:
+def find_source(c: dict, url: str, as_of: str | None = None) -> dict | None:
+    """The contest's source at `url`; with `as_of`, the one meant at that time (a contest may cite one
+    address at two times, ruling of 2026-12-05), else the first."""
     k = norm_key(url)
-    for s in sources(c):
-        if norm_key(s["url"]) == k:
-            return s
-    return None
+    hits = [s for s in sources(c) if norm_key(s["url"]) == k]
+    if as_of:
+        return next((s for s in hits if str(s.get("as_of")) == str(as_of)), None)
+    return hits[0] if hits else None
 
 
 def add_source(c: dict, url: str, role: str, **fields) -> tuple[dict, bool]:

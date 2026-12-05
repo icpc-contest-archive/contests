@@ -212,8 +212,9 @@ def write_descriptions(series_id: str, cid: str, new: list[dict], current: set) 
     dropped. Returns (written, kept from before)."""
     f = ROOT / "data" / "source-descriptions" / series_id / f"{cid}.yaml"
     old = (yaml.safe_load(f.read_text()) or {}).get("sources") or [] if f.exists() else []
-    fresh = {norm_key(e["url"]) for e in new}
-    kept = [e for e in old if norm_key(e["url"]) not in fresh and norm_key(e["url"]) in current]
+    key = lambda e: (norm_key(e["url"]), str(e.get("as_of") or ""))  # noqa: E731
+    fresh = {key(e) for e in new}
+    kept = [e for e in old if key(e) not in fresh and norm_key(e["url"]) in current]
     for e in kept:
         e["description"] = Lit(e["description"])
     doc = {"contest": cid, "sources": kept + new}
@@ -302,7 +303,10 @@ def main() -> int:
                                "confidence": s.get("confidence"), "evidence": s.get("evidence"), "disagreement": s.get("disagreement"),
                                "earlier": ({k: e.get(k) for k in ("verdict", "roles", "confidence", "evidence", "same_copy")} if e else None)})
             if v in DESCRIBED and s.get("confidence") != "low" and cat.find_source(c, q["url"]):
-                desc.setdefault(cid, []).append(entry(q, s, a.date))
+                ent = entry(q, s, a.date)
+                if q.get("as_of") and sum(1 for x in cat.sources(c) if norm_key(x["url"]) == norm_key(q["url"])) > 1:
+                    ent["as_of"] = q["as_of"]   # the contest cites this address at two times: a description per time
+                desc.setdefault(cid, []).append(ent)
                 n["described"] += 1
                 n["words"] += len(s["description"].split())
                 samples.append((cid, q, s))

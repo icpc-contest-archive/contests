@@ -2,7 +2,7 @@
 The data is data/source-descriptions/<series>/<contest>.yaml, written by
 tools/describe_apply.py; this module loads it and renders it for the source page.
 
-    load()                      {(contest id, norm_key(address)): entry}
+    load()                      {(contest id, norm_key(address)): entry}; also (.., as_of) when an entry names its time
     block(url, cits, rel, ...)  the "What it contains" section of a source page, "" when there is none
     ABOUT                       the paragraph of about.html that says how descriptions are made
 """
@@ -43,7 +43,10 @@ def load(fresh: bool = False) -> dict:
         for f in sorted(DIR.glob("*/*.yaml")):
             doc = yaml.safe_load(f.read_text()) or {}
             for e in doc.get("sources") or []:
-                _cache[(doc.get("contest") or f.stem, norm_key(e["url"]))] = e
+                key = (doc.get("contest") or f.stem, norm_key(e["url"]))
+                if e.get("as_of"):   # a contest citing the address at two times has a description per time
+                    _cache[key + (str(e["as_of"]),)] = e
+                _cache.setdefault(key, e)
     return _cache
 
 
@@ -82,7 +85,11 @@ def block(url: str, cits: list[dict], rel: str, contest_ref, help_link, site_cop
     D = load()
     seen, es = set(), []
     for c in cits:
-        e = D.get((c["contest"], norm_key(url)))
+        e = D.get((c["contest"], norm_key(url), str(c["as_of"]))) if c.get("as_of") else None
+        if e is None:   # an entry that names another time is that source's, not this one's
+            e = D.get((c["contest"], norm_key(url)))
+            if e and e.get("as_of") and str(e["as_of"]) != str(c.get("as_of")):
+                e = None
         if e and not site_copy and "/website/" in str(e.get("copy") or "") + "/":
             continue
         if e and e.get("description") and e.get("copy") not in seen:

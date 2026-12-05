@@ -80,9 +80,10 @@ def main() -> int:
             for s in c.get("sources") or []:
                 check_locator(f"{c['id']}.sources", s)
                 k = norm_key(s["url"])
-                if k in seen_addr:
-                    err(f"{c['id']}: address listed twice in sources ({s['url']}); merge the roles")
-                seen_addr[k] = s["url"]
+                if k in seen_addr and (not s.get("as_of") or str(s.get("as_of")) in seen_addr[k] or "" in seen_addr[k]):
+                    err(f"{c['id']}: address listed twice in sources ({s['url']}); merge the roles, or give each its own as_of "
+                        "(one address meant at two times is two sources, ruling of 2026-12-05)")
+                seen_addr.setdefault(k, set()).add(str(s.get("as_of") or ""))
                 if s.get("judge") and not ({"problemset", "problem"} & set(s["roles"])):
                     err(f"{c['id']}: source {s['url'][:80]}: `judge:` belongs on a problemset or problem source")
                 if "problem" in s and "problem" not in s["roles"]:
@@ -493,9 +494,9 @@ def main() -> int:
             if not e.get("url"):
                 continue
             k = norm_key(e["url"])
-            if k in seen_keys:
+            if (k, str(e.get("as_of") or "")) in seen_keys:
                 err(f"{where}: {e['url']} is described twice")
-            seen_keys.add(k)
+            seen_keys.add((k, str(e.get("as_of") or "")))
             if k not in held:
                 warn(f"{cid}: a description is filed for {e['url']}, which is no longer a source of the contest")
             cd = e.get("contest_date")

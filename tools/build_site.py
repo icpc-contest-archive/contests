@@ -478,7 +478,7 @@ def load():
 def src_href(url: str, rel: str, ts: str | None = None, cid: str | None = None) -> str | None:
     """The page of a source (source/<id>/index.html): the one `cid` means by the address when the
     address has several (one per time it is meant at); None when the address is unknown."""
-    d = doc_for(url, cid)
+    d = doc_for(url, cid, ts)
     return f"{rel}source/{d['id']}/index.html" if d else None
 
 
@@ -522,9 +522,9 @@ def lost_locators(c) -> list:
 def local_archive_about(n_sites: int, n_raw: int) -> str:
     """The About section on copies that are held and not published. The public site says what is
     held back; a local build also says how its local links work."""
-    held = (f'<h2 id="local">Copies that are not published</h2>\n<p class="intro">The result pages, team lists and reports we hold are published on the replay site. '
+    held = (f'<h2 id="local">Copies that are not published</h2>\n<p class="intro">The result pages, team lists, reports and editorials we hold are published on the replay site. '
             f'The rest of the archive is held and not published: full crawls of <b>{num(n_sites)}</b> contest websites, and our copies of problem sets, '
-            f'single problems, editorials and online judges\' pages ({num(n_raw)} contests have copies in all). '
+            f'single problems and online judges\' pages ({num(n_raw)} contests have copies in all). '
             f'A source page marks such a copy <span class="muted">not published</span>; the Wayback Machine\'s snapshot, where there is one, is linked beside it.</p>')
     if not LOCAL:
         return held
@@ -831,9 +831,17 @@ def citations(k: str) -> list[dict]:
     """The contests that cite an address, one entry each (roles merged), in catalogue order."""
     if k not in _CIT:
         out: dict = {}
-        for r in (RES.locs.get(k) or {}).get("refs") or []:
-            c = out.setdefault(r["contest"], {"contest": r["contest"], "roles": [], "fields": [], "as_of": None, "state": None,
-                                              "checked": None, "note": None, "archived": []})
+        refs = (RES.locs.get(k) or {}).get("refs") or []
+        # a contest may cite one address at two times (ruling of 2026-12-05): then each time is a citation of its own
+        times_of: dict = {}
+        for r in refs:
+            if r.get("as_of"):
+                times_of.setdefault(r["contest"], set()).add(str(r["as_of"]))
+        for r in refs:
+            two = len(times_of.get(r["contest"], ())) > 1
+            key = (r["contest"], str(r.get("as_of") or min(times_of[r["contest"]]))) if two else r["contest"]
+            c = out.setdefault(key, {"contest": r["contest"], "roles": [], "fields": [], "as_of": None, "state": None,
+                                     "checked": None, "note": None, "archived": []})
             c["roles"] += [x for x in r.get("roles") or [] if x not in c["roles"]]
             if r["field"] not in c["fields"]:
                 c["fields"].append(r["field"])
@@ -914,24 +922,24 @@ def index_docs() -> None:
             groups[(str(cits[0]["as_of"]) if cits and cits[0]["as_of"] else None)] = list(cits)
         else:
             season = lambda c: (CONTESTS.get(c["contest"]) or {}).get("season")  # noqa: E731
-            times = {c["contest"]: _cit_time(k, c) for c in cits}
+            times = {id(c): _cit_time(k, c) for c in cits}
             # times read off copies (not named by the catalogue) on one day are one visit to the page: one source
             first: dict = {}
             for c in cits:
-                t = times[c["contest"]]
+                t = times[id(c)]
                 if t and not c["as_of"] and len(t) >= 8:
                     first[t[:8]] = min(first.get(t[:8], t), t)
             for c in cits:
-                t = times[c["contest"]]
+                t = times[id(c)]
                 if t and not c["as_of"] and len(t) >= 8:
-                    times[c["contest"]] = first[t[:8]]
+                    times[id(c)] = first[t[:8]]
             of_season: dict = {}
             for named in (True, False):   # a time the catalogue names wins over one read off a copy
                 for c in cits:
-                    if bool(c["as_of"]) == named and times[c["contest"]] and season(c):
-                        of_season.setdefault(season(c), times[c["contest"]])
+                    if bool(c["as_of"]) == named and times[id(c)] and season(c):
+                        of_season.setdefault(season(c), times[id(c)])
             for c in cits:
-                t = times[c["contest"]] if c["as_of"] else of_season.get(season(c), times[c["contest"]])
+                t = times[id(c)] if c["as_of"] else of_season.get(season(c), times[id(c)])
                 groups.setdefault(t, []).append(c)
             # no time known, and the contests' checks disagree about the address: not one document — a source per season
             # (ruling of 2026-11-24; a page reused year after year, such as a files page, answered differently per season)
@@ -951,6 +959,8 @@ def index_docs() -> None:
             docs.append(d)
             for c in groups[t]:
                 DOC_FOR[(k, c["contest"])] = sid
+                if c["as_of"]:
+                    DOC_FOR[(k, c["contest"], str(c["as_of"]))] = sid
         DOCS_OF[k] = docs
         if k not in DOCS:
             DOC_ALIAS[k] = docs[-1]["id"]
@@ -963,13 +973,14 @@ def doc_when(d: dict) -> str:
     return f"season {d['season'] - 1}–{d['season']}" if d.get("season") else "as it is now"
 
 
-def doc_for(url: str, cid: str | None = None) -> dict | None:
-    """The source a contest means by an address; with no contest, the address as it is (else its latest)."""
+def doc_for(url: str, cid: str | None = None, ts: str | None = None) -> dict | None:
+    """The source a contest means by an address; with no contest, the address as it is (else its latest).
+    `ts` (the entry's as_of) picks one of two sources when the contest cites the address at two times."""
     k = lid(url)
     ds = DOCS_OF.get(k)
     if not ds:
         return None
-    return DOCS.get(DOC_FOR.get((k, cid))) or ds[-1]
+    return DOCS.get(DOC_FOR.get((k, cid, str(ts))) if ts else None) or DOCS.get(DOC_FOR.get((k, cid))) or ds[-1]
 
 
 def doc_copies(d: dict) -> list[dict]:
@@ -1052,7 +1063,7 @@ def avail(url: str, cid: str | None = None, e: dict | None = None) -> dict:
     answer for the address is the source's own (`doc_state`), the same on every page that lists it."""
     k = lid(url)
     L = RES.locs.get(k)
-    d = doc_for(url, cid)
+    d = doc_for(url, cid, (e or {}).get("as_of"))
     if not L or not d:
         return {"live": _place("pending", "not checked", checked=None), "wb": _place("pending", "not checked", ts=None),
                 "ours": _place("pending", "not captured", ts=None), "lost": False, "copies": [], "current": None, "doc": None}
@@ -2624,7 +2635,7 @@ def doc_entries(d: dict) -> list[tuple[dict, dict]]:
     out = []
     for c in d["cits"]:
         con = CONTESTS.get(c["contest"]) or next((x for x in NM if x["id"] == c["contest"]), None)
-        e = find_source(con, d["url"]) if con else None
+        e = ((find_source(con, d["url"], c["as_of"]) if c.get("as_of") else None) or find_source(con, d["url"])) if con else None
         if con and e:
             out.append((con, e))
     return out
