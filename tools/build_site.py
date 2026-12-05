@@ -541,7 +541,8 @@ def local_link(path: str, label: str = "local") -> str:
     judge's page, an editorial, a report). Only a build for the local archive server links it;
     on the public site a reader cannot open the copy, so the page says so."""
     if not LOCAL:
-        return '<span class="muted" title="We hold this copy, but it is not published on this site.">not published</span>'
+        # only on a source's own page (source/<id>/index.html); the About section says why (ruling of 2026-12-05)
+        return '<a class="muted" href="../../about.html#local" title="We hold this copy, but it is not published on this site: why">not published</a>'
     return f'<a class="local" href="{LOCAL_BASE}/{esc(path)}" title="{LOCAL_TITLE}">{label}</a>'
 
 

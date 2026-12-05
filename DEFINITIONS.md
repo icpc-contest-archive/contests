@@ -43,8 +43,8 @@ conference); else the last day of the span, or the second to last for a span of 
 A day chosen this way says so in the contest's provenance ("the contest day is not confirmed"), so
 that it can be confirmed or corrected when a source is read; `data/span-dates-2026-11-25.json` lists
 them. Local rounds held on different days are dated by the last of them. A contest that sat a shared problem
-set takes the day of the set's session (the day on the set's cover, or the day its other members
-hold) when its own documents state no day or put it a day or two off; a member whose own document
+set takes the day of the set's session (the day on the set's cover, or the day the other contests using it
+hold) when its own documents state no day or put it a day or two off; a contest using it whose own document
 names another day keeps it and is listed for a look (`data/shared-set-dates-2026-11-25.json`). Where a document names the contest day and the catalogue held another (ruling of 2026-11-26): a
 document of the contest itself wins (the statement's cover or running header, the organisers'
 schedule or report, the judge's start time read in the local time of the site); a third party's
@@ -491,7 +491,7 @@ several contests: NCPC + UKIEPC 2013, shared North American sets):
   (ruling 2026-11-15).
   `contests:` lists the contests that used the set, each with its own `letters:` map
   (letter → problem id; letters can differ between contests sharing a set);
-  `labels: [A, B, …]` on a member holds the letters alone, read off the contest's scoreboard,
+  `labels: [A, B, …]` on a contest using the set holds the letters alone, read off the contest's scoreboard,
   while the problems are not listed (a scoreboard has a column per problem, so a contest whose
   scoreboard we hold always has at least a `count` and `labels`: tools/letters_from_scoreboards.py);
   `letters: unknown` on the set says no map is known for any contest. A contest whose
@@ -518,9 +518,9 @@ several contests: NCPC + UKIEPC 2013, shared North American sets):
   (`tools/build_livearchive_map.py`); every tool that writes such a link takes the address from
   it (`tools/livearchive.py`), and `validate.py` refuses a link whose page is another problem.
 
-**Shared sets.** A set sat by several contests has an id of its own and a `name`: `latam-<year>`
+**Shared sets.** A contest *uses* a problem set; the set's `contests:` list names the contests that use it (the word is "uses", not "member": ruling of 2026-12-05). A set sat by several contests has an id of its own and a `name`: `latam-<year>`
 for the Latin America regional (every site sits the same problems; a site with no list of its own
-is a member without letters), otherwise the member series joined in alphabetical order
+uses the set without letters), otherwise the series of the contests using it joined in alphabetical order
 (`nordic-ukiepc-2013`, `scusa-seusa-2020`). The set the Northern Eurasia regionals share is the
 Northwestern Russia regional's and keeps that contest's id, `north-russia-<year>`, with no `name`
 (ruling of 2026-11-25). A problem list that turns out to be another contest's (a qualification's, an
