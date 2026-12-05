@@ -73,6 +73,7 @@ VIA_HELP = {
     "live": "fetched from the origin host by this project; time = our fetch time",
     "api-dump": "rendered from the ICPC standings API dump; time = the dump time",
     "direct": "stored directly (sheet-era import); time = the import date",
+    "usenet-mbox": "the Usenet message itself, taken from the Internet Archive's copy of the newsgroup; time = when we took it",
 }
 
 
