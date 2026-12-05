@@ -18,7 +18,7 @@ from resources import norm_key
 
 ROOT = Path(__file__).resolve().parent.parent
 DIR = ROOT / "data" / "source-descriptions"
-FIELDS = ("url", "read", "rubric", "copy", "title", "title_en", "language", "contest_date", "teams", "problems", "times", "tries",
+FIELDS = ("url", "as_of", "read", "rubric", "copy", "title", "title_en", "language", "contest_date", "teams", "problems", "times", "tries",
           "pages", "description")
 LANG_NAMES = {"en": "English", "ru": "Russian", "zh": "Chinese", "es": "Spanish", "pt": "Portuguese", "fr": "French", "de": "German",
               "ja": "Japanese", "ko": "Korean", "pl": "Polish", "uk": "Ukrainian", "it": "Italian", "nl": "Dutch", "sv": "Swedish",
