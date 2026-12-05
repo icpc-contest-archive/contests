@@ -2666,6 +2666,8 @@ def copy_format(x: dict | None) -> str:
         w = x["site"]
         n = w.get("html_pages") or w.get("pages") or 0
         return f"website, {n} pages" if n else "website"
+    if x["cap"].get("source") == "usenet-mbox":
+        return "Usenet message"     # held as the message's text, published as a page (replay/tools/bake.py)
     ct = (x["cap"].get("content_type") or "").lower()
     return next((lab for key, lab in FORMATS if key in ct), ct.split(";")[0])
 
