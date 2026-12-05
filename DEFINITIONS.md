@@ -218,7 +218,10 @@ the source; a page reused year after year is a source per year, each with its ow
 copies, and links to the others (*same address, other times*). The time of a citation is its
 `as_of`, else the Wayback snapshot its own copy was taken from, else none (the address as it is,
 which keeps the address's id; a source with a time has an id of its own, the hash of address and
-time). 170 of 11,234 addresses are several sources (2026-11-16).
+time). 170 of 11,234 addresses are several sources (2026-11-16). One contest may also cite one address at two times when
+the address served two documents for it (ruling of 2026-12-05; south-pacific-2015's results page: the
+Divisional boards in 2025, the Regional Final's table in 2026): two entries with the same `url` and
+different `as_of`, each a source of its own; a description read from one of them names its `as_of`.
 
 **What a source page says** is facts, each one a link, and no free text: its type (to the list of
 sources of that type), its contest, and for a problem set, problem or editorial the problem set
