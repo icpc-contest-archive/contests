@@ -522,9 +522,9 @@ def lost_locators(c) -> list:
 def local_archive_about(n_sites: int, n_raw: int) -> str:
     """The About section on copies that are held and not published. The public site says what is
     held back; a local build also says how its local links work."""
-    held = (f'<h2 id="local">Copies that are not published</h2>\n<p class="intro">The result pages, team lists, reports and editorials we hold are published on the replay site. '
+    held = (f'<h2 id="local">Copies that are not published</h2>\n<p class="intro">The result pages, team lists, reports, editorials and online judges\' problem lists we hold are published on the replay site. '
             f'The rest of the archive is held and not published: full crawls of <b>{num(n_sites)}</b> contest websites, and our copies of problem sets, '
-            f'single problems and online judges\' pages ({num(n_raw)} contests have copies in all). '
+            f'single problems and online judges\' problem pages ({num(n_raw)} contests have copies in all). '
             f'A source page marks such a copy <span class="muted">not published</span>; the Wayback Machine\'s snapshot, where there is one, is linked beside it.</p>')
     if not LOCAL:
         return held
