@@ -117,7 +117,8 @@ not the calendar date.
   says which: any of `names`, `statement`, `data`, `solutions`, `package`),
   `problem` (one problem; `problem: <letter>` says which, so that the source's page can link it), `report` (an account of the contest that is neither its website nor a
   results list: a news item, a press release, a history page; common for the early years, and often
-  the only proof that a contest ran; added 2026-11-14), and `editorial` (solutions explained after the contest: the jury's
+  the only proof that a contest ran; added 2026-11-14. An announcement made before the contest counts too: a call for
+  participation, an invitation, a notice of rules; ruling 2026-12-05), and `editorial` (solutions explained after the contest: the jury's
   solution slides or problem analysis, or somebody else's write-up; added 2026-11-14 — it names
   the problems by letter, so it also shows what the contest's problems were when the statements
   are lost). A role says what the document is, not where it is: a problem
