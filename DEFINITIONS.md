@@ -493,6 +493,9 @@ several contests: NCPC + UKIEPC 2013, shared North American sets):
   (*Coverage*).
   `count` is the number of *distinct* problems: a problem used in two divisions counts once
   (ruling 2026-11-15).
+  `unused:` lists problems the judges prepared that were not used in the contest (same fields
+  as a problem): they are in the statement or among the packages, and are listed but not counted
+  or lettered (ruling 2026-12-06; the problem repos have the same list, `unused-problems`).
   `contests:` lists the contests that used the set, each with its own `letters:` map
   (letter → problem id; letters can differ between contests sharing a set);
   `labels: [A, B, …]` on a contest using the set holds the letters alone, read off the contest's scoreboard,

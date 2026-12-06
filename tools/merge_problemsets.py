@@ -50,7 +50,7 @@ DAY = "2026-11-12"
 SET_HEADER = "# Problem set (DEFINITIONS.md, Problems): holdings, member contests with letter maps, problems.\n"
 HELD_KINDS = ("statement", "data", "solutions", "package")
 SET_KEYS = ("id", "name", "aliases", "repo", "count", "complete", "letters", *HELD_KINDS, "counts",
-            "contests", "problems", "provenance", "notes")
+            "contests", "problems", "unused", "provenance", "notes")
 PROB_KEYS = ("id", "uuid", "aliases", "name", "short_name", "have", "status", "judges", "notes")
 HAVE = ("statement", "data", "input_validator", "output_validator", "solutions", "package")
 
