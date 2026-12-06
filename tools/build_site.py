@@ -1019,6 +1019,31 @@ def current_copy(cs: list[dict], want: str | None = None, prefer: set | None = N
             or next((x for x in order if x["kind"] == "website"), None) or order[0])
 
 
+def _ymd(ts) -> int:
+    return int(str(ts).ljust(14, "0")[:8])
+
+
+# a file (a statement, slides) is the same document whenever it is fetched; a page is not
+FIXED_FILE = re.compile(r"\.(pdf|ps|zip|rar|gz|tgz|7z|docx?|pptx?|xlsx?|odp|odt|txt|tex)$", re.I)
+
+
+def copy_of_its_time(cs: list[dict], want: str, prefer: set | None = None) -> dict | None:
+    """The copy that counts for a source meant at a time (`as_of`): one taken within a year of that time,
+    the published one first, as current_copy picks; with none that close, the copy nearest the time.
+    Until 2026-12-06 the newest copy counted whatever its date, so a crawl taken years later stood in
+    for the document (seerc-2002 and 2003 showed acm.ro's results of 2014)."""
+    dated = [x for x in cs if x["ts"] != "unknown"]
+    near = [x for x in dated if abs(_ymd(x["ts"]) - _ymd(want)) <= 10000]
+    if near:
+        return current_copy(near, None, prefer)
+    return current_copy(cs, want if dated else None, prefer)
+
+
+def far_from_its_time(x: dict | None, want) -> bool:
+    """The copy that counts was taken more than a year from the time the source means."""
+    return bool(x and want and x["ts"] != "unknown" and abs(_ymd(x["ts"]) - _ymd(want)) > 10000)
+
+
 def _path(x: dict) -> str | None:
     return (x.get("cap") or {}).get("path")
 
@@ -1107,7 +1132,10 @@ def avail(url: str, cid: str | None = None, e: dict | None = None) -> dict:
     ours_junk = [p for p in probes if p.get("path") or p.get("dir")]
     cur = None
     if cs:
-        cur = current_copy(cs, as_of if st in ("changed", "replaced") else None, set((cit or {}).get("archived") or []))
+        prefer = set((cit or {}).get("archived") or [])
+        cur = (current_copy(cs, as_of, prefer) if st in ("changed", "replaced")
+               else copy_of_its_time(cs, as_of, prefer) if as_of and not FIXED_FILE.search(urlsplit(url).path)
+               else current_copy(cs, None, prefer))
         ours = _place("yes", "held", ts=cur["ts"] if cur["ts"] != "unknown" else None)
     elif k in HELD_IN:
         ours = _place("na", "problem archive", PLACE_TIP["problem archive"] + f" ({HELD_IN[k]})", ts=None)
