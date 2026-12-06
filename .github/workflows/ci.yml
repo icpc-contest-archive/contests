@@ -37,6 +37,10 @@ jobs:
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     needs: build-site
+    # pushes come one commit at a time: one deployment at a time, the newest waiting one last
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     environment:
       name: github-pages
