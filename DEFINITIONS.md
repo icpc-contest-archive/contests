@@ -722,8 +722,8 @@ archive either way.
 The anonymous accounts used for fetching are listed in `data/anonymous-accounts.json` (QOJ, Codeforces,
 SPOJ). The bake (`replay/tools/bake.py`) publishes a page fetched in a browser when it shows no account,
 or only one of those; a page that shows any other account, or one the bake cannot name, is not
-published. The session tokens such a page carries (sign-out links, form tokens) are replaced by
-`redacted` in the published copy; the archived copy is left as fetched. What else is left out is set by
+published. Session tokens (in sign-out links and forms) are replaced by `redacted` in every published
+page, whoever's session they were; the archived copy is left as fetched. What else is left out is set by
 kind: problem pages (statements) and problem sets stay private (rulings of 2026-11-02 and 2026-12-06).
 
 ## Review mode
