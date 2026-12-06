@@ -20,10 +20,13 @@ import catalogue as cat  # noqa: E402
 from content_check_pack import norm_key  # noqa: E402
 
 TOOL = "apply_crawl_results_2026_12_05.py"
-PUBLIC = ("scoreboard", "frozen_scoreboard", "standings", "rankings", "winners", "teams", "report")
+PUBLIC = ("scoreboard", "frozen_scoreboard", "standings", "rankings", "winners", "teams", "report", "editorial")  # editorials: 2026-12-06
 ARTIFACT = {"scoreboard": "scoreboard", "frozen_scoreboard": "scoreboard", "standings": "standings",
-            "rankings": "standings", "winners": "standings", "teams": "teams", "report": "report"}
+            "rankings": "standings", "winners": "standings", "teams": "teams", "report": "report", "editorial": "editorial"}
 EXT = {"text/html": "html", "application/pdf": "pdf", "text/plain": "txt", "application/vnd.ms-excel": "xls"}
+
+
+ALSO: set = set()
 
 
 def ts_of(x):
@@ -32,6 +35,9 @@ def ts_of(x):
 
 def main() -> int:
     write = "--write" in sys.argv
+    global ALSO
+    if "--also" in sys.argv:   # a JSON list of [contest, url]: sources whose only copy of their own time is in a crawl
+        ALSO = {(cid, norm_key(u)) for cid, u in json.loads(Path(sys.argv[sys.argv.index("--also") + 1]).read_text())}
     res = {norm_key(L["url"]): L for L in json.loads((ROOT / "data" / "resources.json").read_text())["locators"].values()}
     pages: dict = {}
     for e in json.loads((ROOT / "data" / "website-index.json").read_text())["sites"]:
@@ -54,7 +60,9 @@ def main() -> int:
                     continue
                 L = res.get(norm_key(s["url"])) or {}
                 caps = [x for r in (L.get("resources") or {}).values() for x in r.get("captures") or []]
-                if any(not x.get("caveat") for x in caps):
+                # a good capture of the address counts, unless it is another contest's (another time of a
+                # page that changed; build_site picks a contest's copy by its season): --also lists those
+                if any(not x.get("caveat") for x in caps) and (c["id"], norm_key(s["url"])) not in ALSO:
                     continue
                 cands = pages.get(norm_key(s["url"])) or []
                 if not cands:
@@ -70,6 +78,9 @@ def main() -> int:
                 if urlsplit(u).path in ("", "/"):
                     skipped.append((c["id"], s["url"], "a site's front page: which edition it shows depends on the day"))
                     continue
+                if s.get("as_of") and abs(when - int(str(s["as_of"])[:4])) > 1:
+                    skipped.append((c["id"], s["url"], f"the crawl's copy is from {when}; the source means {str(s['as_of'])[:4]}"))
+                    continue
                 if y and when < y and not s.get("as_of"):
                     skipped.append((c["id"], s["url"], f"the crawl's copy is from {when}, before the contest"))
                     continue
@@ -82,6 +93,15 @@ def main() -> int:
                 day = wts[:8] if wts else e["fetched"][:10].replace("-", "")
                 rel = f"{c['id'].rsplit('-', 1)[0]}/{c['id']}/{art}/{day}-{'wayback' if wts else 'live'}-{h8}"
                 fname = f"page.{ext}"
+                old = ARCH / rel / "manifest.json"
+                if old.exists():
+                    # this very snapshot is captured already: its file name is the manifest's, and a copy
+                    # marked as not the document stays unpublished, whichever folder it came from (2026-12-06)
+                    om = json.loads(old.read_text())
+                    if om.get("content_caveat"):
+                        skipped.append((c["id"], s["url"], "our copy of that snapshot is marked: " + om["content_caveat"][:90]))
+                        continue
+                    fname = om.get("content_file") or fname
                 rows.append((c["id"], s["url"], roles, e["dir"], rel))
                 if not write:
                     continue
