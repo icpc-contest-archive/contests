@@ -724,7 +724,10 @@ SPOJ). The bake (`replay/tools/bake.py`) publishes a page fetched in a browser w
 or only one of those; a page that shows any other account, or one the bake cannot name, is not
 published. Session tokens (in sign-out links and forms) are replaced by `redacted` in every published
 page, whoever's session they were; the archived copy is left as fetched. What else is left out is set by
-kind: problem pages (statements) and problem sets stay private (rulings of 2026-11-02 and 2026-12-06).
+kind: problem pages (statements) and problem sets stay private (rulings of 2026-11-02 and 2026-12-06),
+except a page that only lists a contest's problems: an online judge's list, or a problem-set page whose
+source `contains: [names]` (such as an archive's index page of a set), which is published like a result
+(`tools/publish_by_role.py`, 2026-12-06).
 
 ## Review mode
 
