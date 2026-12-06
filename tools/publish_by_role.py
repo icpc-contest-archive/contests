@@ -70,7 +70,7 @@ def main() -> int:
         elif cap.get("artifact") == "problemset" and norm_key(cap.get("url") or "") in names:
             out.append({"path": cap["path"], "artifact": cap["artifact"], "roles": ["problemset"], "names_list": True})
     (ROOT / "data" / "publish-by-role.json").write_text(json.dumps({"captures": out}, indent=1) + "\n")
-    print(f"{len(out)} captures to publish whatever their folder: {sum(1 for x in out if not x.get("judge_list") and not x.get("names_list"))} results, "
+    print(f"{len(out)} captures to publish whatever their folder: {sum(1 for x in out if not x.get('judge_list') and not x.get('names_list'))} results, "
           f"reports or team lists, {sum(1 for x in out if x.get('judge_list'))} judges' problem lists, "
           f"{sum(1 for x in out if x.get('names_list'))} problem-set pages that list names -> data/publish-by-role.json")
     return 0
