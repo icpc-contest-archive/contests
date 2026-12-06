@@ -58,7 +58,8 @@ def kattis_empty(text: str) -> bool:
 
 def shell(url: str, text: str) -> bool:
     if "onlinejudge.u-aizu.ac.jp/challenges/sources/" in url:
-        return not re.search(r"description\.jsp\?id=\d+|/problems/\d+", text)
+        return "RESOURCE_NOT_EXIST_ERROR" in text or not re.search(
+            r"description\.jsp\?id=\d+|/problems/\d+|/challenges/sources/ICPC/Regional/\d+", text)
     if re.match(r"https?://www\.codechef\.com/[A-Z0-9]+/?$", url):
         return not re.search(r"/problems/[A-Z0-9_]+", text)
     return False
