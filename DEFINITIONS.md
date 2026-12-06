@@ -711,6 +711,21 @@ address with its branch, not `HEAD`.
    (never just "judge" in a label or heading), CMS id, type (of a source), address · Wayback ·
    archive (the three places).
 
+### What is published (ruling of 2026-12-06)
+
+Only public data is published. Data is public when anyone can see it without anyone's permission:
+signed out, or signed in to an **anonymous account**, one that anyone can create for free and at once
+and that says nothing about a person. Data that needs a membership, an approved registration, payment
+or a personal account is not public. A Codeforces group anyone can join is public. Copies stay in the
+archive either way.
+
+The anonymous accounts used for fetching are listed in `data/anonymous-accounts.json` (QOJ, Codeforces,
+SPOJ). The bake (`replay/tools/bake.py`) publishes a page fetched in a browser when it shows no account,
+or only one of those; a page that shows any other account, or one the bake cannot name, is not
+published. The session tokens such a page carries (sign-out links, form tokens) are replaced by
+`redacted` in the published copy; the archived copy is left as fetched. What else is left out is set by
+kind: problem pages (statements) and problem sets stay private (rulings of 2026-11-02 and 2026-12-06).
+
 ## Review mode
 
 Review mode lets a reader confirm, correct and add to what the catalogue says, on the page that says it. It has three parts.
