@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_rounds_2026_12_09.py.
+# Maintained in-repo; last bulk edit: tools/apply_urals_rounds_2026_12_09.py.
 series:
   id: urals-round-1
   name: ICPC Ural Regional Contest, Round 1
@@ -6,6 +6,39 @@ series:
   region: Northern Eurasia
   naming: season-start
 contests:
+- id: urals-round-1-2002
+  season: 2003
+  name: 2002 Eastern Subregional Contest, Round 1
+  date: '2002-04-24'
+  location: South Ural State University
+  cms_ids: []
+  parent: urals-2002
+  sources:
+  - url: https://sp.urfu.ru/chu/2002/results1.html
+    roles:
+    - scoreboard
+    scope: Round 1
+    note: found by the data scan 2026-11-23 (live page; a copy is held in the website crawl of urals-2002)
+    url_state: live
+    url_checked: '2026-11-23'
+    archived:
+    - urals/urals-2002/scoreboard/20261123-live-6e966c1b/results1.html
+  - url: https://sp.urfu.ru/chu/2002/problems1.pdf
+    roles:
+    - problemset
+    scope: round 1
+    note: the round's problems, linked from the championship's page (ruling of 2026-12-08)
+    as_of: '20211207212202'
+    url_state: live
+    url_checked: '2026-12-09'
+    contains:
+    - statement
+  problems:
+    set: urals-round-1-2002
+  provenance:
+  - 'round 1 of urals-2002, which keeps the overall ranking; the sources about this round moved here from
+    urals-2002 (ruling of 2026-12-09: rounds with different problems are separate contests)'
+  next: urals-round-1-2003
 - id: urals-round-1-2003
   season: 2004
   name: 2003 Eastern Subregional Contest, Round 1
@@ -59,3 +92,33 @@ contests:
   provenance:
   - 'round 1 of urals-2003, which keeps the overall ranking; the sources about this round moved here from
     urals-2003 (ruling of 2026-12-09: rounds with different problems are separate contests)'
+  next: urals-round-1-2004
+- id: urals-round-1-2004
+  season: 2005
+  name: 2004 Eastern Subregional Contest, Round 1
+  cms_ids: []
+  parent: urals-2004
+  sources:
+  - url: http://neerc.ifmo.ru/archive/2004/ural/standings-day1.html
+    roles:
+    - scoreboard
+    scope: day 1
+    note: standings page inside the NEERC archive crawl; not read yet (ruling of 2026-12-05)
+    as_of: '20250113223426'
+    archived:
+    - urals/urals-2004/scoreboard/20250113-wayback-9f1d660e/standings.html
+  - url: http://neerc.ifmo.ru/archive/2004/eastern/standings-day1.html
+    roles:
+    - scoreboard
+    as_of: '20180203030425'
+    scope: day 1
+    note: the earlier address of http://neerc.ifmo.ru/archive/2004/ural/standings-day1.html (the archive's
+      eastern/ folder became ural/); a copy is held in the website crawl central-russia/central-russia-2003/website/2026-09-05-wayback-88d7fcfd
+      (open issue 4, 2026-12-06)
+    archived:
+    - urals/urals-2004/scoreboard/20180203-wayback-5e63a31d/standings-day1.html
+  problems:
+    set: urals-round-1-2004
+  provenance:
+  - 'round 1 of urals-2004, which keeps the overall ranking; the sources about this round moved here from
+    urals-2004 (ruling of 2026-12-09: rounds with different problems are separate contests)'
