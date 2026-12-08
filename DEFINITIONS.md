@@ -476,6 +476,14 @@ innermost URL and timestamp. `validate.py` rejects wrapper URLs in locator field
 Other archives with a recoverable inner URL (arquivo.pt, LoC, Stanford SWAP, UKWA) get
 the same treatment; archive.today short links don't carry the URL and stay a `via`.
 
+**A Usenet message is named by its Message-ID** (ruling of 2026-12-08): `news:1304@eutrc3.urc.tue.nl`, the
+Message-ID without its angle brackets. It is the one address that is the message's own; the web sites that show
+old newsgroups come and go, and usenetarchives.com turns every fetch away. Such a source has no web address:
+nothing checks or fetches it, the Wayback Machine has no snapshot of it (both read *n/a* on the site), and the
+copy we hold is the message as posted, taken from a newsgroup archive (`archive/tools/usenet_from_mbox.py`;
+`archive/usenet-messages.json` says which newsgroup holds it). A post about several contests (the regionals of
+a season) is a source of each, with a `scope`, and is held once.
+
 **Identifiers.** A locator's id is the first 12 hex digits of sha256 over its match key
 (`norm_key`: scheme-, www-, default-port-, case- and trailing-slash-insensitive), so it
 survives the usual URL drift; a resource's id is `<locator id>@<ts>`. The site has a page per

@@ -182,6 +182,13 @@ def has_role(c: dict, role: str) -> bool:
     return any(role in s["roles"] for s in sources(c))
 
 
+def is_usenet(url: str) -> bool:
+    """Is this address a Usenet message, named by its Message-ID (news:<id>)? It has no web address:
+    nothing fetches it, the Wayback Machine has no snapshot of it; the copy we hold comes from a
+    newsgroup archive (archive/tools/usenet_from_mbox.py). Ruling of 2026-12-08."""
+    return (url or "").lower().startswith("news:")
+
+
 def is_cms(s: dict) -> bool:
     """Is this source a standings page of the ICPC CMS?"""
     return bool(CMS_STANDINGS.match(s["url"]))

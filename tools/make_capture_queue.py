@@ -42,6 +42,8 @@ def capture_kind(s: dict, skip: set[str] = frozenset()) -> str | None:
     """Archive artifact kind for a source: its highest-ranked capturable role
     (a problem set or problem on a judge -> judge-<judge>), or None when nothing on it is captured this way.
     Roles in `skip` are not considered."""
+    if s["url"].lower().startswith("news:"):   # a Usenet message: taken from a newsgroup archive, never fetched
+        return None
     if is_cms(s) or s.get("held_in"):   # held_in: a problem pack; its content is in the problem archive, never captured here
         return None
     roles = [r for r in s["roles"] if r in CAPTURE_ROLES and r not in skip]

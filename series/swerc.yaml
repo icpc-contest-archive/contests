@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_contains_2026_12_06.py.
+# Maintained in-repo; last bulk edit: tools/add_usenet_messages_2026_12_08.py.
 series:
   id: swerc
   name: ICPC Southwestern Europe Regional Contest
@@ -15,10 +15,17 @@ series:
 contests:
 - id: swerc-1994
   season: 1995
+  date: '1994-11-12'
   cms_ids: []
   parent: wf-1995
   next: swerc-1995
   sources:
+  - url: news:3en647$mi8@play.cs.columbia.edu
+    roles:
+    - teams
+    scope: teams advancing
+    archived:
+    - ecna/ecna-1994/teams/20261208-usenet-dabe6ed0/message.txt
   - url: http://www.acm.inf.ethz.ch/ProblemSetArchive/B_EU_SWERC/1994/index.html
     roles:
     - problemset
@@ -36,11 +43,19 @@ contests:
     as_of: '20210924124835'
     url_state: dead
     url_checked: '2026-11-23'
+  - url: news:32b43q$fi0@neptune.inf.ethz.ch
+    roles:
+    - report
+    archived:
+    - swerc/swerc-1994/report/20261208-usenet-509a7dd0/message.txt
   problems:
     set: swerc-1994
   provenance:
   - 'removed http://www.acm.inf.ethz.ch/ProblemSetArchive.html (was web): another region''s problem set
     of 1994 and an archive index, with nothing of the contest (data scan question 1, ruling 2026-11-25)'
+  - 'date 1994-11-12: given as the contest date in the post ''Re: ACM contest finals list, 7 Jan 1995''
+    to comp.org.acm (news:3en647$mi8@play.cs.columbia.edu); the planned day in a list of the regions;
+    the contest day is not confirmed (2026-12-08)'
 - id: swerc-1995
   season: 1996
   date: '1995-12-09'
@@ -53,6 +68,12 @@ contests:
     roles:
     - web
     as_of: '20030224200857'
+  - url: news:4aq9d8$sle@age.cs.columbia.edu
+    roles:
+    - winners
+    scope: top 3
+    archived:
+    - cerc/cerc-1995/winners/20261208-usenet-ec1a539d/message.txt
   - url: http://www.acm.inf.ethz.ch/ProblemSetArchive/B_EU_SWERC/1995/index.html
     roles:
     - problemset

@@ -1116,6 +1116,9 @@ def avail(url: str, cid: str | None = None, e: dict | None = None) -> dict:
     if st == "dead" and h.get("state") == "dead" and BLOCKED.search(h.get("evidence") or ""):
         st = "blocked"   # recorded as dead by the live check; shown as what it is
     live = _place(LIVE_S[st], LIVE_WORD[st], checked=when) if st in LIVE_S else _place("pending", "not checked", checked=None)
+    usenet = url.lower().startswith("news:")   # a Usenet message, named by its Message-ID (ruling of 2026-12-08)
+    if usenet:
+        live = _place("na", "n/a", "does not apply: a Usenet message has no web address; this is its Message-ID", checked=None)
     cs = doc_copies(d)
     mine = {c["contest"] for c in d["cits"]}
     one = len(DOCS_OF[k]) == 1
@@ -1125,7 +1128,9 @@ def avail(url: str, cid: str | None = None, e: dict | None = None) -> dict:
     wb_junk = [p for p in probes if p.get("via") == "wayback"]
     w = L.get("wayback") or {}
     wm = re.search(r"\((\d{8,14})\)", w.get("evidence") or "")
-    if wb_held:
+    if usenet:
+        wb = _place("na", "n/a", "does not apply: a Usenet message is not a web page", ts=None)
+    elif wb_held:
         wb = _place("yes", "snapshot", ts=_nearest(wb_held, as_of))
     elif wb_junk:
         wb = _place("part", "bad snapshot", PLACE_TIP["bad snapshot"] + ": " + plain_why(wb_junk[-1].get("evidence"))[:160], ts=wb_junk[-1].get("ts"))
@@ -2743,7 +2748,7 @@ def place_rows(url: str, a: dict) -> list[str]:
             moved = now_at(url)   # hosts.yaml: the site moved; the catalogue keeps the address the contest published
             if moved:
                 what += f"; the site moved, now at {urlsplit(moved).netloc}"
-            link = f'<a class="ext" href="{esc(moved or url)}">open the address</a>'
+            link = "" if url.lower().startswith("news:") else f'<a class="ext" href="{esc(moved or url)}">open the address</a>'
         elif key == "wb":
             what = f'snapshot of {fmt_time(p["ts"])}' if p["s"] == "yes" and p.get("ts") else p["tip"]
             link = (f'<a class="ext" href="{esc(wayback_link(url, p["ts"]))}">open the snapshot</a>' if p.get("ts") and p["s"] in ("yes", "part")

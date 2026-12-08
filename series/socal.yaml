@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_usenetarchives_blocked_2026_12_06.py.
+# Maintained in-repo; last bulk edit: tools/add_usenet_messages_2026_12_08.py.
 series:
   id: socal
   name: ICPC North America Southern California Regional Contest
@@ -418,11 +418,17 @@ contests:
     and the Wayback Machine has no capture of it (decision 28, 2026-11-25, by the rule of decision 23)'
 - id: socal-1994
   season: 1995
+  date: '1994-11-12'
   location: (SoCal)
   cms_ids: []
   parent: wf-1995
   next: socal-1995
   sources:
+  - url: https://guides.library.ucla.edu/news/dailybruin
+    roles:
+    - web
+    url_state: replaced
+    url_checked: '2026-11-14'
   - url: https://usenetarchives.com/view.php?id=comp.org.acm&mid=PEN6QTVGei5DR3VAdW5vY2FsLmNvbT4
     roles:
     - standings
@@ -431,11 +437,6 @@ contests:
     archived:
     - socal/socal-1994/standings/20261122-live-d1271d72/page.html
     - socal/socal-1994/standings/20261205-usenet-13d14536/message.txt
-  - url: https://guides.library.ucla.edu/news/dailybruin
-    roles:
-    - web
-    url_state: replaced
-    url_checked: '2026-11-14'
   - url: https://groups.google.com/g/comp.org.acm/c/cOZItvtKwqo
     roles:
     - standings
@@ -444,6 +445,12 @@ contests:
     url_state: live
     url_checked: '2026-11-16'
     note: added by url-hunt 2026-09-01 (existence-hunt-2026-10-22)
+  - url: news:3en647$mi8@play.cs.columbia.edu
+    roles:
+    - teams
+    scope: teams advancing
+    archived:
+    - ecna/ecna-1994/teams/20261208-usenet-dabe6ed0/message.txt
   provenance:
   - 'comp.org.acm: Marc Furon (RCD), ''1994/95 Southern Calif. Regional Contest Results'' (1994-11-14):
     Top-15 standings (solved, penalty runs, score) of the 1994/95 SoCal regional; 36 teams/23 institutions;
@@ -456,8 +463,12 @@ contests:
   - 'HMC ACM contest overview page (n.d.): HMC ''placing 4th in 1995-1996'' - pins the UCSD-hosted contest
     to 1995 and therefore the UC Irvine-hosted one to 1994. — https://www.cs.hmc.edu/~dodds/ACM/homeACM.html
     [existence hunt 2026-10-22]'
+  - 'date 1994-11-12: given as the contest date in the post ''Re: ACM contest finals list, 7 Jan 1995''
+    to comp.org.acm (news:3en647$mi8@play.cs.columbia.edu); the planned day in a list of the regions;
+    the contest day is not confirmed (2026-12-08)'
 - id: socal-1995
   season: 1996
+  date: '1995-11-11'
   location: (SoCal)
   cms_ids: []
   parent: wf-1996
@@ -475,8 +486,18 @@ contests:
     - socal/socal-1995/standings/20071209-wayback-ec59616b/results-1995.shtml
     url_state: live
     url_checked: '2026-11-16'
+  - url: news:4aq9d8$sle@age.cs.columbia.edu
+    roles:
+    - winners
+    scope: top 4
+    archived:
+    - cerc/cerc-1995/winners/20261208-usenet-ec1a539d/message.txt
   problems:
     set: socal-1995
+  provenance:
+  - 'date 1995-11-11: given as the contest date in the post ''ACM programming contest finals 1996 - Q.
+    about finalists, 14 Dec 1995'' to comp.org.acm (news:4aq9d8$sle@age.cs.columbia.edu); its author calls
+    the list unofficial; one source (2026-12-08)'
 - id: socal-1996
   season: 1997
   location: (SoCal; Harvey Mudd won 1997)

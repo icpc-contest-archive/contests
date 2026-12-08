@@ -37,8 +37,8 @@
   },
   "url": {
    "type": "string",
-   "pattern": "^https?://",
-   "description": "a locator: a bare URL, never an archive wrapper (web.archive.org/web/<ts>/...) — ingest unwraps those into url + as_of; enforced by validate.py"
+   "pattern": "^(https?://|news:[^<>\\s]+@[^<>\\s]+$)",
+   "description": "a locator: a bare URL, or for a Usenet message news:<Message-ID without its angle brackets> (ruling of 2026-12-08: the Message-ID is the one address that is the message's own); never an archive wrapper (web.archive.org/web/<ts>/...) — ingest unwraps those into url + as_of; enforced by validate.py"
   },
   "contest": {
    "type": "object",
