@@ -24,7 +24,8 @@ URL = {"beecrowd": "https://judge.beecrowd.com/en/problems/view/{id}",
        "vnoj": "https://oj.vnoi.info/problem/{id}", "tlx": "https://tlx.toki.id/problems/{id}",
        "hackerrank": "https://www.hackerrank.com/contests/{id}", "spoj": "https://www.spoj.com/problems/{id}/", "spoj-br": "https://br.spoj.com/problems/{id}/",
        "spoj-pl": "https://pl.spoj.com/problems/{id}/", "spoj-vn": "https://vn.spoj.com/problems/{id}/", "spoj-bo": "https://bo.spoj.com/problems/{id}/",
-       "eolymp": "https://basecamp.eolymp.com/en/problems/{id}", "dmoj": "https://dmoj.ca/problem/{id}"}
+       "eolymp": "https://basecamp.eolymp.com/en/problems/{id}", "dmoj": "https://dmoj.ca/problem/{id}",
+       "matcom": "https://matcomgrader.com/problem/{id}/"}
 
 
 def expand(judge: str, sid: str, key: str, extra: str) -> tuple[str, str]:
