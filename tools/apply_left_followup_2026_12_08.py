@@ -8,6 +8,8 @@
   statements, test data, solutions; CodeChef contest pages rendered list the problems (names).
 - seerc-2003's acm.ro/problems.htm at its 2003-12-06 snapshot links A-I and the zips: `web`.
   korea-2002's cs.kaist.ac.kr page at its 2002-12-08 snapshot names the Taejon 2002 problems.
+- nena-central-2003's WNECProblems.pdf: the only snapshot (2005-05-01) is the 2004-05 Northeast regional's
+  set, another document at the same address; the copy is marked, the source keeps no `contains:`.
 - Items the first run could not take (the Wayback Machine closed connections, timed out) are
   queued again: ../archive/topup-left-retry-2026-12-08.json (capture_urls.py --no-live).
 
@@ -39,7 +41,10 @@ CONTAINS = {
     ("south-pacific-2016", "https://acmicpc.unisa.edu.au/images/Problem_PDF/2016/regionalproblems2016.pdf"): [S],
     ("cerc-2003", "http://cepc.mimuw.edu.pl/pages/cepc-2003.tgz"): [S, D, SO],
     **{("cerc-2003", f"http://cepc.mimuw.edu.pl/pages/problems/{x}.pdf"): [S] for x in "abcdefghi"},
+    ("korea-2003", "http://cs.kaist.ac.kr/~acmicpc/Problems/pdf_a.pdf"): [S],
+    ("korea-2003", "http://cs.kaist.ac.kr/~acmicpc/Problems/pdf_b.pdf"): [S],
     ("korea-2003", "http://cs.kaist.ac.kr/~acmicpc/Problems/pdf_e.pdf"): [S],
+    ("nena-west-2003", "http://cs.wsc.ma.edu/~larry/acm/RIT_Contest_Questions_2003.pdf"): [S],
     ("korea-2003", "http://cs.kaist.ac.kr/~acmicpc/Problems/pdf_h.pdf"): [S],
     ("korea-2002", "http://cs.kaist.ac.kr/~acmicpc/problem.html"): [N],
     ("kolkata-roorkee-2003", "http://www.cse.iitk.ac.in/users/acm/Questionpaper.pdf"): [S],
@@ -85,8 +90,10 @@ def main() -> int:
         if changed:
             cat.dump_series(sid, doc, TOOL)
     retry = [dict(x) for x in first if (x["contest"], x["url"]) not in held]
-    (ARCH / "topup-left-retry-2026-12-08.json").write_text(json.dumps({"generated": DAY, "queue": retry}, indent=1) + "\n")
-    print(n, f"{len(retry)} queued again")
+    rp = ARCH / "topup-left-retry-2026-12-08.json"
+    if not rp.exists():   # the retry ran once (2026-12-08): what it could not take has no snapshot
+        rp.write_text(json.dumps({"generated": DAY, "queue": retry}, indent=1) + "\n")
+    print(n, f"{len(retry)} not held")
     return 0
 
 
