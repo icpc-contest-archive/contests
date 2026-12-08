@@ -9,7 +9,7 @@ contest, by the rule of 2026-11-14 (at least 4 titles, covering at least 60% of 
 | judge | outcome |
 |---|---|
 | MatCom Online Grader (Havana) | **Registered** as `matcom`. 300 links in 28 sets. |
-| COJ (Caribbean Online Judge, dead) | Not done yet: the Wayback fetch is too slow from here. Script ready (below). |
+| COJ (Caribbean Online Judge, dead) | **Registered** as closed judge `coj`. 41 links in 5 sets, from Wayback snapshots. |
 | CodeMarshal (Dhaka, dead) | Not done: the Wayback index did not answer. |
 | Algotester (Lviv) | Not done: its problem list is not readable as a page (below). |
 | ZeroJudge (Taiwan) | Not done: the list is built in the browser; the browser pane was refused. |
@@ -33,20 +33,29 @@ A problem's address needs its name after the number (`/problem/9832/breaking-bad
 site answers 404), so the links carry it. 8 links opened at random: all answer, titles equal.
 Logo: the site's favicon (MOG). List: `data/judge-links-2026-12-08/matcom.txt`.
 
-Found, not in the catalogue (a ruling is wanted):
-- **The Caribbean Finals (Qualifier) of 2022, 2023, 2024, 2025 and 2026**, 13 problems each, with
-  warm-up rounds. The catalogue has this contest for 2020 and 2021 (caribbean-national-2020, -2021)
-  and stops there.
-- The 2019 ICPC Caribbean Local Contests (11 problems), a round before the national contests.
+**The Caribbean Finals (Qualifier) of 2022 to 2026 are now in the catalogue** (Fredrik, 2026-12-08:
+"Yes, add the five Caribbean qualifiers 2022–2026 to the catalogue"; each qualifies to the season's
+Caribbean Finals, which qualifies to the World Finals). They had been in the triage registry as
+`non-mainline` since the rulings of 2026-09-07 (CMS 5535, 7556, 8950, 9402, 9828), with no reason
+recorded beyond "registry from 2022". `tools/apply_cfq_2022_2026.py` made caribbean-national-2022 to
+-2026 under caribbean-2022 to -2026: name, date and standings address from the CMS record, MatCom's
+scoreboard and problem list of the "Real Contest", and a set of its 13 problems with MatCom links.
+The sources are queued for capture in `../archive/topup-cfq-2026-12-08.json`.
+
+Not added: the 2019 ICPC Caribbean Local Contests (11 problems), a round before the national contests.
 
 ## COJ
 
 Its 24-hour archive pages name the author, not the source contest, and the snapshots of its contest
-pages show no problem list. The Wayback index holds 769 problem pages (539 with an English version;
-the others show translated titles). The fetch takes the English page where there is one and writes
-`rows.json`; `match_judge_groups.py --runs` then groups by runs of neighbouring problem numbers, as
-the vjudge sweep did for ZOJ. From here the Machine dropped most connections (one page in about ten
-seconds), so the fetch is for the Mac.
+pages show no problem list. The Wayback index holds 769 problem pages; 94 of them exist only in a
+Spanish or Portuguese version, whose translated titles cannot match. Fredrik ran the fetch on his Mac
+(`_hunt/judge-sweep-2026-12-08/coj/fetch_coj_problems.py`). `match_judge_groups.py --runs` grouped by
+runs of neighbouring problem numbers (a set's titles within a stretch twice its size). Matched:
+caribbean-national-2014 (6 of 10), caribbean-national-2015 (7 of 10), latam-2014 (10 of 11),
+nordic-2014 (9 of 11), ctuo-2015 (9 of 10). The match lists were read problem by problem for the two
+Caribbean sets. Near misses, short of 60% because the Machine holds only some of each run: cerc-2012
+(6 of 11), cerc-2013 (4 of 12) and 18 with 2 or 3. COJ is a closed judge (`tools/add_coj_2026_12_08.py`,
+list in `data/judge-links-2026-12-08/coj.json`); each link names its snapshot. No logo survives.
 
 ## Not readable from here
 
@@ -57,6 +66,10 @@ seconds), so the fetch is for the Mac.
   програмування 2025 - 1 етап").
 - **ZeroJudge** builds its problem list in the browser; the browser pane was refused.
 - **Hydro** answers every request with a proof-of-work check.
+
+Console scripts for Fredrik's Chrome, one per site, are in `_hunt/judge-sweep-2026-12-08/console/`;
+each downloads the site's problem list as JSON (algotester-archive.json, zerojudge-search.json,
+hydro-problems.json) for matching.
 
 ## Not done
 
