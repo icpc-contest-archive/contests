@@ -11,9 +11,9 @@ contest, by the rule of 2026-11-14 (at least 4 titles, covering at least 60% of 
 | MatCom Online Grader (Havana) | **Registered** as `matcom`. 300 links in 28 sets. |
 | COJ (Caribbean Online Judge, dead) | **Registered** as closed judge `coj`. 41 links in 5 sets, from Wayback snapshots. |
 | CodeMarshal (Dhaka, dead) | Not done: the Wayback index did not answer. |
-| Algotester (Lviv) | Not done: its problem list is not readable as a page (below). |
-| ZeroJudge (Taiwan) | Not done: the list is built in the browser; the browser pane was refused. |
-| Hydro (hydro.ac) | Not done: a proof-of-work bot check stands in front of every page. |
+| Algotester (Lviv) | **Registered** as `algotester`. 49 links in 4 sets (SEERC 2024 and 2025, Ukraine 2024 and 2025). |
+| ZeroJudge (Taiwan) | **Registered** as `zerojudge`. 13 links in 4 sets. |
+| Hydro (hydro.ac) | Not registered: copies of other judges' problems (re-host, decision 47). |
 | DMOJ-UCLV (Cuba) | Nothing ICPC. 1,604 problems and 255 contests, all olympiad or training (Cuban OI, USACO, COCI, Copa Regional). |
 | informatics.msk.ru | Nothing ICPC. Problem pages name no source; the course catalogue holds school olympiads and team olympiads, no ICPC or NEERC course. |
 
@@ -40,7 +40,9 @@ Caribbean Finals, which qualifies to the World Finals). They had been in the tri
 recorded beyond "registry from 2022". `tools/apply_cfq_2022_2026.py` made caribbean-national-2022 to
 -2026 under caribbean-2022 to -2026: name, date and standings address from the CMS record, MatCom's
 scoreboard and problem list of the "Real Contest", and a set of its 13 problems with MatCom links.
-The sources are queued for capture in `../archive/topup-cfq-2026-12-08.json`.
+The sources were captured on 2026-12-09 (`../archive/topup-cfq-2026-12-08.json`: 10 live copies, 6 from the
+Wayback Machine; the CMS standings addresses are left to the CMS standings fetch), the states applied,
+and the scoreboards baked for the replay site.
 
 Not added: the 2019 ICPC Caribbean Local Contests (11 problems), a round before the national contests.
 
@@ -57,7 +59,29 @@ Caribbean sets. Near misses, short of 60% because the Machine holds only some of
 (6 of 11), cerc-2013 (4 of 12) and 18 with 2 or 3. COJ is a closed judge (`tools/add_coj_2026_12_08.py`,
 list in `data/judge-links-2026-12-08/coj.json`); each link names its snapshot. No logo survives.
 
-## Not readable from here
+## Read through console scripts in Fredrik's Chrome (2026-12-09)
+
+Algotester, ZeroJudge and Hydro could not be read from here (the archive table is filled in by a script;
+the browser pane was refused; a proof-of-work bot check). Fredrik ran one console script per site in his
+own Chrome (`_hunt/judge-sweep-2026-12-08/console/`), each saving the problem list as JSON.
+
+- **Algotester**: 1,559 problems in 228 contests. Matched in full: seerc-2024 (13), seerc-2025 (12),
+  ukraine-2024 (12, "Ukrainian National Programming Contest 2024 - Stage 2"), ukraine-2025 (12,
+  "Першість України з програмування 2025 - 2 етап", the championship's second stage). Near misses are
+  training contests ("Old Selection", "LNU Penguins") with 2 or 3 titles: not taken. The links use
+  `/en/ArchiveProblem/DisplayWithFile/<id>`, where `/Display/<id>` redirects.
+- **ZeroJudge**: the searches ICPC, ACM, NCPC, Regional and 區域賽 (qūyù sài, "regional contest") gave
+  64 problems, mostly UVa copies. Each names its reference; taken where the reference names the contest
+  and the title is in that set (the rule of the closed judges, decision 47): taiwan-2019 (4 of 13),
+  korea-2020 (2), taiwan-ncpc-2012 (6; titles carry an "NCPC PG" prefix), wf-2010 (Sharing Chocolate).
+  Three problems of NCPC 2011 (Taiwan) are there too, but taiwan-ncpc-2011 has no problem list.
+- **Hydro**: 44,694 problems in its main domain; all but 143 are copies of Luogu, BZOJ, LibreOJ,
+  Codeforces, AtCoder and UOJ (`luogu-P1001` and the like). The 143 of its own are templates and
+  olympiad tasks; none matched. Not registered.
+
+Logos: Algotester's and ZeroJudge's favicons.
+
+## Not readable from here (2026-12-08)
 
 - **Algotester** fills its archive table from a data address after the page loads; the scripted read of
   that address was refused by the permission check, and the browser pane did not load the site. A
@@ -73,4 +97,5 @@ hydro-problems.json) for matching.
 
 ## Not done
 
-The site was not rebuilt (the build runs longer than a call here allows).
+- CodeMarshal: the Wayback index did not answer; not tried again.
+- The site is rebuilt by Fredrik (the build runs longer than a call here allows).
