@@ -10,7 +10,7 @@ contest, by the rule of 2026-11-14 (at least 4 titles, covering at least 60% of 
 |---|---|
 | MatCom Online Grader (Havana) | **Registered** as `matcom`. 300 links in 28 sets. |
 | COJ (Caribbean Online Judge, dead) | **Registered** as closed judge `coj`. 41 links in 5 sets, from Wayback snapshots. |
-| CodeMarshal (Dhaka, dead) | Not done: the Wayback index did not answer. |
+| CodeMarshal (Dhaka, dead) | **Registered** as closed judge `codemarshal` (2026-12-09). 180 links: 8 Dhaka regionals, 10 new problem lists. |
 | Algotester (Lviv) | **Registered** as `algotester`. 49 links in 4 sets (SEERC 2024 and 2025, Ukraine 2024 and 2025). |
 | ZeroJudge (Taiwan) | **Registered** as `zerojudge`. 13 links in 4 sets. |
 | Hydro (hydro.ac) | Not registered: copies of other judges' problems (re-host, decision 47). |
@@ -59,6 +59,29 @@ Caribbean sets. Near misses, short of 60% because the Machine holds only some of
 (6 of 11), cerc-2013 (4 of 12) and 18 with 2 or 3. COJ is a closed judge (`tools/add_coj_2026_12_08.py`,
 list in `data/judge-links-2026-12-08/coj.json`); each link names its snapshot. No logo survives.
 
+## CodeMarshal (2026-12-09)
+
+The Bangladeshi judge of the Dhaka regional, its online preliminary and the national collegiate contests,
+2014-2022. The site does not answer and codemarshal.org now serves unrelated pages. The Wayback Machine
+holds the overview page of 399 of its contests (and hardly any problem page); the overview lists each
+problem's letter and title. 57 overview pages with ICPC-like names were fetched
+(`_hunt/judge-sweep-2026-12-08/codemarshal/`) and matched. `tools/apply_codemarshal_2026_12_09.py`:
+
+- **Regionals**: dhaka-2014 (9 of 10 titles), -2015 (9 of 10), -2017 to -2022 (every problem). Each
+  problem gets a CodeMarshal link, and the contest the overview page as a problem-list source. dhaka-2016's
+  page was archived empty. A mock contest of 2020 that reuses dhaka-2019's set was not taken.
+- **New problem lists** (letters and titles from the overview page): dhaka-preliminary-2014, -2016 to
+  -2020, bangladesh-national-2016 (NCPC 2016 at UAP, 12) and -2018 (IUBAT NCPC 2018, 10).
+- **dhaka-preliminary-2021 and -2022** (CMS 4833, 5643) left the triage registry for the catalogue by the
+  rule that a round enters the catalogue when we hold something of it, each with its problem list.
+
+A problem's link is its contest's overview page as the Machine holds it, with the snapshot, and the
+id `contest/letter`. The 18 overview pages are held from the Wayback Machine; the address is dead.
+Not taken: Bangladeshi contests outside the catalogue (Daffodil NCPC 2014, NCPC 2017 at CUET, MIST NCPC
+2020, the girls' and high-school contests, mocks). Seen: CodeMarshal names its 2019 preliminary
+"hosted by Southeast University", archived 19 October 2019, while the catalogue dates
+dhaka-preliminary-2019 2019-07-16 from the CMS.
+
 ## Read through console scripts in Fredrik's Chrome (2026-12-09)
 
 Algotester, ZeroJudge and Hydro could not be read from here (the archive table is filled in by a script;
@@ -97,5 +120,4 @@ hydro-problems.json) for matching.
 
 ## Not done
 
-- CodeMarshal: the Wayback index did not answer; not tried again.
 - The site is rebuilt by Fredrik (the build runs longer than a call here allows).
