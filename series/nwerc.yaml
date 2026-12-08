@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_far_followup_2026_12_09.py.
+# Maintained in-repo; last bulk edit: tools/apply_nwerc_1994_2026_12_09.py.
 series:
   id: nwerc
   name: ICPC Northwestern Europe Regional Contest
@@ -8,11 +8,73 @@ series:
   lineage:
   - type: continues-from
     series: werc
-    year: 1995
+    year: 1994
   - type: continues-from
     series: mcerc
     year: 2001
 contests:
+- id: nwerc-1994
+  season: 1995
+  date: '1994-11-12'
+  location: Amsterdam (VU)
+  cms_ids: []
+  sites:
+  - location: nl-amsterdam-vrije
+  parent: wf-1995
+  next: nwerc-1995
+  sources:
+  - url: http://www.acm.inf.ethz.ch/ProblemSetArchive.html
+    roles:
+    - web
+  - url: https://chipcie.wisv.ch/archive/nwerc/
+    roles:
+    - web
+    scope: the row 'WERC 1994'
+    note: found by the data scan 2026-11-23 (the CHipCie archive listing of every ERC/WERC/NWERC edition;
+      names host city and date)
+  - url: news:3en647$mi8@play.cs.columbia.edu
+    roles:
+    - teams
+    scope: teams advancing
+    archived:
+    - ecna/ecna-1994/teams/20261208-usenet-dabe6ed0/message.txt
+  - url: http://www.karrels.org/Ed/ACM/weur94/index.html
+    roles:
+    - problemset
+    contains:
+    - statement
+    url_state: live
+    url_checked: '2026-11-23'
+  - url: http://www.acm.inf.ethz.ch/ProblemSetArchive/B_EU_NWRC/1994/index.html
+    roles:
+    - problemset
+    contains:
+    - names
+    as_of: '19980202011434'
+    url_state: dead
+    url_checked: '2026-11-23'
+  - url: news:36fda9$5i4@sparky.sterling.com
+    roles:
+    - report
+    archived:
+    - nwerc/nwerc-1994/report/20261208-usenet-84c94803/message.txt
+  problems:
+    set: werc-1994
+  provenance:
+  - location Amsterdam (VU) read from https://chipcie.wisv.ch/archive/nwerc/ (data scan 2026-11-23)
+  - 'date 1994-11-12: given as the contest date in the post ''Re: ACM contest finals list, 7 Jan 1995''
+    to comp.org.acm (news:3en647$mi8@play.cs.columbia.edu); the planned day in a list of the regions;
+    the contest day is not confirmed (2026-12-08)'
+  - 'date 1994-11-12 confirmed: the organisers'' call for participation puts the workshop and practice
+    session on Friday 11 November and the contest on Saturday 12 November 1994 (news:36fda9$5i4@sparky.sterling.com)
+    (2026-12-09)'
+  - 'was werc-1994, ''1994 Western European Regional Contest'' (ruling of 2026-12-09): the organisers''
+    call for participation of 29 Sep 1994 is titled ''Northwestern European Regional Contest'' and says
+    West Europe was split that year (news:36fda9$5i4@sparky.sterling.com); ETH''s call for the Southwestern
+    contest and the list of the 1994 regionals say the same; ETH''s problem-set archive files the set
+    under B_EU_NWRC'
+  notes: The CHipCie archive lists this contest as 'WERC 1994' and Ed Karrels' problem archive as the
+    '1994 Western European Regionals'; the catalogue had it as werc-1994 until 2026-12-09.
 - id: nwerc-1995
   season: 1996
   date: '1995-11-11'
