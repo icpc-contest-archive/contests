@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_contains_2026_12_06.py.
+# Maintained in-repo; last bulk edit: tools/apply_left_problemsets_2026_12_08.py.
 series:
   id: nena-west
   name: Buffalo - Western Contest
@@ -132,17 +132,17 @@ contests:
   parent: nena-2003
   next: nena-west-2004
   sources:
-  - url: http://icpc.baylor.edu/icpc/regionals/ViewRegionalStandings.asp?ContestID=646
-    roles:
-    - rankings
-    scope: 'Preliminary Site: Rochester Institute of Technology'
-    as_of: '20071012205913'
   - url: http://cs.wsc.ma.edu/~larry/acm/western_prelim_results.html
     roles:
     - scoreboard
     as_of: '20040219033222'
     archived:
     - nena-west/nena-west-2003/scoreboard/20040219-wayback-8df865da/page.html
+  - url: http://icpc.baylor.edu/icpc/regionals/ViewRegionalStandings.asp?ContestID=646
+    roles:
+    - rankings
+    scope: 'Preliminary Site: Rochester Institute of Technology'
+    as_of: '20071012205913'
   - url: https://www.cs.rit.edu/~icpc/questions/RIT_2003.pdf
     roles:
     - problemset
@@ -151,6 +151,10 @@ contests:
     as_of: '20060922023639'
     url_state: live
     url_checked: '2026-12-06'
+  - url: http://cs.wsc.ma.edu/~larry/acm/RIT_Contest_Questions_2003.pdf
+    roles:
+    - problemset
+    note: 'left-over problem sets 2026-12-08: linked from the contest''s problems page'
   provenance:
   - 'date, host and results from the regional''s standings page on icpc.baylor.edu, section ''Preliminary
     Site: Rochester Institute of Technology'': 16 teams, ranked, no scores'
@@ -293,6 +297,8 @@ contests:
     as_of: '20091104032714'
     url_state: dead
     url_checked: '2026-12-06'
+    contains:
+    - statement
   problems:
     set: nena-west-2009
   provenance:
