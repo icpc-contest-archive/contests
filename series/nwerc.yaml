@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_contains_2026_12_06.py.
+# Maintained in-repo; last bulk edit: tools/bake_icpc_standings.py.
 series:
   id: nwerc
   name: ICPC Northwestern Europe Regional Contest
@@ -3035,7 +3035,6 @@ contests:
   - location Karlsruhe Institute of Technology, Karlsruhe read from https://2025.nwerc.eu/ (data scan
     2026-11-23)
 - id: nwerc-2026
-  status: upcoming
   season: 2027
   name: 2026 ICPC Northwestern Europe Regional Contest
   date: '2026-11-29'
@@ -3057,10 +3056,25 @@ contests:
     roles:
     - web
     note: added by the no-sources hunt 2026-11-16
+  - url: https://icpc.global/regionals/finder/Northwestern-Europe-2027/standings
+    roles:
+    - standings
+    archived:
+    - nwerc/nwerc-2026/standings/api-20261208/standings.html
   - url: https://2026.nwerc.eu/teams
     roles:
     - teams
     note: added by the no-sources hunt 2026-11-16
+  - url: https://2026.nwerc.eu/nwerc2026-problemset.pdf
+    roles:
+    - problemset
+    note: linked from the contest's home page (read 2026-12-08); not read yet
+  - url: https://2026.nwerc.eu/nwerc2026-solutions.pdf
+    roles:
+    - editorial
+    note: the solution slides, linked from the contest's home page (read 2026-12-08); not read yet
   provenance:
   - date 2026-11-29 read from https://2026.nwerc.eu/schedule (data scan 2026-11-23; announced before the
     contest)
+  - 'ran: the ICPC CMS holds ranked standings (139 rows, 89 ranked; first Karlsruhe Institute of Technology,
+    11 solved; asked 2026-12-08), so the contest is no longer upcoming'
