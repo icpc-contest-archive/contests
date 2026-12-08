@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: by hand, ruling of 2026-11-26 (problem lists that were another contest's).
+# Maintained in-repo; last bulk edit: tools/apply_board_unsure_2026_12_09.py.
 series:
   id: vietnam-national-first-round
   name: Vietnam National First Round
@@ -14,9 +14,15 @@ contests:
   - 2717
   parent: vietnam-national-2014
   sources:
+  - url: https://icpc.global/regionals/finder/Vietnam-National-online-2015/standings
+    roles:
+    - standings
+    archived:
+    - vietnam-national/vietnam-national-2014/standings/api-20261125-2717/standings.html
+    note: found by the data scan 2026-11-23 (icpc.global CMS standings, 174 rows)
   - url: https://codeforces.com/gym/100499/standings/
     roles:
-    - scoreboard
+    - problemset
     as_of: '20170314061433'
     archived:
     - vietnam-national/vietnam-national-2014/standings/20170314-wayback-0f1e1483/page.html
@@ -24,13 +30,10 @@ contests:
     - vietnam-national/vietnam-national-2014/scoreboard/20170314-wayback-0f1e1483/page.html
     url_state: live
     url_checked: '2026-11-14'
-    note: added by url-hunt 2026-09-01 (existence-hunt-2026-10-22)
-  - url: https://icpc.global/regionals/finder/Vietnam-National-online-2015/standings
-    roles:
-    - standings
-    archived:
-    - vietnam-national/vietnam-national-2014/standings/api-20261125-2717/standings.html
-    note: found by the data scan 2026-11-23 (icpc.global CMS standings, 174 rows)
+    note: 'added by url-hunt 2026-09-01 (existence-hunt-2026-10-22); board audit 2026-12-09: an open mirror
+      (handles and teams from many countries), not the contest''s results; kept as the judge''s problem
+      list'
+    field: replay
   provenance:
   - 'name and date from the ICPC CMS record 2717 (''2014 Vietnam National First Round'', abbreviation
     Vietnam-National-online), until 2026-11-25 a second id of vietnam-national-2014; its Codeforces gym
