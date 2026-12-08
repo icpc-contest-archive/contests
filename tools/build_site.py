@@ -4036,6 +4036,13 @@ def build(out: Path):
             else:
                 stub(out / "contest" / f"{cid}.html", "../non-mainline.html")
             continue
+        if cid.startswith("series/"):           # a series that left the catalogue: its page leads to a contest or a series
+            if cid[7:] not in series_docs:
+                if sid.startswith("contest/") and sid[8:] in contests:
+                    stub(out / "series" / f"{cid[7:]}.html", f"../contest/{sid[8:]}.html")
+                elif (out / "series" / f"{sid}.html").exists():
+                    stub(out / "series" / f"{cid[7:]}.html", f"{sid}.html")
+            continue
         if sid.startswith("contest/"):          # merged into another contest: its page is that contest's
             if sid[8:] in contests:
                 stub(out / "contest" / f"{cid}.html", f"{sid[8:]}.html")
