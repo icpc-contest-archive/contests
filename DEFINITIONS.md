@@ -291,7 +291,10 @@ edition is never by itself a reason to remove such a source. The content check l
 **Sources: `scope`.** A source that covers one part of a contest, not all of it, says which:
 `scope: Division 1`. `tools/label_scopes.py` sets it from the archived capture (the Kattis filter
 heading, the page title), the address (`/div2/`, `acpc20d1.kattis.com`) or the note; the site shows
-it beside the role.
+it beside the role. A source of the practice session's problems (the warm-up the day before, run by the same jury) is
+kept with `scope: practice session`; it never counts toward the contest's problems in coverage (ruling of
+2026-12-08). A contest that ran in rounds, each with its own problems, cites each round's document with
+`scope: round 1`, `round 2`, ….
 
 **Sources: `field` (ruling of 2026-12-08).** A results board held on an online judge or board site
 (a Codeforces gym, board.xcpcio.com, olymp.krsu.kg, contest.yandex.ru, QOJ, Kattis, …) says whose

@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_contains_2026_12_06.py.
+# Maintained in-repo; last bulk edit: tools/apply_left_rulings_2026_12_08.py.
 series:
   id: tehran-online
   name: Iran Internet Programming Contest
@@ -19,11 +19,11 @@ contests:
     roles:
     - scoreboard
     as_of: '20250630125942'
-    note: found inside https://icpc.ir/2013/ by the content check
-    url_state: dead
-    url_checked: '2026-11-16'
     archived:
     - tehran/tehran-2013/standings/20250630-wayback-3acb6504/standing.htm
+    url_state: dead
+    url_checked: '2026-11-16'
+    note: found inside https://icpc.ir/2013/ by the content check
   provenance:
   - 'name and date from the ICPC CMS record 1925 (in the triage registry as a preliminary until 2026-11-25);
     the standings page we hold is headed ''11th Iran Nationwide Internet Contest'' and ''11th Iran Internet
@@ -39,7 +39,7 @@ contests:
   cms_ids:
   - 2548
   parent: tehran-2014
-  next: tehran-online-2016
+  next: tehran-online-2015
   sources:
   - url: https://icpc.global/regionals/finder/Tehran-First-Round-2015/standings
     roles:
@@ -50,6 +50,34 @@ contests:
   - name, date and the contest it advances to from the ICPC CMS record 2548; 191 teams in its ICPC standings
   - 'in the triage registry as a preliminary until 2026-11-24 (rulings: a round is a contest, and it enters
     the catalogue when we hold something of it)'
+- id: tehran-online-2015
+  season: 2016
+  name: Asia  2015 Tehran - Internet Programming Contest
+  date: '2015-11-26'
+  cms_ids:
+  - 2933
+  parent: tehran-2015
+  next: tehran-online-2016
+  sources:
+  - url: https://icpc.global/regionals/finder/Tehran-First-Round-2016/standings
+    roles:
+    - standings
+  - url: https://icpc.ir/2015/iipc/P94.pdf
+    roles:
+    - problemset
+    contains:
+    - statement
+    as_of: '20250630172447'
+    url_state: dead
+    url_checked: '2026-11-23'
+    note: 'moved from tehran-2015 2026-12-08: the 13th Iran Internet Programming Contest''s problems (Sharif,
+      26 Nov 2015)'
+  provenance:
+  - name, date and the contest it advances to from the ICPC CMS record 2933
+  - 'the problem set''s own heading: 13th Iran Internet Programming Contest, 2015-2016, Sharif University
+    of Technology, 26 Nov. 2015 (icpc.ir/2015/iipc/P94.pdf)'
+  - 'in the triage registry as a preliminary until 2026-12-08 (rulings: a round is a contest, and it enters
+    the catalogue when we hold something of it; ruling of 2026-12-08 on the left-over problem sets)'
 - id: tehran-online-2016
   season: 2017
   name: Asia Tehran - Internet Programming Contest
@@ -157,21 +185,21 @@ contests:
     roles:
     - scoreboard
     as_of: '20230326023453'
-    note: found by the data scan 2026-11-23 (held website crawl of icpc.sharif.edu/2022 (Rankings link
-      on the internet-contest page))
-    url_state: dead
-    url_checked: '2026-11-23'
     archived:
     - tehran-online/tehran-online-2022/scoreboard/20230326-wayback-b628b19a/page.html
+    url_state: dead
+    url_checked: '2026-11-23'
+    note: found by the data scan 2026-11-23 (held website crawl of icpc.sharif.edu/2022 (Rankings link
+      on the internet-contest page))
   - url: https://icpc.ir/2022/iipc/scoreboard/
     roles:
     - scoreboard
     as_of: '20230530132200'
-    note: found inside https://icpc.ir/2022/info by the content check
-    url_state: dead
-    url_checked: '2026-11-16'
     archived:
     - tehran/tehran-2022/scoreboard/20230530-wayback-5296e00b/page.html
+    url_state: dead
+    url_checked: '2026-11-16'
+    note: found inside https://icpc.ir/2022/info by the content check
   - url: https://qoj.ac/contest/1166
     roles:
     - problemset
@@ -193,12 +221,12 @@ contests:
   - url: https://icpc.ir/2022/iipc/P22.pdf
     roles:
     - problemset
-    as_of: '20240701074310'
-    note: found inside https://icpc.ir/2022/info by the content check
-    url_state: dead
-    url_checked: '2026-11-23'
     contains:
     - statement
+    as_of: '20240701074310'
+    url_state: dead
+    url_checked: '2026-11-23'
+    note: found inside https://icpc.ir/2022/info by the content check
   problems:
     set: tehran-online-2022
   provenance:
@@ -238,12 +266,12 @@ contests:
   - url: https://icpc.ir/2023/iipc/P23.pdf
     roles:
     - problemset
+    contains:
+    - statement
     as_of: '20240723210408'
     url_state: dead
     url_checked: '2026-11-23'
     note: found inside https://icpc.ir/2023/ by the content check
-    contains:
-    - statement
   provenance:
   - name, date and the contest it advances to from the ICPC CMS record 7490; 484 teams in its ICPC standings
   - 'in the triage registry as a preliminary until 2026-11-24 (rulings: a round is a contest, and it enters
@@ -267,11 +295,11 @@ contests:
     roles:
     - scoreboard
     as_of: '20250617063421'
-    note: found inside https://icpc.ir/2024/ by the content check
-    url_state: dead
-    url_checked: '2026-11-16'
     archived:
     - tehran/tehran-2024/scoreboard/20250617-wayback-e0564d0a/page.html
+    url_state: dead
+    url_checked: '2026-11-16'
+    note: found inside https://icpc.ir/2024/ by the content check
   - url: https://icpc.global/regionals/finder/Tehran-Online-2025/standings
     roles:
     - standings
@@ -280,12 +308,12 @@ contests:
   - url: https://icpc.ir/2024/iipc/P24.pdf
     roles:
     - problemset
-    as_of: '20250613195042'
-    note: found inside https://icpc.ir/2024/ by the content check
-    url_state: dead
-    url_checked: '2026-11-23'
     contains:
     - statement
+    as_of: '20250613195042'
+    url_state: dead
+    url_checked: '2026-11-23'
+    note: found inside https://icpc.ir/2024/ by the content check
   provenance:
   - name, date and the contest it advances to from the ICPC CMS record 8875; 607 teams in its ICPC standings
   - 'in the triage registry as a preliminary until 2026-11-24 (rulings: a round is a contest, and it enters
@@ -308,11 +336,11 @@ contests:
     roles:
     - scoreboard
     as_of: '20260218124140'
-    note: found inside https://icpc.ir/2025/ by the content check
-    url_state: dead
-    url_checked: '2026-11-16'
     archived:
     - tehran/tehran-2025/scoreboard/20260218-wayback-2c20e422/page.html
+    url_state: dead
+    url_checked: '2026-11-16'
+    note: found inside https://icpc.ir/2025/ by the content check
   - url: https://icpc.global/regionals/finder/Tehran-Online-2026/standings
     roles:
     - standings
@@ -321,12 +349,12 @@ contests:
   - url: https://icpc.ir/2025/iipc/P25.pdf
     roles:
     - problemset
-    as_of: '20251203044122'
-    note: found inside https://icpc.ir/2025/ by the content check
-    url_state: dead
-    url_checked: '2026-11-23'
     contains:
     - statement
+    as_of: '20251203044122'
+    url_state: dead
+    url_checked: '2026-11-23'
+    note: found inside https://icpc.ir/2025/ by the content check
   provenance:
   - name, date and the contest it advances to from the ICPC CMS record 9234; 740 teams in its ICPC standings
   - 'in the triage registry as a preliminary until 2026-11-24 (rulings: a round is a contest, and it enters

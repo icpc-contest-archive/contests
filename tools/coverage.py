@@ -80,6 +80,12 @@ def contains(s: dict) -> set[str] | None:
     return out
 
 
+def is_practice(s: dict) -> bool:
+    """A source of the practice session's problems (`scope: practice session`), not the contest's: it never
+    counts toward the contest's problems (ruling of 2026-12-08)."""
+    return "practice" in str(s.get("scope") or "").lower()
+
+
 def level_of(srcs: list[dict]) -> str:
     """The highest level of the results ladder among these sources."""
     for r in RESULT_LADDER:
@@ -158,13 +164,13 @@ class Coverage:
             members = [self.contests[m["contest"]] for m in doc.get("contests") or [] if m["contest"] in self.contests]
             self._per[k] = {self._problem_of(doc, c, s) for c in members for s in sources(c)
                             if "problem" in s["roles"] and "problemset" not in s["roles"] and "statement" in (contains(s) or ())
-                            and self.held(c, s)}
+                            and not is_practice(s) and self.held(c, s)}
         return self._per[k]
 
     def _material(self, doc: dict, members: list[dict]) -> dict:
         """{component: state} for a set (or, with doc {}, for one contest that has no set)."""
         srcs = [(c, s) for c in members for s in sources(c)]
-        psrc = [(c, s) for c, s in srcs if {"problemset", "problem"} & set(s["roles"])]
+        psrc = [(c, s) for c, s in srcs if {"problemset", "problem"} & set(s["roles"]) and not is_practice(s)]
         unknown = any(contains(s) is None for _c, s in psrc)
         total = set_counts(doc)[0]
         out = {}
@@ -202,7 +208,7 @@ class Coverage:
         sid = set_id_of(c)
         doc = self.sets.get(sid) if sid else None
         if doc is None:
-            has = any({"problemset", "problem"} & set(s["roles"]) for s in sources(c))
+            has = any({"problemset", "problem"} & set(s["roles"]) and not is_practice(s) for s in sources(c))
             return {"set": "source only" if has else "missing", "problems": self._material({}, [c]),
                     "pmeta": {k: "missing" for k, _l in PMETA}}
         probs = doc.get("problems") or []
