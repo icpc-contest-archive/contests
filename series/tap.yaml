@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_far_from_time_2026_12_09.py.
+# Maintained in-repo; last bulk edit: tools/apply_far_last_2026_12_09.py.
 series:
   id: tap
   name: Torneo Argentino de Programación
@@ -592,14 +592,15 @@ contests:
     roles:
     - scoreboard
     scope: Argentina
-    note: found by the data scan 2026-11-23 (combined Latin American first-phase BOCA board on scorelatam.naquadah.com.br,
-      Argentina section)
-    as_of: '20231208130809'
+    note: 'found by the data scan 2026-11-23 (combined Latin American first-phase BOCA board on scorelatam.naquadah.com.br,
+      Argentina section); as_of moved 2026-12-09 from 20231208130809 (held only cut at 1 MiB, the same
+      bytes as our live copy) to the live copy: the board site serves the same board'
+    as_of: '20261123132228'
     url_state: live
     url_checked: '2026-11-23'
     archived:
-    - tap/tap-2022/scoreboard/20231208-wayback-c13416da/page.html
     - tap/tap-2022/scoreboard/20261123-live-b83894e0/page.html
+    - tap/tap-2022/scoreboard/20231208-wayback-c13416da/page.html
   - url: https://icpc.global/regionals/finder/TAP-2023/standings
     roles:
     - standings
