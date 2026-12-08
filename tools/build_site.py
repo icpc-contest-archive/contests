@@ -409,6 +409,18 @@ ROLE_LABEL = {"frozen_scoreboard": "frozen scoreboard", "teams": "team list",
 HELD_KINDS = (("statement", "St", "statements"), ("data", "D", "test data"),
               ("solutions", "So", "solutions"), ("package", "P", "packages"))
 # what a problem set or problem source holds (`contains:`), in the words of a page
+# whose teams a results board on an online judge or board site shows (`field:`, board audit 2026-12-08)
+FIELD = {"official": ("official teams", "the contest's own teams and results, as on the official results"),
+         "merged": ("official + replay", "the contest's own teams with their official results, on one board with a replay's "
+                    "participants (online teams, a Universal Cup or Open Cup stage): good to check the results by, not the results alone"),
+         "replay": ("replay", "a replay of the contest held on the judge afterwards: other teams, not the contest's results")}
+
+
+def field_chip(f: str) -> str:
+    w, tip = FIELD[f]
+    return chip(w, "n" if f == "official" else "sc", tip)
+
+
 CONTAINS = (("names", "problem names"), ("statement", "statements"), ("data", "test data"), ("solutions", "solutions"), ("package", "packages"))
 
 
@@ -1877,6 +1889,8 @@ def source_table(cid: str, entries: list[dict], rel: str, kind: str, extra_rows:
         roles += source_problem(CONTESTS.get(cid) or {"id": cid}, e, rel)
         if e.get("scope"):
             roles += R.U("division", chip(e["scope"], "sc", "this source covers one part of the contest, not all of it"), e["scope"], url)
+        if e.get("field") in FIELD:
+            roles += R.U("field", field_chip(e["field"]), e["field"], url)
         if e.get("judge"):
             roles += judge_link(e["judge"], rel, logo=True) + judge_closed_chip(e["judge"])
         t = source_time(e, cid)
@@ -2771,6 +2785,9 @@ def source_page(d: dict, rel: str) -> str:
         fx.append('<dt>type</dt><dd class="muted">not a source of any contest: no contest cites this address now</dd>')
     if cits:
         fx.append(f'<dt>contest{"s" if len(cits) > 1 else ""}</dt><dd>' + ", ".join(contest_ref(c["contest"], rel) for c in cits) + "</dd>")
+    fields = [f for f in FIELD if f in {e.get("field") for _c, e in ents}]
+    if fields:
+        fx.append('<dt>teams on the board</dt><dd>' + "<br>".join(f"{field_chip(f)} {esc(FIELD[f][1])}" for f in fields) + "</dd>")
     if {"problemset", "problem", "editorial"} & set(roles):
         sets = list(dict.fromkeys(s["id"] for s in (set_for(c) for c, _e in ents) if s))
         fx.append("<dt>problem set</dt><dd>" + (", ".join(set_link(s, rel) for s in sets) if sets else '<span class="muted">none recorded yet</span>') + "</dd>")
@@ -3792,7 +3809,10 @@ A date links to its day in the <a href="calendar/index.html">calendar</a>, where
 bookkeeping groups as "sites"; those are not places and are never shown. When no real site is recorded, the city the contest's CMS record points at is shown,
 marked <span class="chip n">inferred</span>; a site the CMS names that is not in the tree yet is marked <span class="chip n">not placed</span>, and teams that
 competed remotely <span class="chip n">online</span>. A source that covers only part of a contest says so beside its type, like
-<span class="chip sc">Division 1</span>.</p>
+<span class="chip sc">Division 1</span>. A results board on an online judge or board site says whose teams it shows:
+<span class="chip n">official teams</span> (the contest's own results), <span class="chip sc">official + replay</span> (the contest's teams with their
+official results, on one board with a replay's online participants: good for checking the results, not the results alone) or
+<span class="chip sc">replay</span> (other teams, held on the judge afterwards; such a page is kept only as the judge's problem list).</p>
 <p class="intro">For spot checks, <a href="random.html">Random</a> in the header (or the key <b>r</b>) opens a page picked at random.</p>
 
 <h2 id="status">Contest status</h2>

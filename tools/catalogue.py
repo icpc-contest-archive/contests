@@ -307,7 +307,7 @@ def now_at(url: str) -> str | None:
 
 def normalise_source(s: dict) -> dict:
     """Canonical key order for a source mapping."""
-    order = ("url", "roles", "problem", "scope", "contains", "judge", "as_of", "archived", "fetched",
+    order = ("url", "roles", "problem", "scope", "field", "contains", "judge", "as_of", "archived", "fetched",
              "held_in", "url_state", "url_checked", "note")
     out = {k: s[k] for k in order if k in s}
     for k in s:

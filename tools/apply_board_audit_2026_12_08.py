@@ -4,11 +4,14 @@
 Fredrik, 2026-12-08 (option A): every results source on a judge or board site was read against the
 official results and called official, mixed (the contest's teams among online ones), replay (online
 participants, not the contest's field), another contest, or unsure. Only replays and boards of another
-contest are changed here:
+contest are changed here, and every board says which it is (`field:`):
 - a replay loses its results role. Where the contest already cites the judge's own contest page as its
   problem list, the board adds nothing and is dropped; otherwise a board that shows the problems stays
   as the judge's problem list (role problemset).
 - a board of another contest, or a page with no standings, is dropped.
+- every board kept says whose teams it shows: `field: official`, `merged` (the contest's teams with
+  their official results among a replay's participants; kept as results, ruling of 2026-12-08) or
+  `replay` (kept as the problem list). Held back and unsure boards get no `field`.
 Dropped sources are listed in data/removed-sources.json. Every verdict is kept in
 data/board-audit-2026-12-08.json. Idempotent.
 
@@ -60,13 +63,20 @@ def main() -> int:
         verdict[(r["contest"], r["url"])] = v
     rp = ROOT / "data" / "removed-sources.json"
     removed = json.loads(rp.read_text())
-    dropped, relisted = [], []
+    dropped, relisted, fielded = [], [], []
     for sid, doc in cat.load_series().items():
         changed = False
         for c in doc["contests"]:
             keep = []
             for s in c.get("sources") or []:
                 v = verdict.get((c["id"], s["url"]))
+                f = {"official": "official", "mixed": "merged"}.get(v) if set(s["roles"]) & RESULT_ROLES else None
+                if (c["id"], s["url"]) in KEEP_AS_LIST and "problemset" in s["roles"] and not set(s["roles"]) & RESULT_ROLES:
+                    f = "replay"
+                if f and s.get("field") != f:
+                    s["field"] = f
+                    fielded.append((c["id"], s["url"], f))
+                    changed = True
                 if v not in ("replay", "other-contest") or not set(s["roles"]) & RESULT_ROLES:
                     keep.append(s)
                     continue
@@ -74,6 +84,7 @@ def main() -> int:
                 rest = [x for x in s["roles"] if x not in RESULT_ROLES]
                 if v == "replay" and (c["id"], s["url"]) in KEEP_AS_LIST:
                     s["roles"] = sorted(set(rest) | {"problemset"})
+                    s["field"] = "replay"
                     s["note"] = NOTE_RE
                     relisted.append((c["id"], s["url"]))
                     keep.append(s)
@@ -93,6 +104,8 @@ def main() -> int:
         print(f"dropped ({v}): {cid} {u}")
     for cid, u in relisted:
         print(f"now the judge's problem list: {cid} {u}")
+    for f in ("official", "merged", "replay"):
+        print(f"field: {f}: {sum(1 for x in fielded if x[2] == f)} boards")
     if args.dry_run:
         return 0
     rp.write_text(json.dumps(removed, indent=1, ensure_ascii=False) + "\n")

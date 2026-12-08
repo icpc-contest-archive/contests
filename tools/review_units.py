@@ -47,6 +47,7 @@ UNITS: dict[str, dict[str, tuple[str, bool, str]]] = {
         "cms_id": ("ICPC CMS id", False, "the number in the ICPC CMS, or: none"),
         "source": ("Source", True, ""),
         "division": ("Division", False, "the part of the contest this source covers, e.g. Division 1"),
+        "field": ("Teams on the board", False, "official (the contest's own teams), merged (theirs among a replay's) or replay (other teams)"),
         "none": ("There never was one", False, "say what there never was, and how you know"),
         "problemset": ("Problem set", False, "the id of the problem set it sat"),
         "letter": ("Letter", False, "the problem's letter in this contest, e.g. B"),

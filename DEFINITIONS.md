@@ -293,6 +293,21 @@ edition is never by itself a reason to remove such a source. The content check l
 heading, the page title), the address (`/div2/`, `acpc20d1.kattis.com`) or the note; the site shows
 it beside the role.
 
+**Sources: `field` (ruling of 2026-12-08).** A results board held on an online judge or board site
+(a Codeforces gym, board.xcpcio.com, olymp.krsu.kg, contest.yandex.ru, QOJ, Kattis, …) says whose
+teams it shows, since a judge often holds a replay of a contest besides, or instead of, its results:
+- `field: official`: the contest's own teams and results, as on the official results (an import of
+  the official teams counts, extra out-of-competition rows or not).
+- `field: merged`: the contest's own teams with their official results, on one board with a replay's
+  participants (online teams, a Universal Cup or Open Cup stage). It is kept as results: it holds
+  them, and is good for checking the results by, but it is not the results alone.
+- `field: replay`: other teams, a replay held on the judge afterwards. It is not a result: a replay
+  board is dropped, or kept as the judge's problem list (role `problemset`) where the contest cites
+  no other page of the judge's that shows its problems.
+The board audit of 2026-12-08 set it on the 149 boards then cited (`data/board-audit-2026-12-08.json`,
+`tools/apply_board_audit_2026_12_08.py`); a board it could not settle has no `field`. The site shows
+it beside the role.
+
 **Upcoming.** `status: upcoming` ends when the contest's date has passed and a result source or a
 judge page shows it ran (ranked standings in the ICPC CMS count). A contest that is one region's
 view of a larger one (`subset_of`) follows the larger one. `tools/apply_ran_2026.py` did this for
