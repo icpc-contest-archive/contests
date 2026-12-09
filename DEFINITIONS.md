@@ -553,8 +553,9 @@ several contests: NCPC + UKIEPC 2013, shared North American sets):
 
 **Shared sets.** A contest *uses* a problem set; the set's `contests:` list names the contests that use it (the word is "uses", not "member": ruling of 2026-12-05). A set sat by several contests has an id of its own and a `name`: `latam-<year>`
 for the Latin America regional (every site sits the same problems; a site with no list of its own
-uses the set without letters), otherwise the series of the contests using it joined in alphabetical order
-(`nordic-ukiepc-2013`, `scusa-seusa-2020`). The set the Northern Eurasia regionals share is the
+uses the set without letters), a set shared by the regionals of one North America division is named after the division
+(`south-na-2020`, `central-na-2026`; ruling of 2026-12-10), otherwise the series of the contests using it
+joined in alphabetical order (`nordic-ukiepc-2013`). The set the Northern Eurasia regionals share is the
 Northwestern Russia regional's and keeps that contest's id, `north-russia-<year>`, with no `name`
 (ruling of 2026-11-25). A problem list that turns out to be another contest's (a qualification's, an
 online round's) moves to that contest's set; where the contest is not in the catalogue the list is
