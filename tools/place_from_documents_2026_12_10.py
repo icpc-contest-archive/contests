@@ -223,10 +223,9 @@ def main() -> int:
         sid, c = where[cid]
         sites = c.get("sites") or []
         countries = {of_type(s["location"], "country") for s in sites if s.get("location") in LOC} - {None}
-        if not countries and ser_countries[sid]:
-            top, n = ser_countries[sid].most_common(1)[0]
-            if n >= 0.7 * sum(ser_countries[sid].values()):
-                countries = {top}
+        if not countries and ser_countries[sid]:    # every country the series has held a tenth of its sites in
+            tot = sum(ser_countries[sid].values())      # (ECNA: the US and Canada), not only the most common one
+            countries = {k for k, n in ser_countries[sid].items() if k and n >= 0.1 * tot}
         T, kind, spec, why = resolve(r["value"], countries)
         if not T:
             listed.append({"contest": cid, "value": r["value"], "why": why, "run": run})
