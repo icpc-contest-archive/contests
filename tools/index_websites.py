@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -23,6 +24,12 @@ ROOT = Path(__file__).resolve().parent.parent
 import sys  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
 from resources import unwrap  # noqa: E402
+
+
+def _key(url: str) -> str:
+    u = re.sub(r"^[a-z]+://", "", unwrap(url)[0] or "", flags=re.I).lower()
+    host, _, rest = u.partition("/")
+    return re.sub(r":(80|443)$", "", host).removeprefix("www.") + "/" + rest.rstrip("/")
 
 
 def main() -> int:
@@ -55,8 +62,11 @@ def main() -> int:
         pages = m.get("pages") or {}
         seed = (m.get("seeds") or [None])[0]
         seed_page = pages.get(seed) if seed else None
-        if seed_page is None and pages:
-            seed = next(iter(pages))
+        if seed_page is None and pages:     # the seed under another spelling (http/https, www., :80, a slash), else a
+            k = _key(seed or "")            # page fetched as a seed, else the first page
+            seed = next((u for u, p in pages.items() if p.get("file") and _key(u) == k), None) or next(
+                (u for u, p in pages.items() if p.get("file") and (p.get("from") == "seed" or p.get("depth") == 0)),
+                next(iter(pages)))
             seed_page = pages[seed]
         html_pages = sum(1 for p in pages.values()
                          if str(p.get("ctype", "")).startswith("text/html"))
