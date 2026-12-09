@@ -1,16 +1,11 @@
 # Problem set (DEFINITIONS.md, Problems): holdings, member contests with letter maps, problems.
 id: seusa-2015
 repo: icpc-problem-archive/seusa-2015
-count: 21
-complete: false
-statement: partial
-data: partial
-solutions: partial
+count: 17
+statement: full
+data: full
+solutions: full
 package: none
-counts:
-  statement: 17
-  data: 17
-  solutions: 17
 contests:
 - contest: seusa-2015
   divisions:
@@ -202,6 +197,9 @@ problems:
     id: racinggems
 - id: p-d12c7d97
   uuid: 117fe790-9907-4996-b166-81dceb34cd90
+  aliases:
+  - p-3d458a28
+  - p-1e8f97cd
   name: Simplicity
   short_name: simplicity
   judges:
@@ -213,8 +211,17 @@ problems:
   - judge: kattis
     url: https://open.kattis.com/problems/simplicity
     id: simplicity
+  - judge: baekjoon
+    url: https://www.acmicpc.net/problem/11608
+    id: '11608'
+    as_of: '20230514151743'
+  other_names:
+  - Complexity
 - id: p-40b3ee8b
   uuid: 6d5d9daa-a2ce-48b4-b7ae-46a2b9ba67eb
+  aliases:
+  - p-628c8286
+  - p-eef82bd4
   name: Weightlifting
   short_name: weightlifting
   judges:
@@ -226,6 +233,16 @@ problems:
   - judge: kattis
     url: https://open.kattis.com/problems/weightlifting
     id: weightlifting
+  - judge: baekjoon
+    url: https://www.acmicpc.net/problem/11602
+    id: '11602'
+    as_of: '20230514151743'
+  - judge: livearchive
+    url: https://icpcarchive.ecs.baylor.edu/index.php?option=com_onlinejudge&Itemid=8&category=709&page=show_problem&problem=5399
+    id: '7377'
+    as_of: '20210301123237'
+  other_names:
+  - Olympics
 - id: p-04837094
   uuid: 0b16582b-1b58-4ce8-a900-84a48763bc3d
   aliases:
@@ -253,28 +270,6 @@ problems:
     id: '7381'
     as_of: '20190824091844'
     statement_url: https://icpcarchive.ecs.baylor.edu/external/73/7381.pdf
-- id: p-3d458a28
-  aliases:
-  - p-1e8f97cd
-  name: Complexity
-  judges:
-  - judge: baekjoon
-    url: https://www.acmicpc.net/problem/11608
-    id: '11608'
-    as_of: '20230514151743'
-- id: p-628c8286
-  aliases:
-  - p-eef82bd4
-  name: Olympics
-  judges:
-  - judge: baekjoon
-    url: https://www.acmicpc.net/problem/11602
-    id: '11602'
-    as_of: '20230514151743'
-  - judge: livearchive
-    url: https://icpcarchive.ecs.baylor.edu/index.php?option=com_onlinejudge&Itemid=8&category=709&page=show_problem&problem=5399
-    id: '7377'
-    as_of: '20210301123237'
 - id: p-9abfec9c
   aliases:
   - p-33f0a090
@@ -353,3 +348,7 @@ provenance:
 - 'division letters read off icpc-problem-archive/seusa-2015/status.yaml, which has them from the two
   divisions'' problem sets; added from the Division 2 set: Persistence; in neither division''s document,
   no letter: Complexity, Olympics (repo comparison 2026-12-08)'
+- '''Complexity'' and ''Olympics'' were listed from Baekjoon (11608, 11602) and the Live Archive (7377);
+  they are Simplicity and Weightlifting under the titles of the Pacific Northwest regional of 2015 (same
+  statements and samples, compared 2026-12-09), so the two rows are merged into them and the count is
+  17, the distinct problems of the two divisions'' documents; it was 21 on the progress sheet'
