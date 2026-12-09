@@ -29,7 +29,13 @@ LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 # set -> {letter: short_name}, read from statements/<set>.pdf in the repo
 LETTERS = {
+    "wf-2012": {"C": "bustour", "D": "fibonacci", "F": "keys", "H": "roomservice", "I": "safebet", "J": "flightpath",
+                "K": "stacking"},
+    "wf-2013": {"D": "factors", "G": "maptiles", "H": "matryoshka", "J": "pollution"},
     "wf-2014": {"I": "sensor", "K": "surveillance"},
+    "wf-2015": {"G": "pipe", "L": "weather"},
+    "wf-2016": {"B": "branch", "G": "oil2"},
+    "wf-2024": {"A": "billboards", "G": "kindergarten2", "L": "whereaminow"},
 }
 
 
