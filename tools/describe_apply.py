@@ -207,14 +207,20 @@ def entry(q: dict, s: dict, day: str) -> dict:
     return e
 
 
-def write_descriptions(series_id: str, cid: str, new: list[dict], current: set) -> tuple[int, int]:
+def write_descriptions(series_id: str, cid: str, new: list[dict], current: set, reread: dict | None = None) -> tuple[int, int]:
     """Merge `new` into the contest's file. Entries of addresses the contest no longer cites are
-    dropped. Returns (written, kept from before)."""
+    dropped, and so is an entry whose copy this run read again without describing it (the reader
+    did not take it for the document, or was not sure): `reread` maps norm_key(address) to the copies
+    read. Returns (written, kept from before); (0, -1) when nothing changes."""
     f = ROOT / "data" / "source-descriptions" / series_id / f"{cid}.yaml"
     old = (yaml.safe_load(f.read_text()) or {}).get("sources") or [] if f.exists() else []
     key = lambda e: (norm_key(e["url"]), str(e.get("as_of") or ""))  # noqa: E731
     fresh = {key(e) for e in new}
-    kept = [e for e in old if key(e) not in fresh and norm_key(e["url"]) in current]
+    reread = reread or {}
+    kept = [e for e in old if key(e) not in fresh and norm_key(e["url"]) in current
+            and e.get("copy") not in reread.get(norm_key(e["url"]), set())]
+    if not new and len(kept) == len(old):
+        return 0, -1
     for e in kept:
         e["description"] = Lit(e["description"])
     doc = {"contest": cid, "sources": kept + new}
@@ -253,6 +259,7 @@ def main() -> int:
     n = Counter()
     second, facts, verdicts, bad, missing = [], [], defaultdict(dict), [], []
     desc: dict = {}       # contest -> [entries]
+    reread: dict = {}     # contest -> {norm_key(address): copies read this run}
     touched = set()
     samples = []
     for x in index:
@@ -290,6 +297,7 @@ def main() -> int:
                 continue
             n["read"] += 1
             n["verdict " + v] += 1
+            reread.setdefault(cid, {}).setdefault(norm_key(q["url"]), set()).add(q["copy"]["path"])
             e = q.get("earlier")
             vs.append({"url": q["url"], "verdict": v, "roles": s.get("roles"), "was": q["roles"], "confidence": s.get("confidence"),
                        "evidence": s.get("evidence"), "same_as": s.get("same_as"), "agrees_with_earlier": s.get("agrees_with_earlier"),
@@ -354,10 +362,10 @@ def main() -> int:
             old.update(v)
             f.write_text(json.dumps(old, indent=0, ensure_ascii=False, sort_keys=True) + "\n")
         files = 0
-        for cid, new in sorted(desc.items()):
+        for cid in sorted(set(desc) | set(reread)):
             sid, c = where[cid]
-            write_descriptions(sid, cid, new, {norm_key(s["url"]) for s in cat.sources(c)})
-            files += 1
+            w, k = write_descriptions(sid, cid, desc.get(cid, []), {norm_key(s["url"]) for s in cat.sources(c)}, reread.get(cid))
+            files += k >= 0
         filled = {cid for _, cid in touched} if a.fill_blanks else set()
         for sid in sorted({where[cid][0] for cid in filled}):
             cat.dump_series(sid, series[sid], "describe_apply.py")
