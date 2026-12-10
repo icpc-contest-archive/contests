@@ -3,7 +3,8 @@
 
   1. Duplicates: the contests at the second node of a pair move to the first, whose aliases gain the second's
      name and aliases (UNSW Sydney is the University of New South Wales; Tavryda V.I. Vernadsky National
-     University is Taurida National University).
+     University is Taurida National University; GIKI, USP, AITU, Atyrau University twice each; "CTU Open" is the
+     contest held at CTU). A node named with a CMS string gets the institution's name (the string stays an alias).
   2. Every node no contest's site points at and with no node under it is removed, repeatedly (a city whose
      last institution went goes too). The removed nodes are kept in data/locations-removed-2026-12-10.json.
 Ids of removed nodes are not given out again. Idempotent.
@@ -25,7 +26,13 @@ sys.path.insert(0, str(ROOT / "tools"))
 from catalogue import Dumper, dump_series, load_series  # noqa: E402
 
 TOOL = "retire_location_nodes_2026_12_10.py"
-MERGE = {"au-sydney-unsw-sydney": "au-sydney-unsw", "ua-simferopol-tavryda-v-i-vernadsky": "ua-simferopol-taurida"}
+MERGE = {"au-sydney-unsw-sydney": "au-sydney-unsw", "ua-simferopol-tavryda-v-i-vernadsky": "ua-simferopol-taurida",
+         # found by the multi-site placement of 2026-12-10: the same institution twice, or a node named after the contest
+         "pk-topi-giki": "pk-topi-gik", "br-sao-paulo-usp": "br-sao-paulo-universidade-de-sao-paulo",
+         "kz-astana-aitu": "kz-astana-it-university",
+         "kz-atyrau-kh-dosmukhamedov-atyrau-university": "kz-atyrau-kh-dosmukhamedov",
+         "cz-prague-ctu-open": "cz-prague-ctu"}
+RENAME = {"in-coimbatore-amrita-tamil-nadu-india": "Amrita Vishwa Vidyapeetham, Coimbatore"}   # was a CMS string
 
 
 def main() -> int:
@@ -52,6 +59,10 @@ def main() -> int:
             for x in [nodes[old]["name"], *(nodes[old].get("aliases") or [])]:
                 if x not in al and x != nodes[new]["name"]:
                     al.append(x)
+    for nid, name in RENAME.items():
+        if nid in nodes and nodes[nid]["name"] != name:
+            nodes[nid].setdefault("aliases", []).append(nodes[nid]["name"])
+            nodes[nid]["name"] = name
     used = collections.Counter()
     for sdoc in series.values():
         for c in sdoc["contests"]:
