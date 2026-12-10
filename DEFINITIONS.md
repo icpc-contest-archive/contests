@@ -84,7 +84,7 @@ feeds `wf-2019`. Every contest has one: where no parent chain gives it, the seri
 (`season-start` for fall-named series, `season-end` for the World Finals and
 championships); a delayed or early edition keeps the pattern, so a fall regional moved to
 January 2021 is still `<series>-2020` — successive editions keep successive numbers. Dates can drift from the name year (January contests, COVID
-postponements — `wf-2022` ran in Luxor on 2024-04-19); the name year is the season label,
+postponements — `wf-2022` ran in Luxor on 2024-04-18); the name year is the season label,
 not the calendar date.
 
 ## Field semantics

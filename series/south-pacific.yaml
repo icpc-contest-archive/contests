@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/retire_location_nodes_2026_12_10.py.
+# Maintained in-repo; last bulk edit: tools/apply_history_corrections_2026_12_10.py.
 series:
   id: south-pacific
   name: ICPC South Pacific Independent Regional Contest
@@ -66,6 +66,9 @@ contests:
     winners is a role of its own)'
 - id: south-pacific-1992
   season: 1993
+  date: '1992-12-05'
+  location: Auckland Institute of Technology (Wellesley campus), Auckland; Phillip Institute of Technology
+    (Bundoora campus), Victoria
   cms_ids: []
   parent: wf-1993
   next: south-pacific-1993
@@ -113,10 +116,26 @@ contests:
     as_of: '20210126212909'
     url_state: live
     url_checked: '2026-11-23'
+  - url: http://www.acm.org/contest/archive/regional_info/_1992/regional_directors.txt
+    roles:
+    - report
+    as_of: '19961229235807'
   problems:
     set: south-pacific-1992
+  provenance:
+  - 'date 1992-12-05: the planned day in ACM''s list of the 1992-93 regional contest directors, dates
+    and sites as of 6 Oct 1992 (http://www.acm.org/contest/archive/regional_info/_1992/regional_directors.txt,
+    Wayback 1996-12-29); the contest day is not confirmed (ICPC history project, corrections of 2026-12-10)'
+  - 'location Auckland Institute of Technology (Wellesley campus), Auckland; Phillip Institute of Technology
+    (Bundoora campus), Victoria: the planned site in ACM''s list of the 1992-93 regional contest directors,
+    dates and sites as of 6 Oct 1992 (http://www.acm.org/contest/archive/regional_info/_1992/regional_directors.txt,
+    Wayback 1996-12-29); the list gives what was planned, so the place is not confirmed (ICPC history
+    project, corrections of 2026-12-10)'
+  notes: regional contest director Raewyn Boersen, Auckland Institute of Technology (ACM's 1992-93 list)
 - id: south-pacific-1993
   season: 1994
+  date: '1993-12-04'
+  location: Perth (site not named); Royal Melbourne Institute of Technology; Bond University, Gold Coast
   cms_ids: []
   parent: wf-1994
   next: south-pacific-1994
@@ -166,18 +185,34 @@ contests:
     as_of: '20201020085720'
     url_state: live
     url_checked: '2026-11-23'
+  - url: http://www.acm.org/contest/archive/regional_info/_1993/dirs_dates_sites.txt
+    roles:
+    - report
+    as_of: '19961229235815'
   problems:
     set: south-pacific-1993
   provenance:
   - 'https://sppcontests.org/archive/1993-icpc-results/: rankings -> winners (champions) (ruling of 2026-12-05:
     winners is a role of its own)'
+  - 'date 1993-12-04: the planned day in ACM''s list of the 1993-94 regional contest directors, dates
+    and sites (http://www.acm.org/contest/archive/regional_info/_1993/dirs_dates_sites.txt, Wayback 1996-12-29);
+    the contest day is not confirmed (ICPC history project, corrections of 2026-12-10)'
+  - 'location Perth (''location to be announced''), RMIT, Bond University: the planned site in ACM''s
+    list of the 1993-94 regional contest directors, dates and sites (http://www.acm.org/contest/archive/regional_info/_1993/dirs_dates_sites.txt,
+    Wayback 1996-12-29); the list gives what was planned, so the place is not confirmed (ICPC history
+    project, corrections of 2026-12-10)'
+  notes: regional contest director Raewyn Boersen, Auckland Institute of Technology (ACM's 1993-94 list)
 - id: south-pacific-1994
   season: 1995
   date: '1994-12-03'
-  location: Auckland Institute of Technology, Auckland
+  location: Auckland Institute of Technology; Curtin University, Perth; Bond University, Gold Coast; RMIT,
+    Melbourne
   cms_ids: []
   sites:
   - location: nz-auckland-aut
+  - location: au-perth-curtin
+  - location: au-gold-coast-bond
+  - location: au-melbourne-rmit
   parent: wf-1995
   next: south-pacific-1995
   sources:
@@ -215,6 +250,10 @@ contests:
     scope: date and site
     archived:
     - ecna/ecna-1994/teams/20261208-usenet-dabe6ed0/message.txt
+  - url: http://www.acm.org/contest/archive/regional_info/regional_directors.txt
+    roles:
+    - report
+    as_of: '19961229201353'
   problems:
     set: south-pacific-1994
   provenance:
@@ -226,6 +265,12 @@ contests:
   - 'location Auckland Institute of Technology, Auckland: the contest site in the list of the regions
     in the post ''Re: ACM contest finals list'' to comp.org.acm, 7 Jan 1995 (news:3en647$mi8@play.cs.columbia.edu);
     the list gives what was planned, so the place is not confirmed (2026-12-08)'
+  - 'location AIT (Auckland), Curtin University (Perth), Bond University (Gold Coast), RMIT (Melbourne):
+    the planned site in ACM''s list of the 1994-95 regional contest directors, dates and sites as of 27
+    Oct 1994 (http://www.acm.org/contest/archive/regional_info/regional_directors.txt, Wayback 1996-12-29);
+    the list gives what was planned, so the place is not confirmed (ICPC history project, corrections
+    of 2026-12-10)'
+  notes: regional contest director Raewyn Boersen, Auckland Institute of Technology (ACM's 1994-95 list)
 - id: south-pacific-1995
   season: 1996
   date: '1995-11-25'
@@ -3184,7 +3229,7 @@ contests:
   season: 2025
   name: 2024 ICPC South Pacific Independent Regional Contest
   date: '2024-10-20'
-  location: UWA
+  location: UNSW Sydney
   cms_ids:
   - 8760
   sites:
@@ -3227,6 +3272,7 @@ contests:
     roles:
     - web
     - rankings
+    - report
     archived:
     - south-pacific/south-pacific-2024/standings/20260904-live-8e44f8b6/page.html
     url_state: live
@@ -3261,6 +3307,9 @@ contests:
     url_checked: '2026-11-23'
   problems:
     set: south-pacific-2024
+  provenance:
+  - 'location UNSW Sydney (was ''UWA''): ''to be held on October 20, 2024, at UNSW Sydney'' (https://sppcontests.org/archive/2024-icpc-results/)
+    (ICPC history project, corrections of 2026-12-10)'
 - id: south-pacific-2025
   season: 2026
   name: 2025 ICPC South Pacific Independent Regional Contest
