@@ -101,7 +101,11 @@ def main() -> int:
     ap.add_argument("--unread-only", action="store_true",
                     help="keep in each pack only the held sources no description round has read in the copy we hold now "
                          "(a later round after new captures: the other sources keep the descriptions they have)")
+    ap.add_argument("--reread", help="a JSON list of [contest, address] pairs to read again although a round read the copy we "
+                                     "hold (the copy changed in place, e.g. a crawl trimmed on 2026-12-10); with --unread-only "
+                                     "a pack then holds only these sources")
     args = ap.parse_args()
+    reread = {(c, norm_key(u)) for c, u in json.loads(Path(args.reread).read_text())} if args.reread else set()
     out = Path(args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     P.load_globals()
@@ -110,6 +114,8 @@ def main() -> int:
     ran = {cid: c for cid, c in contests.items() if c.get("status") != "upcoming" and sources(c)}
     if args.contests:
         pick = [x for x in args.contests.split(",") if x in ran]
+    elif reread:
+        pick = sorted({c for c, _ in reread} & set(ran))
     elif args.all:
         pick = []
         for cid in sorted(ran):
@@ -146,7 +152,10 @@ def main() -> int:
             pack = json.loads(p.read_text())
             srcs = pack["sources"]
             if args.unread_only:
-                keep = [x for x in srcs if x["copy"] and read.get((cid, norm_key(x["url"]))) != x["copy"]["path"]]
+                keep = [x for x in srcs if x["copy"] and (read.get((cid, norm_key(x["url"]))) != x["copy"]["path"]
+                                                          or (cid, norm_key(x["url"])) in reread)]
+                if reread:
+                    keep = [x for x in keep if (cid, norm_key(x["url"])) in reread]
                 if len(keep) != len(srcs):
                     for x in srcs:   # (the mount may refuse deletes) an emptied digest is a dropped one
                         if x not in keep and x.get("copy") and x["copy"].get("digest") and (out / cid / x["copy"]["digest"]).exists():
@@ -157,7 +166,8 @@ def main() -> int:
             index.append({"contest": cid, "sources": len(srcs), "with_copy": sum(1 for x in srcs if x["copy"]),
                           "first_reading": sum(1 for x in srcs if x["copy"] and not x.get("earlier")),
                           # held sources no description round has read in the copy we hold now
-                          "unread": sum(1 for x in srcs if x["copy"] and read.get((cid, norm_key(x["url"]))) != x["copy"]["path"])})
+                          "unread": sum(1 for x in srcs if x["copy"] and (read.get((cid, norm_key(x["url"]))) != x["copy"]["path"]
+                                                                          or (cid, norm_key(x["url"])) in reread))})
     (out / "index.json").write_text(json.dumps(index, indent=1))
     print(f"built {done} now; {len(index)} of {len(pick)} packs exist, {len(left)} left; {sum(x['sources'] for x in index)} sources, "
           f"{sum(x['with_copy'] for x in index)} with a copy ({sum(x['first_reading'] for x in index)} not in the content check, "
