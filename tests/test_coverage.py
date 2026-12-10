@@ -161,5 +161,52 @@ class FacetTests(unittest.TestCase):
         self.assertEqual(code[[f[0] for f in CV.FACETS].index("name")], "0")
 
 
+class LadderTests(unittest.TestCase):
+    """Progress as four ladders: one level per contest and ladder (trial of 2026-12-10)."""
+    def lad(self, c, sets=None, lost=None):
+        k = CV.Coverage({"s": {"series": {"id": "s"}, "contests": [c]}}, sets or {}, lost=lost)
+        return k.record(c)["ladder"]
+
+    def test_results_held_and_known(self):
+        L = self.lad({"id": "s-2001", "sources": [src("a", ["scoreboard"]), src("b", ["standings"], True)]})["results"]
+        self.assertEqual((L["held"], L["known"]), ("standings", "scoreboard"))
+
+    def test_a_lost_source_is_not_a_level_we_could_reach(self):
+        c = {"id": "s-2001", "sources": [src("a", ["scoreboard"]), src("b", ["standings"], True)]}
+        L = self.lad(c, lost=lambda c, s: s["url"] == "a")["results"]
+        self.assertEqual((L["held"], L["known"]), ("standings", "standings"))
+
+    def test_a_complete_frozen_scoreboard_alone_is_a_team_list(self):
+        self.assertEqual(self.lad({"id": "s-2001", "sources": [src("a", ["frozen_scoreboard"], True)]})["results"]["held"], "teams")
+        self.assertEqual(self.lad({"id": "s-2001", "sources": [src("a", ["frozen_scoreboard"], True, scope="top 10")]})["results"]["held"], CV.NOTHING)
+
+    def test_problems_level_is_the_highest_held_in_full(self):
+        def level(**doc):
+            c = {"id": "s-2001", "problems": {"set": "x"}, "sources": []}
+            return self.lad(c, {"x": {"id": "x", "count": 3, "contests": [{"contest": "s-2001"}], **doc}})["problems"]
+        self.assertEqual(level(package="full")["held"], "package")
+        self.assertEqual(level(statement="full", data="full", solutions="full")["held"], "material")
+        self.assertEqual(level(statement="full", data="full")["held"], "data")
+        self.assertEqual(level(statement="full", solutions="full")["held"], "statement")   # the simplification of the ladder
+        self.assertEqual(level(statement="full", data="partial"), {"held": "statement", "known": "statement", "partly": True})
+        self.assertEqual(level()["held"], "count")
+
+    def test_website_then_report_and_a_contest_from_before_websites(self):
+        w = lambda c: self.lad(c)["website"]["held"]
+        self.assertEqual(w({"id": "s-2001", "sources": [src("a", ["web"], True), src("b", ["report"], True)]}), "website")
+        self.assertEqual(w({"id": "s-2001", "sources": [src("b", ["report"], True)]}), "report")
+        self.assertEqual(w({"id": "s-2001", "sources": [src("a", ["web"])]}), CV.NOTHING)
+        self.assertEqual(w({"id": "s-1985", "sources": [src("b", ["report"], True)]}), "website")   # no website to have: the report is the whole of it
+        self.assertEqual(w({"id": "s-1985", "sources": []}), CV.NOTHING)
+        c = {"id": "s-1985", "sources": []}
+        self.assertEqual(cov([c]).record(c)["website"], "none")
+
+    def test_contest_data_by_count(self):
+        d = lambda c: self.lad(c)["data"]["held"]
+        self.assertEqual(d({"id": "s-2001", "name": "First", "date": "2001-11-03", "sites": [{"location": "se"}]}), "3")
+        self.assertEqual(d({"id": "s-2001", "name": "First", "date": "2001"}), "1")
+        self.assertEqual(d({"id": "s-2001"}), CV.NOTHING)
+
+
 if __name__ == "__main__":
     unittest.main()

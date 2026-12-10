@@ -60,6 +60,7 @@ import datetime
 import hashlib
 import html
 import json
+import math
 import os
 import re
 import shutil
@@ -662,6 +663,35 @@ def meta_value(c: dict) -> str:
     return toks(*(f"{lab}: {rec(c)['meta'][k]}" for k, lab in CV.META)) if did_run(c) else ""
 
 
+def lad(c: dict, key: str) -> dict:
+    """A contest's place on one ladder (coverage.LADDERS): {held, known, partly}."""
+    return rec(c)["ladder"][key]
+
+
+def progress_value(c: dict) -> str:
+    """A contest's place on the four ladders as filter values: its level on each (`results: standings`), every
+    lower level it thereby passes (`results: rankings or better`), `can move up` (a copy of a better level is known,
+    not held, and not lost) and `partly above its level`."""
+    if not did_run(c):
+        return ""
+    out = []
+    for key, lab, levels in CV.LADDERS:
+        L = lad(c, key)
+        i = CV.level_keys(key).index(L["held"])
+        out.append(f"{lab}: {CV.level_label(key, L['held'])}")
+        out += [f"{lab}: {levels[j][1]} or better" for j in range(max(i, 1), len(levels))]
+        if L["known"] != L["held"]:
+            out.append(f"{lab}: can move up")
+        if L["partly"]:
+            out.append(f"{lab}: partly above its level")
+    return toks(*out)
+
+
+PROGRESS_ORDER = tuple(x for _key, lab, levels in CV.LADDERS for x in (
+    *(v for j, (_k, ll, _q) in enumerate(levels) for v in ((f"{lab}: {ll}",) + ((f"{lab}: {ll} or better",) if j else ()))),
+    f"{lab}: {CV.NOTHING}", f"{lab}: can move up", f"{lab}: partly above its level"))
+
+
 def era_of(c: dict) -> str:
     s = season_of(c)
     return next((lab for lab, lo, hi in ERAS if lo <= s <= hi), "")
@@ -674,7 +704,8 @@ def website_cell(c: dict, rel: str, n: int = 24) -> str:
         return '<span class="muted" title="looked: this contest had no website of its own">none</span>'
     webs = by_role(c, "web")
     if not webs:
-        return ""
+        return ('<span class="muted" title="a contest from before contests had websites: none is expected">none</span>'
+                if did_run(c) and rec(c)["website"] == "none" else "")
     held = rec(c)["website"] == "held"
     # the mark says held: link the source that is; else one that is not lost, if any
     s = next((x for x in webs if src_held(c, x)), None) or next((x for x in webs if not avail(x["url"], c["id"], x)["lost"]), webs[0])
@@ -1834,10 +1865,13 @@ CONTEST_COLS = {
     "meta-": (th("contest metadata", f="contest metadata", k="meta", g=True, hid=True,
                  o=tuple(f"{lab}: {s}" for _k, lab in CV.META for s in ("have", "missing", "none"))),
               lambda c, rel: f'<td class="hid" data-vs="{esc(meta_value(c))}"></td>'),
+    "progress-": (th("progress", f="progress", k="progress", g=True, hid=True, o=PROGRESS_ORDER,
+                     title="the level held on each of the four ladders: results, problems, website, contest data"),
+                  lambda c, rel: f'<td class="hid" data-vs="{esc(progress_value(c))}"></td>'),
 }
 CONTEST_COLS["loc-"] = ('<th class="hid" data-k="loc" data-p="location">location</th>',
                         lambda c, rel: f'<td class="hid" data-vs="{esc("|".join(loc_tokens(c)))}"></td>')
-COVERAGE_COLS = ("loc-", "fetch-", "also-") + tuple(f"{key}-" for key, *_ in CV.COMPONENTS) + ("pmeta-", "meta-")
+COVERAGE_COLS = ("loc-", "fetch-", "also-") + tuple(f"{key}-" for key, *_ in CV.COMPONENTS) + ("pmeta-", "meta-", "progress-")
 CONTEST_INDEX_COLS = (("contest+name", "date", "location", "series+", "region-", "level-", "season", "era-", "status-",
                        "results", "problems", "website", "cms") + COVERAGE_COLS)
 
@@ -3158,7 +3192,7 @@ def location_index(rel: str) -> str:
 # (tools/check_coverage_links.py follows every counted link and checks).
 FILTER_VALUES = {
     "results": results_value, "fetch": fetch_value, "also": also_value, "problems": problems_value,
-    "website": website_value, "pmeta": pmeta_value, "meta": meta_value,
+    "website": website_value, "pmeta": pmeta_value, "meta": meta_value, "progress": progress_value,
     **{COMP_KEY[key]: (lambda key: lambda c: component_value(c, key))(key) for key, *_ in CV.COMPONENTS},
 }
 _TOK: dict = {}
@@ -3398,7 +3432,7 @@ def contest_coverage(c: dict, rel: str) -> str:
         groups.append(f'<div class="cc-g"><b>{esc(g)}</b>' + "".join(pills) + "</div>")
     want = ('<p class="cc-w"><b>Wanted</b> ' + ", ".join(esc(w) for w in wanted) + f'. <a href="{rel}about.html#contribute">Have any of it?</a></p>' if wanted
             else '<p class="cc-w"><b>Complete</b> — we hold everything we track for this contest.</p>')
-    return '<div class="cc">' + "".join(groups) + want.replace("</p>", " " + help_link("status", rel, "what the colours mean") + "</p>") + "</div>"
+    return '<div class="cc">' + ladder_steps(c) + "".join(groups) + want.replace("</p>", " " + help_link("status", rel, "what the colours mean") + "</p>") + "</div>"
 
 
 # ---- matrices: where exactly something is missing ----
@@ -3472,48 +3506,173 @@ def season_strips(cs: list[dict], rel: str, scope: dict) -> str:
 
 
 
-def group_bars(label: str, rows: list[tuple[str, list[dict], dict]], cls: str = "", extra_heads: list[str] | None = None) -> str:
-    """Groups of contests side by side (regions, series): a row per group, a small bar per facet.
-    Sorts on the share held; every segment opens its contests."""
-    heads = [th(label)] + (extra_heads or []) + [th("contests", num=True)] + group_heads(GROUP_FACETS)
-    body = [f'<tr>{lab}<td class="num">{n_link(len(cs), "", scope)}</td>{group_cells(cs, "", scope, GROUP_FACETS)}</tr>' for lab, cs, scope in rows]
+# ---- progress: four ladders, a ring each (coverage.LADDERS; trial of 2026-12-10) ----
+# A ring is the contests of a group split by the level we hold, best first, so the end of each band sits at the
+# share that has that level or better. The number in the middle is that share for one level: the top one, unless
+# the reader picks another (site.js; the choice is kept in the address, #lv:problems=statement).
+def _ring_pt(t: float, r: float) -> str:
+    """A point of the half ring: t degrees from its left end, over the top."""
+    return f"{100 - r * math.cos(math.radians(t)):.2f},{100 - r * math.sin(math.radians(t)):.2f}"
+
+
+def _ring_band(t0: float, t1: float, R: int = 92, r: int = 62) -> str:
+    return f"M{_ring_pt(t0, R)}A{R},{R} 0 0 1 {_ring_pt(t1, R)}L{_ring_pt(t1, r)}A{r},{r} 0 0 0 {_ring_pt(t0, r)}Z"
+
+
+def _ladder_counts(cs: list[dict], key: str) -> tuple[Counter, list[int]]:
+    """How many contests hold each level, and per level (best first) how many hold it or better."""
+    cnt = Counter(lad(c, key)["held"] for c in cs)
+    cum, run = [], 0
+    for lk, *_ in CV.LADDER[key][1]:
+        run += cnt[lk]
+        cum.append(run)
+    return cnt, cum
+
+
+def _or_better(lab: str, levels: tuple, j: int) -> str:
+    return f"{lab}: {levels[j][1]}" + (" or better" if j else "")
+
+
+def _sort_key(p: list[int], i: int = 0) -> int:
+    """What a table sorts a ladder cell by: the share at level i or better, ties broken by the next two levels down."""
+    at = lambda j: p[min(i + j, len(p) - 1)]
+    return at(0) * 10 ** 6 + at(1) * 10 ** 3 + at(2)
+
+
+LADDER_NOTE = {
+    "website": "A contest that had no website counts by its report alone: with the report held it is complete.",
+    "problems": "A level is held when we hold it for every problem of the contest. Statements and solutions without test data count as statement.",
+    "data": "Name, full date and location: how many of the three the catalogue records.",
+    "results": "A complete frozen scoreboard with nothing else counts as a team list.",
+}
+
+
+def gauge(cs: list[dict], key: str, rel: str, scope: dict | None) -> str:
+    """One ladder of a group of contests as a half ring. Every band, every label and the number open their contests."""
+    lab, levels = CV.LADDER[key]
+    n = len(cs)
+    cnt, cum = _ladder_counts(cs, key)
+    href = lambda v: None if scope is None else flt_href(rel, {**RAN, **scope, "progress": v})
+    bands, chips, t = [], [], 0.0
+    for lk, ll, q in levels + ((CV.NOTHING, CV.NOTHING, "0"),):
+        k = cnt[lk]
+        if not k:
+            continue
+        t1 = min(180.0, t + 180 * k / n)
+        tip = f"{lab}: {ll} — {num(k)} of {num(n)} ({pct(k, n)}%)"
+        path = f'<path class="lv-{q}" d="{_ring_band(t, t1)}"><title>{esc(tip)}</title></path>'
+        body = f'<i class="sw lv-{q}"></i>{esc(ll)} <b>{num(k)}</b>'
+        h = href(f"{lab}: {ll}")
+        bands.append(path if h is None else f'<a data-n="{k}" href="{esc(h)}">{path}</a>')
+        chips.append(f'<span class="ch">{body}</span>' if h is None else f'<a class="ch" data-n="{k}" href="{esc(h)}" title="{esc(tip)}">{body}</a>')
+        t = t1
+    for word, tip in (("can move up", "a copy of a better level is known at an address, not held, and not lost: fetching it moves the contest up"),
+                      ("partly above its level", "a part of a higher level is held: some of the problems, not all")):
+        k = share(cs, {"progress": f"{lab}: {word}"})
+        if k:
+            body = (f'<i class="sw ql"></i>' if word == "can move up" else '<i class="sw st-h"></i>') + f'{word} <b>{num(k)}</b>'
+            h = href(f"{lab}: {word}")
+            chips.append(f'<span class="ch" title="{esc(tip)}">{body}</span>' if h is None else f'<a class="ch" data-n="{k}" href="{esc(h)}" title="{esc(tip)}">{body}</a>')
+    lv = [{"k": levels[j][0], "n": cum[j], "p": pct(cum[j], n), "t": round(180 * cum[j] / n, 2), "h": href(_or_better(lab, levels, j))} for j in range(len(levels))]
+    top = lv[0]
+    words = lambda k: f'{num(k)} contest{"" if k == 1 else "s"}'
+    mid = f'<text class="g-n" x="100" y="88">{top["p"]}%</text><text class="g-s" x="100" y="103">{words(top["n"])}</text>'
+    mid = f'<g class="g-c">{mid}</g>' if top["h"] is None else f'<a class="g-c" data-n="{top["n"]}" href="{esc(top["h"])}">{mid}</a>'
+    opts = "".join(f'<option value="{esc(levels[j][0])}">{esc(levels[j][1])}{" or better" if j else ""}</option>' for j in range(len(levels)))
+    return (f'<div class="gg" data-g="{key}" data-lv="{esc(json.dumps(lv))}" title="{esc(LADDER_NOTE[key])}">'
+            f'<svg class="gr" viewBox="0 0 200 108" role="img" aria-label="{esc(lab)}: {top["p"]}% at the top level, {esc(levels[0][1])}">'
+            + "".join(bands) + f'<line class="g-t" x1="4" y1="100" x2="42" y2="100" transform="rotate({top["t"]} 100 100)"/>' + mid + "</svg>"
+            f'<div class="g-h"><b>{esc(lab.capitalize())}</b><select class="g-p" aria-label="{esc(lab)}: the level the number counts" title="the number counts the contests at this level or better">{opts}</select></div>'
+            '<div class="fc g-k">' + "".join(chips) + "</div></div>")
+
+
+GAUGE_KEY = ('<p class="key ck gk"><b>Each ring counts contests</b>, split by the level we hold, best first; the number is the share at the chosen level or better. '
+             '<i class="sw lv-a"></i> complete <i class="sw lv-b"></i><i class="sw lv-c j"></i> pretty good <i class="sw lv-d"></i> not great '
+             '<i class="sw lv-e"></i><i class="sw lv-f j"></i><i class="sw lv-g j"></i> next to nothing <i class="sw lv-0"></i> nothing held '
+             '<i class="sw ql"></i> a copy is known, not held</p>')
+
+
+def gauges(cs: list[dict], rel: str, scope: dict | None) -> str:
+    """The four rings of a group of contests, the same wherever contests are counted."""
+    cs = [c for c in cs if did_run(c)]
+    if not cs:
+        return ""
+    return '<div class="gs">' + "".join(gauge(cs, key, rel, scope) for key, *_ in CV.LADDERS) + "</div>" + GAUGE_KEY
+
+
+def ladder_heads() -> list[str]:
+    return [th(esc(lab), title=f"{lab}: the contests of the row split by the level we hold; the percentage is the share at the level chosen in the ring "
+                               f"above ({levels[0][1]} unless changed), or better. Sorts on it, ties by the next level down; a segment opens its contests.")
+            for _key, lab, levels in CV.LADDERS]
+
+
+def ladder_cells(cs: list[dict], rel: str, scope: dict | None) -> str:
+    """The progress cells of one row of a table of groups: per ladder a small banded bar and the share at the chosen level."""
+    cs = [c for c in cs if did_run(c)]
+    n = len(cs)
+    if not n:
+        return "".join('<td class="gb muted" data-v="">–</td>' for _k in CV.LADDERS)
+    out = []
+    for key, lab, levels in CV.LADDERS:
+        cnt, cum = _ladder_counts(cs, key)
+        p = [pct(k, n) for k in cum]
+        segs = []
+        for lk, ll, q in levels + ((CV.NOTHING, CV.NOTHING, "0"),):
+            k = cnt[lk]
+            if k:
+                tip = f"{lab}: {ll} — {num(k)} of {num(n)} ({pct(k, n)}%)"
+                segs.append(f'<i class="lv-{q}" style="flex:{k}" title="{esc(tip)}"></i>' if scope is None else
+                            f'<a class="lv-{q}" style="flex:{k}" data-n="{k}" href="{esc(flt_href(rel, {**RAN, **scope, "progress": f"{lab}: {ll}"}))}" title="{esc(tip)}"></a>')
+        out.append(f'<td class="gb lg" data-m="{key}" data-c="{",".join(map(str, p))}" data-v="{_sort_key(p)}"><span class="sb sm">' + "".join(segs)
+                   + f'</span><span class="gp">{p[0]}%</span></td>')
+    return "".join(out)
+
+
+def group_ladders(label: str, rows: list[tuple[str, list[dict], dict]], cls: str = "", extra_heads: list[str] | None = None) -> str:
+    """Groups of contests side by side (regions, series): a row per group, a banded bar per ladder."""
+    heads = [th(label)] + (extra_heads or []) + [th("contests", num=True)] + ladder_heads()
+    body = [f'<tr>{lab}<td class="num">{n_link(len(cs), "", scope)}</td>{ladder_cells(cs, "", scope)}</tr>' for lab, cs, scope in rows]
     return table(heads, body, cls)
 
 
-# ---- the headline measures ----
-MEASURES = (   # every one counts contests: (label, the list of those that have it, the list of those that do not)
-    ("with a scoreboard", {"results": "scoreboard"}, {"results": "no scoreboard"}),
-    ("with any result", {"results": "any result"}, {"results": "not held"}),
-    ("with every statement", {"statements": "all"}, {"statements": "wanted"}),
-    ("with every package", {"packages": "all"}, {"packages": "wanted"}),
-    ("with the website", {"website": "held"}, {"website": "wanted"}),
-    ("with the full date", {"meta": "full date: have"}, {"meta": "full date: missing"}),
-)
-
-
-def headline_tiles(cs: list[dict], rel: str, scope: dict | None) -> str:
-    """The six headline numbers of a set of contests, each with two links: the contests that
-    have it, and the ones that do not."""
-    cs = [c for c in cs if did_run(c)]
-    n = len(cs)
-    tiles = []
-    for lab, have, miss in MEASURES:
-        k, m = share(cs, have), share(cs, miss)
-        d = n - (share(cs, {"website": "none"}) if "website" in have else 0)   # none (there is none to have) does not count against the share
-        tiles.append(f'<div class="pt"><b>{n_link(k, rel, None if scope is None else {**scope, **have})} <i class="pc">{pct(k, d)}%</i></b>'
-                     f'<span class="tl-l">{esc(lab)}</span><span class="meter"><i style="width:{pct(k, d)}%"></i></span>'
-                     + (f'<span class="tm">{n_link(m, rel, None if scope is None else {**scope, **miss}, f"{num(m)} wanted")}</span>' if m else "") + "</div>")
-    return "".join(tiles)
+def ladder_steps(c: dict) -> str:
+    """A contest's place on the four ladders: a row of steps per ladder, worst to best, filled up to the level we hold
+    (in that level's colour); outlined blue up to the level a known source would give; half filled where a part is held."""
+    rows = []
+    for key, lab, levels in CV.LADDERS:
+        L = lad(c, key)
+        if key == "website" and L.get("no_site"):
+            levels = (("website", "report (the contest had no website)", "a"),)
+        ks = [k for k, *_ in levels]
+        hi = ks.index(L["held"]) if L["held"] in ks else len(ks)
+        kn = ks.index(L["known"]) if L["known"] in ks else len(ks)
+        q = levels[hi][2] if hi < len(ks) else "0"
+        steps = []
+        for j in reversed(range(len(levels))):
+            ll = levels[j][1]
+            if j >= hi:
+                steps.append(f'<i class="lv-{q}" title="{esc(ll)}: held"></i>')
+            elif j >= kn:
+                steps.append(f'<i class="st-k" title="{esc(ll)}: {LINK_ONLY}"></i>')
+            else:
+                steps.append(f'<i class="{"st-h" if L["partly"] and j == hi - 1 else "st-0"}" title="{esc(ll)}: {"held in part" if L["partly"] and j == hi - 1 else "not held"}"></i>')
+        text = esc(levels[hi][1] if hi < len(ks) else CV.NOTHING)
+        if kn < hi:
+            text += f' <span class="st-u">can move up to {esc(levels[kn][1])}</span>'
+        elif L["partly"]:
+            text += ' <span class="muted">and a part of more</span>'
+        rows.append(f'<div class="ls" title="{esc(LADDER_NOTE[key])}"><b>{esc(lab)}</b><span class="st">{"".join(steps)}</span><span class="ls-t">{text}</span></div>')
+    return '<div class="lss">' + "".join(rows) + "</div>"
 
 
 def group_nums(cs: list[dict], rel: str, scope: dict | None, extra: str = "") -> str:
     """The numbers strip of a group of contests, the same wherever contests are counted (the archive, a
-    season, a series, a location): how many ran, then the six headline counts, each with its share and
-    the list of what is missing. `scope`: what picks these contests in the contest list; `extra`: more tiles."""
+    season, a series, a location): how many ran (and any `extra` tiles), then the four rings of progress
+    (gauges). `scope`: what picks these contests in the contest list."""
     st = content_counts(cs)
     first = (f'<div class="pt"><b>{n_link(st["n"], rel, scope)}</b><span class="tl-l">{"contest" if st["n"] == 1 else "contests"} ran'
              + (f' <span class="muted">+{st["upcoming"]} upcoming</span>' if st["upcoming"] else "") + "</span></div>")
-    return '<div class="pts">' + first + headline_tiles(cs, rel, scope) + extra + "</div>"
+    return '<div class="pts">' + first + extra + "</div>" + gauges(cs, rel, scope)
 
 
 def coverage_page(series_docs: dict, contests: dict) -> str:
@@ -3534,11 +3693,12 @@ def coverage_page(series_docs: dict, contests: dict) -> str:
            "or a source we hold a copy of. A problem set's page on an online judge is a link, not a copy: what we hold of it is the online judge's list of problems, not the statements; "
            "a problem's own page on an online judge, when we hold it, counts as that problem's statement.</p>"]
 
-    b.append('<h2 id="region">By region</h2><p class="note">The percentage is the share in the best answer; click a header to sort by it. Every segment opens its contests.</p>')
+    b.append('<h2 id="region">By region</h2><p class="note">One bar per ladder, split by level; the percentage is the share at the level chosen in the rings at the top (the best one unless changed), or better. '
+             "Click a header to sort by it. Every segment opens its contests.</p>")
     by_reg = {r: [c for c in cs if SERIES_REGION.get(SERIES_OF[c["id"]]) == r] for r in REGIONS}
     rows = [(f'<td class="nw">{n_link(len(by_reg[r]), "", {"region": r}, esc(r))}</td>', by_reg[r], {"region": r}) for r in REGIONS]
     rows.append(('<td class="nw"><b>all</b></td>', cs, {}))
-    b.append(group_bars("region", rows))
+    b.append(group_ladders("region", rows))
 
     b.append('<h2 id="series">By series</h2><p class="note">Sorted by the number of contests we hold no result of — the top of this table is where a find matters most. '
              "A series' own page shows it edition by edition.</p>")
@@ -3550,7 +3710,7 @@ def coverage_page(series_docs: dict, contests: dict) -> str:
         y0, y1 = series_years(series_docs[s])
         srows.append((share(lst, {"results": "not held"}), len(lst), s, (f'<td class="nw">{link_series(s, "")}</td><td class="nw">{esc(SERIES_REGION.get(s, ""))}</td>'
                                                                        f'<td class="nw" data-v="{y0}">{y0}–{y1}</td>', lst, {"series": s})))
-    b.append(group_bars("series", [r for *_x, r in sorted(srows, key=lambda x: (-x[0], -x[1], x[2]))], "flt", [th("region", f=True), th("years")]))
+    b.append(group_ladders("series", [r for *_x, r in sorted(srows, key=lambda x: (-x[0], -x[1], x[2]))], "flt", [th("region", f=True), th("years")]))
     return page("Coverage", "\n".join(b), "", "coverage.html")
 
 
@@ -3900,7 +4060,8 @@ for which we hold every statement, not a number of problems; and recorded is not
 its problems unlisted. What a contest advances to and the editions before and after it are not part of coverage: “none” is a valid answer there, so they
 are never wanted — they can only be wrong, and a correction is welcome (see <a href="#contribute">Contribute</a>).</p>
 <p class="intro">Wherever contests are counted — the <a href="coverage.html">whole archive</a>, a season, a series, a location — coverage is shown the same way and
-in the same order: the headline numbers, then a panel with a bar per question split by answer, then where it is wanted along the group's own axis. <b>Every segment, every label under a bar, every square and every number is a link</b>: it opens the <a href="contest/index.html">contest list</a>
+in the same order: four rings of progress (results, problems, website, contest data: each the contests split by the level we hold, best first, the number
+being the share at the chosen level or better), then a panel with a bar per question split by answer, then where it is wanted along the group's own axis. <b>Every segment, every label under a bar, every square and every number is a link</b>: it opens the <a href="contest/index.html">contest list</a>
 filtered to exactly those contests. The filters are in the bar above that list, the coverage ones on its second line, and they combine; the page
 address carries them (<code>contest/index.html#f:region=Europe&amp;website=wanted</code>), so a filtered list can be shared. To see <i>where</i> something is wanted:
 a series' page has a square per edition and question, a season's page a square per contest and question, the coverage page and a location's page a strip per question
@@ -4025,7 +4186,8 @@ def build(out: Path):
     # a website is held when the contest has a `web` source and we hold a crawl of it (or a copy of the source):
     # a crawl seeded from a document that is not a website source (a PDF, a results page) is not a website
     COV = CV.Coverage(series_docs, SETS, held=src_held, placed=lambda c: bool(held_at(c)[0]),
-                      web_held=lambda c: any(src_held(c, s) for s in by_role(c, "web")))   # the card follows the Website section: a held copy of a web source
+                      web_held=lambda c: any(src_held(c, s) for s in by_role(c, "web")),   # the card follows the Website section: a held copy of a web source
+                      lost=lambda c, s: bool(avail(s["url"], c["id"], s)["lost"]))   # a lost source is not a copy we could fetch (the known level of a ladder)
 
     # ---- contests, series, seasons ----
     for cid, c in contests.items():

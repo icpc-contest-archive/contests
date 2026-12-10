@@ -19,6 +19,8 @@ A record:
     pmeta          {names, letters, short_names, uuids: all | some | missing}
     website        "held" | "no copy" | "no address" | "none"
     meta           {name, date, location, cms: have | missing | none}
+    ladder         {results, problems, website, data: {held, known, partly}}   the four measures of progress, each
+                   one level on a line of levels (LADDERS; trial of 2026-12-10)
 
 "Held" always means we hold a copy (ruling of 2026-11-15): a source we only know the address of
 is `link only` / `no copy` / `fetch`, never counted as held. The words of the answers (ruling of
@@ -50,6 +52,45 @@ PMETA = (("names", "names"), ("letters", "letters"), ("short_names", "short name
 # only possibly wrong, and that is for fact-checking (review mode), not for coverage.
 META = (("name", "name"), ("date", "full date"), ("location", "location"), ("cms", "CMS id"))
 WEBSITE = ("held", "no copy", "no address", "none")
+# The first season whose contests are expected to have had a website. An earlier contest with no `web` source
+# had none: its website answer is "none" without anyone marking it (trial of 2026-12-10; the season is a first guess).
+WEB_FROM = 1996
+
+# ---- ladders: progress as four measures, each a line of levels, best first (trial of 2026-12-10) ----
+# A contest is at ONE level of each ladder: the highest it reaches in full. Counting "this level or better"
+# gives one number per level; the top one is the default everywhere.
+#   (key, label, ((level key, label, colour), ...))    colours: a dark green (complete), b green, c light green,
+#   d yellow, e orange, f red, g light red; below every ladder is NOTHING (white: a hole).
+# results   the results ladder as it is; a complete frozen scoreboard with nothing else counts as a team list
+# problems  package > statement, data, solutions > statement, data > statement > names > count only
+#           (a simplification: statement and solutions without data counts as statement)
+# website   website > report; for a contest that had no website, its report is the top
+# data      name, full date, location: how many of the three are recorded
+NOTHING = "nothing"
+LADDERS = (
+    ("results", "results", (("scoreboard", "scoreboard", "a"), ("standings", "standings", "b"), ("rankings", "rankings", "d"),
+                            ("winners", "winners", "e"), ("teams", "team list", "f"))),
+    ("problems", "problems", (("package", "package", "a"), ("material", "statement, data, solutions", "b"), ("data", "statement, data", "c"),
+                              ("statement", "statement", "d"), ("names", "names", "f"), ("count", "count only", "g"))),
+    ("website", "website", (("website", "website", "a"), ("report", "report", "d"))),
+    ("data", "contest data", (("3", "all three", "a"), ("2", "two of three", "c"), ("1", "one of three", "d"))),
+)
+LADDER = {k: (lab, levels) for k, lab, levels in LADDERS}
+DATA_FIELDS = ("name", "date", "location")   # contest data on its ladder; the CMS id is an identifier, not a fact about the contest
+
+
+def level_keys(key: str) -> tuple:
+    """The levels of a ladder, best first, with NOTHING at the bottom."""
+    return tuple(k for k, *_ in LADDER[key][1]) + (NOTHING,)
+
+
+def level_label(key: str, level: str) -> str:
+    return next((lab for k, lab, _q in LADDER[key][1] if k == level), NOTHING)
+
+
+def season_year(c: dict) -> int:
+    """The season (end year) of a contest; the id year stands in where none is recorded."""
+    return c.get("season") or int(c["id"].rsplit("-", 1)[1])
 SET_STATES = ("listed", "partly listed", "count only", "source only", "missing")
 DIVISION = re.compile(r"(?i)^\s*div(ision)?\.?\s*\w+\s*$")
 
@@ -110,14 +151,17 @@ def _share(n: int, total: int) -> str:
 
 
 class Coverage:
-    def __init__(self, series_docs: dict, sets: dict, held=None, web_held=None, placed=None):
+    def __init__(self, series_docs: dict, sets: dict, held=None, web_held=None, placed=None, lost=None):
         """`held(contest, source)`: do we hold a copy that is the document (default: any capture reference);
         `web_held(contest)`: do we hold the website (default: a held `web` source);
-        `placed(contest)`: is it in the location tree (default: it has `sites`)."""
+        `placed(contest)`: is it in the location tree (default: it has `sites`);
+        `lost(contest, source)`: is the source gone for good (default: never) — a lost source is not a copy we could fetch."""
         self.sets = sets
         self.held = held or (lambda c, s: bool(archived(s)))
         self.web_held = web_held or (lambda c: any(self.held(c, s) for s in by_role(c, "web")))
         self.placed = placed or (lambda c: bool(c.get("sites")))
+        self.lost = lost or (lambda c, s: False)
+        self._reach: dict = {}
         self.contests: dict = {c["id"]: c for doc in series_docs.values() for c in doc["contests"]}
         self._rec: dict = {}
         self._set: dict = {}
@@ -167,8 +211,9 @@ class Coverage:
                             and not is_practice(s) and self.held(c, s)}
         return self._per[k]
 
-    def _material(self, doc: dict, members: list[dict]) -> dict:
-        """{component: state} for a set (or, with doc {}, for one contest that has no set)."""
+    def _material(self, doc: dict, members: list[dict], reach: set | None = None) -> dict:
+        """{component: state} for a set (or, with doc {}, for one contest that has no set). `reach` collects the
+        kinds a source we hold no copy of would give, lost sources left out (the known level of the ladder)."""
         srcs = [(c, s) for c in members for s in sources(c)]
         psrc = [(c, s) for c, s in srcs if {"problemset", "problem"} & set(s["roles"]) and not is_practice(s)]
         unknown = any(contains(s) is None for _c, s in psrc)
@@ -191,6 +236,8 @@ class Coverage:
                 out[key] = "link only"
             else:
                 out[key] = "not recorded" if unknown else "not held"
+            if reach is not None and out[key] != "all" and any(not (self._counts(s) and self.held(c, s)) and not self.lost(c, s) for c, s in giving):
+                reach.add(key)
         eds = [(c, s) for c, s in srcs if "editorial" in s["roles"]]
         out["editorial"] = "all" if any(self.held(c, s) for c, s in eds) else "link only" if eds else "not held"
         return out
@@ -201,7 +248,8 @@ class Coverage:
         if sid not in self._set:
             doc = self.sets.get(sid) or {}
             members = [self.contests[m["contest"]] for m in doc.get("contests") or [] if m["contest"] in self.contests]
-            self._set[sid] = self._material(doc, members)
+            self._reach[sid] = set()
+            self._set[sid] = self._material(doc, members, self._reach[sid])
         return self._set[sid]
 
     def problems(self, c: dict) -> dict:
@@ -209,8 +257,9 @@ class Coverage:
         doc = self.sets.get(sid) if sid else None
         if doc is None:
             has = any({"problemset", "problem"} & set(s["roles"]) and not is_practice(s) for s in sources(c))
-            return {"set": "source only" if has else "missing", "problems": self._material({}, [c]),
-                    "pmeta": {k: "missing" for k, _l in PMETA}}
+            self._reach[c["id"]] = set()
+            return {"set": "source only" if has else "missing", "problems": self._material({}, [c], self._reach[c["id"]]),
+                    "pmeta": {k: "missing" for k, _l in PMETA}, "reach": self._reach[c["id"]]}
         probs = doc.get("problems") or []
         n = len(probs)
         letters = set(set_letters(doc, c["id"]).values())
@@ -225,7 +274,7 @@ class Coverage:
                  "uuids": _share(sum(1 for p in probs if p.get("uuid")), n) if state == "complete" or not n
                  else ("some" if any(p.get("uuid") for p in probs) else "missing")}
         return {"set": {"complete": "listed", "partial": "partly listed", "none": "count only"}[state],
-                "problems": self.set_record(sid), "pmeta": pmeta}
+                "problems": self.set_record(sid), "pmeta": pmeta, "reach": self._reach[sid]}
 
     # ---- website, metadata ----
     def website(self, c: dict) -> str:
@@ -233,7 +282,7 @@ class Coverage:
             return "held"
         if by_role(c, "web"):
             return "no copy"
-        return "none" if "web" in (c.get("none") or []) else "no address"
+        return "none" if "web" in (c.get("none") or []) or season_year(c) < WEB_FROM else "no address"
 
     def meta(self, c: dict) -> dict:
         return {"name": "have" if c.get("name") else "missing",
@@ -245,8 +294,67 @@ class Coverage:
     def record(self, c: dict) -> dict:
         cid = c["id"]
         if cid not in self._rec:
-            self._rec[cid] = {**self.results(c), **self.problems(c), "website": self.website(c), "meta": self.meta(c)}
+            r = {**self.results(c), **self.problems(c), "website": self.website(c), "meta": self.meta(c)}
+            r["ladder"] = self.ladders(c, r)
+            self._rec[cid] = r
         return self._rec[cid]
+
+    # ---- ladders ----
+    @staticmethod
+    def _problem_level(st: dict, names: str, listed: bool) -> str:
+        full = lambda k: st[k] == "all"
+        if full("package"):
+            return "package"
+        if full("statement") and full("data") and full("solutions"):
+            return "material"
+        if full("statement") and full("data"):
+            return "data"
+        if full("statement"):
+            return "statement"
+        return "names" if names == "all" else "count" if listed else NOTHING
+
+    def ladders(self, c: dict, r: dict) -> dict:
+        """{ladder: {held, known, partly}}: the level we hold in full, the level we would hold with a copy of every
+        source we know of (lost ones left out; equal to `held` when there is nothing to fetch), and `partly`: a part
+        of a higher level is held."""
+        out = {}
+        # results: the ladder; a complete frozen scoreboard alone is a team list (it lists the teams)
+        srcs = sources(c)
+        frozen = [s for s in srcs if "frozen_scoreboard" in s["roles"] and not s.get("scope")]
+        held = r["results"]
+        if held == "none":
+            held = "teams" if any(self.held(c, s) for s in frozen) else NOTHING
+        known = level_of([s for s in srcs if self.held(c, s) or not self.lost(c, s)])
+        if known == "none":
+            known = "teams" if any(self.held(c, s) or not self.lost(c, s) for s in frozen) else NOTHING
+        out["results"] = {"held": held, "known": known, "partly": False}
+        # problems
+        st, pm = r["problems"], r["pmeta"]
+        listed = r["set"] in ("count only", "partly listed", "listed") or pm["letters"] != "missing"
+        held = self._problem_level(st, pm["names"], listed)
+        would = {k: "all" if st[k] == "all" or k in r["reach"] else st[k] for k in ("statement", "data", "solutions", "package")}
+        if "package" in r["reach"]:
+            would.update({k: "all" for k in IN_PACKAGE})
+        known = self._problem_level(would, pm["names"], listed)
+        partly = any(st[k] == "some" for k in ("statement", "data", "solutions", "package")) or (held in ("count", NOTHING) and pm["names"] == "some")
+        out["problems"] = {"held": held, "known": known, "partly": partly}
+        # website: website > report; where the contest had no website, its report is the whole of it
+        no_site = r["website"] == "none"
+        reports = by_role(c, "report")
+        rep_held = any(self.held(c, s) for s in reports)
+        rep_known = rep_held or any(not self.lost(c, s) for s in reports)
+        top = lambda has: "website" if has and no_site else "report" if has else NOTHING
+        held = "website" if r["website"] == "held" else top(rep_held)
+        web_known = r["website"] == "held" or any(not self.lost(c, s) for s in by_role(c, "web"))
+        out["website"] = {"held": held, "known": "website" if web_known else top(rep_known), "partly": False, "no_site": no_site}
+        # contest data: how many of name, full date, location
+        n = sum(1 for k in DATA_FIELDS if r["meta"][k] == "have")
+        out["data"] = {"held": str(n) if n else NOTHING, "known": str(n) if n else NOTHING, "partly": False}
+        for key, L in out.items():   # the known level is never below the held one
+            ks = level_keys(key)
+            if ks.index(L["known"]) > ks.index(L["held"]):
+                L["known"] = L["held"]
+        return out
 
 
 # ---- facets: every coverage question in one list ----
@@ -321,6 +429,11 @@ def main() -> int:
     print("website       ", dict(Counter(r["website"] for r in recs)))
     for k, lab in META:
         print(f"{lab:14}", dict(Counter(r["meta"][k] for r in recs)))
+    for key, lab, _levels in LADDERS:
+        cnt = Counter(r["ladder"][key]["held"] for r in recs)
+        print(f"ladder {lab:13}", {level_label(key, k): cnt[k] for k in level_keys(key)},
+              " can move up", sum(r["ladder"][key]["known"] != r["ladder"][key]["held"] for r in recs),
+              " partly above", sum(r["ladder"][key]["partly"] for r in recs))
     return 0
 
 

@@ -145,6 +145,44 @@
   };
   day(); window.addEventListener('hashchange', day);
 
+  /* ---- progress rings: the level the number counts ("this level or better") is the reader's to pick ----
+     .gg[data-g]   a ring; data-lv = its levels, best first: {k: key, n: contests at it or better, p: percent, t: degrees, h: their list}
+     td.lg[data-m] a ladder cell of a table of groups; data-c = the percent at each level or better
+     The choice is kept in the address: #lv:problems=statement&results=standings                         */
+  const rings = Array.from(document.querySelectorAll('.gg'));
+  if (rings.length) {
+    const pick = {};
+    const show = () => {
+      rings.forEach(g => {
+        const lv = JSON.parse(g.dataset.lv), i = Math.max(0, lv.findIndex(l => l.k === pick[g.dataset.g])), L = lv[i];
+        g.querySelector('.g-n').textContent = L.p + '%';
+        g.querySelector('.g-s').textContent = L.n.toLocaleString('en-US') + (L.n === 1 ? ' contest' : ' contests');
+        g.querySelector('.g-t').setAttribute('transform', 'rotate(' + L.t + ' 100 100)');
+        const a = g.querySelector('a.g-c');
+        if (a && L.h) { a.setAttribute('href', L.h); a.dataset.n = L.n; }
+        g.querySelector('.g-p').value = L.k;
+        document.querySelectorAll('td.lg[data-m="' + g.dataset.g + '"]').forEach(c => {
+          const v = c.dataset.c.split(',').map(Number), at = j => v[Math.min(i + j, v.length - 1)];
+          c.dataset.v = at(0) * 1e6 + at(1) * 1e3 + at(2);
+          const p = c.querySelector('.gp'); if (p) p.textContent = at(0) + '%';
+        });
+      });
+    };
+    const read = () => {
+      if (!location.hash.startsWith('#lv:')) return;
+      location.hash.slice(4).split('&').forEach(kv => { const i = kv.indexOf('='); if (i > 0) pick[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); });
+    };
+    rings.forEach(g => g.querySelector('.g-p').addEventListener('change', e => {
+      const lv = JSON.parse(g.dataset.lv);
+      if (e.target.value === lv[0].k) delete pick[g.dataset.g]; else pick[g.dataset.g] = e.target.value;
+      const h = Object.keys(pick).map(k => k + '=' + encodeURIComponent(pick[k])).join('&');
+      history.replaceState(null, '', h ? '#lv:' + h : location.pathname + location.search);
+      show();
+    }));
+    read(); show();
+    window.addEventListener('hashchange', () => { read(); show(); });
+  }
+
   /* ---- search: one box in the header of every page; the index loads on first use ---- */
   const q = document.getElementById('q'), out = document.getElementById('hits');
   if (!q || !out) return;

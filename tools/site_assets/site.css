@@ -225,6 +225,42 @@ a.ch:hover, a.ch:hover b { color:var(--link); text-decoration:none; }
 .pt b .pc { font-style:normal; font-size:.62em; font-weight:400; color:var(--muted); margin-left:.15em; }
 .pt .tl-l { display:block; color:var(--muted); font-size:.86rem; }
 .pt .tm { display:block; margin-top:.2rem; font-size:.82rem; color:var(--muted); }
+/* ---- progress: four ladders (coverage.LADDERS). A level is a colour, the same on every ladder by what it means:
+   lv-a complete (dark green) · lv-b lv-c pretty good (greens) · lv-d not great (yellow) · lv-e lv-f lv-g next to nothing
+   (orange, reds) · lv-0 nothing held (white: a hole). Blue (ql) stays "a copy is known, not held". ---- */
+:root { --lv-b:#58ab52; --lv-c:#a9d77e; --lv-d:#f1cf46; --lv-e:#f09b48; --lv-f:#d8553f; --lv-g:#f1aca0; }
+@media (prefers-color-scheme: dark) { :root { --lv-b:#3f9a5f; --lv-c:#2f6f49; --lv-d:#d2ae38; --lv-e:#cf8040; --lv-f:#c4574a; --lv-g:#874b45; } }
+.lv-a { background:var(--held); fill:var(--held); } .lv-b { background:var(--lv-b); fill:var(--lv-b); } .lv-c { background:var(--lv-c); fill:var(--lv-c); }
+.lv-d { background:var(--lv-d); fill:var(--lv-d); } .lv-e { background:var(--lv-e); fill:var(--lv-e); } .lv-f { background:var(--lv-f); fill:var(--lv-f); }
+.lv-g { background:var(--lv-g); fill:var(--lv-g); }
+.lv-0 { background:var(--paper); fill:var(--paper); box-shadow:inset 0 0 0 1px var(--line); }
+/* the rings: one per ladder, at the top of every page that counts contests */
+.gs { display:flex; flex-wrap:wrap; gap:1rem 2.2rem; margin:.4rem 0 .3rem; align-items:flex-start; }
+.gg { width:15.5rem; }
+.gr { display:block; width:100%; height:auto; }
+.gr path { stroke:var(--paper); stroke-width:1.2; }
+.gr path.lv-0 { stroke:var(--line); stroke-width:1; }
+.gr a:hover path { filter:brightness(.88); }
+.gr .g-t { stroke:var(--ink); stroke-width:2.2; stroke-linecap:round; }
+.gr .g-n { font-size:27px; font-weight:600; text-anchor:middle; fill:var(--ink); font-variant-numeric:tabular-nums; }
+.gr .g-s { font-size:10.5px; text-anchor:middle; fill:var(--muted); }
+.gr a.g-c:hover text { fill:var(--link); }
+.g-h { display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin:.25rem 0 .1rem; }
+.g-h b { font-weight:600; white-space:nowrap; }
+.g-p { max-width:10rem; padding:.1rem .25rem; font:inherit; font-size:.82rem; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:.35rem; }
+.fc.g-k { margin:.25rem 0 0; }
+td.lg .gp { margin-left:.3rem; }
+.gk { margin-top:.2rem; }
+.sw.st-h, .st i.st-h { background:linear-gradient(90deg, var(--muted) 50%, var(--paper) 50%); box-shadow:inset 0 0 0 1px var(--line); }
+/* a contest's steps on the four ladders */
+.lss { flex-basis:100%; display:flex; flex-wrap:wrap; gap:.3rem 2rem; padding-bottom:.45rem; margin-bottom:.15rem; border-bottom:1px solid var(--line); }
+.ls { display:flex; align-items:center; gap:.5rem; font-size:.88rem; }
+.ls > b { font-size:.84rem; font-weight:600; color:var(--muted); }
+.st { display:inline-flex; gap:2px; }
+.st i { display:block; width:1.15rem; height:.74rem; border-radius:.16rem; }
+.st i.st-0 { background:var(--paper); box-shadow:inset 0 0 0 1px var(--line); }
+.st i.st-k { background:var(--paper); box-shadow:inset 0 0 0 2px var(--ql); }
+.st-u { color:var(--link); }
 /* a contest's own coverage card */
 .cc { display:flex; flex-wrap:wrap; gap:.4rem 1.7rem; max-width:96rem; margin:.4rem 0 1rem; padding:.6rem .85rem; border:1px solid var(--line); border-radius:.5rem; }
 .cc-g { display:flex; flex-wrap:wrap; align-items:center; gap:.25rem .3rem; }
