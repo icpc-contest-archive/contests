@@ -60,6 +60,8 @@ def main() -> int:
     for mf in sorted(archive.glob("*/*/website/*/site-manifest.json")):
         m = json.loads(mf.read_text())
         pages = m.get("pages") or {}
+        if m.get("emptied") and not any(pg.get("file") for pg in pages.values()):
+            continue    # emptied (archive/tools/trim_host_crawls.py): it held nothing of the contest, it is no website copy
         seed = (m.get("seeds") or [None])[0]
         seed_page = pages.get(seed) if seed else None
         if seed_page is None and pages:     # the seed under another spelling (http/https, www., :80, a slash), else a
@@ -111,7 +113,7 @@ def main() -> int:
     out = ROOT / "data" / "website-index.json"
     out.write_text(json.dumps({"generated": __import__("datetime").datetime.utcnow()
                                .strftime("%Y-%m-%dT%H:%M:%SZ"),
-                               "tool": "index_websites.py/1.0",
+                               "tool": "index_websites.py/1.1",
                                "sites": sites}, indent=1, ensure_ascii=False) + "\n")
     print(f"{len(sites)} website captures for {len(by_contest)} contests -> {out}")
     return 0
