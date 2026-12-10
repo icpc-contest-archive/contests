@@ -118,12 +118,22 @@ def derive_regions(series_docs: dict) -> None:
         SERIES_REGION[sid] = h.get("region") or ("International" if sid == "wf" else "Other")
 
 
+def region_slug(r: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", r.lower()).strip("-")
+
+
+def link_region(r: str, rel: str, label: str | None = None) -> str:
+    if not r or r not in REGIONS:
+        return esc(label or r)
+    return f'<a href="{rel}region/{region_slug(r)}.html">{esc(label or r)}</a>'
+
+
 def level_of(sid: str) -> str:
     return LEVEL_LABEL.get(SERIES_TIER.get(sid, ""), SERIES_TIER.get(sid, ""))
 
 
 # ---- page chrome ----
-NAV = (("season/index.html", "Seasons"), ("series/index.html", "Series"), ("contest/index.html", "Contests"),
+NAV = (("season/index.html", "Seasons"), ("region/index.html", "Regions"), ("series/index.html", "Series"), ("contest/index.html", "Contests"),
        ("problemset/index.html", "Problem sets"), ("problem/index.html", "Problems"), ("source/index.html", "Sources"),
        ("judge/index.html", "Online judges"), ("location/index.html", "Locations"))
 NAV2 = (("coverage.html", "Coverage"), ("about.html", "About"))
@@ -1949,7 +1959,7 @@ def contest_page(cid: str, c: dict, rel: str) -> str:
 
     # ---- facts ----
     d = ['<dl class="facts" id="facts">',
-         f"<dt>series</dt><dd>{R.U('series', link_series(sid, rel), sid)} <span class=\"muted\">{esc(level_of(sid))} · {esc(SERIES_REGION.get(sid, ''))}</span></dd>"]
+         f"<dt>series</dt><dd>{R.U('series', link_series(sid, rel), sid)} <span class=\"muted\">{esc(level_of(sid))} · {link_region(SERIES_REGION.get(sid, ''), rel)}</span></dd>"]
     if c.get("season"):
         d.append(f"<dt>season</dt><dd>{R.U('season', link_season(c['season'], rel), c['season'])}</dd>")
     d.append("<dt>date</dt><dd>" + R.U("date", link_date(c["date"], rel) if c.get("date") else '<span class="muted">not known</span>', c.get("date") or "") + "</dd>")
@@ -2126,7 +2136,7 @@ def series_page(sid: str, doc: dict, rel: str) -> str:
     seasons = [c["season"] for c in doc["contests"] if c.get("season")]
     d = ['<dl class="facts">',
          f"<dt>level</dt><dd>{R.U('level', esc(level_of(sid)), SERIES_TIER.get(sid, ''))}</dd>",
-         f"<dt>region</dt><dd>{R.U('region', esc(SERIES_REGION.get(sid, '')), SERIES_REGION.get(sid, ''))}</dd>",
+         f"<dt>region</dt><dd>{R.U('region', link_region(SERIES_REGION.get(sid, ''), rel), SERIES_REGION.get(sid, ''))}</dd>",
          f"<dt>editions</dt><dd>{len(doc['contests'])}, {y0}–{y1}"
          + (f' <span class="muted">· seasons {link_season(min(seasons), rel)} to {link_season(max(seasons), rel)}</span>' if seasons else "") + "</dd>"]
     d.append(("<dt>lineage</dt><dd>" if lineage_chips(doc, rel) else '<dt class="rvo">lineage</dt><dd class="rvo">') + lineage_chips(doc, rel, True)
@@ -2167,6 +2177,61 @@ def series_index(series_docs: dict, rel: str) -> str:
                 "the lineage column says what it continues from or as. The contest counts are editions that ran (upcoming ones after the +).</p>"
                 + table([th("series"), th("region", f=True), th("level", f=True), th("contests", num=True), th("years")] + group_heads() + [th("lineage")],
                         rows, "flt"), rel, "series/index.html")
+
+
+# ---- regions: the nine ICPC regions, each with its series and contests ----
+def region_series(r: str, series_docs: dict) -> list[str]:
+    return sorted(sid for sid in series_docs if SERIES_REGION.get(sid) == r)
+
+
+def region_contests(r: str, series_docs: dict) -> list[dict]:
+    return [c for sid in region_series(r, series_docs) for c in series_docs[sid]["contests"]]
+
+
+def region_page(r: str, series_docs: dict, rel: str) -> str:
+    sids = region_series(r, series_docs)
+    cs = region_contests(r, series_docs)
+    scope = {"region": r}
+    b = [crumbs(f'<a href="{rel}region/index.html">Regions</a>'), f"<h1>{esc(r)}</h1>",
+         f'<p class="lede">{plural(len(sids), "series", "series")} and {plural(len(cs), "contest")} in the {esc(r)} region.</p>',
+         group_nums(cs, rel, scope),
+         '<p class="tabs">Jump to: <a href="#coverage">coverage</a> <a href="#where">season by season</a> <a href="#series">series</a> <a href="#contests">contests</a></p>',
+         coverage_section(cs, rel, scope, "this region's contests", "Season by season",
+                          "A column per season, a row per question; each cell is that season's contests in this region split by answer, held at the bottom. "
+                          "A cell opens the contests of that season that still want it.", season_strips([c for c in cs if did_run(c)], rel, scope))]
+    rows = []
+    for sid in sids:
+        doc = series_docs[sid]
+        y0, y1 = series_years(doc)
+        rows.append(f'<tr><td class="name">{link_series(sid, rel)}<span class="sub">{esc(doc["series"].get("name", ""))}</span></td>'
+                    f'<td class="nw">{esc(level_of(sid))}</td>' + count_cell(doc["contests"], rel, {"series": sid})
+                    + f'<td class="nw" data-v="{y0}">{y0}–{y1}</td>' + group_cells(doc["contests"], rel, {"series": sid})
+                    + f'<td class="small">{lineage_chips(doc, rel)}</td></tr>')
+    b.append(f'<h2 id="series">Series <span class="n">{len(sids)}</span></h2>')
+    b.append(table([th("series"), th("level", f=True), th("contests", num=True), th("years")] + group_heads() + [th("lineage")], rows, "flt", "series-t"))
+    b.append(f'<h2 id="contests">Contests <span class="n">{len(cs)}</span></h2>')
+    b.append('<p class="note">Newest first. The same list, with every filter, is in the '
+             f'<a href="{esc(flt_href(rel, scope))}">contest list</a>.</p>')
+    b.append(key_line(rel, "results", "website", "held"))
+    cs_sorted = sorted(cs, key=lambda c: (season_of(c), c.get("date") or "", c["id"]), reverse=True)
+    b.append(contest_table(cs_sorted, rel, ("contest+name", "date", "location", "series+", "season", "results", "problems", "website"), "flt", "contests-t"))
+    return page(r, "\n".join(b), rel, "region/index.html")
+
+
+def region_index(series_docs: dict, rel: str) -> str:
+    rows = []
+    for r in REGIONS:
+        sids = region_series(r, series_docs)
+        cs = region_contests(r, series_docs)
+        ys = [series_years(series_docs[s]) for s in sids]
+        span = f'{min(y for y, _ in ys)}–{max(y for _, y in ys)}' if ys else ""
+        rows.append(f'<tr><td class="name">{link_region(r, rel)}</td><td class="num" data-v="{len(sids)}">{len(sids)}</td>'
+                    + count_cell(cs, rel, {"region": r}) + f'<td class="nw" data-v="{min((y for y, _ in ys), default="")}">{span}</td>'
+                    + group_cells(cs, rel, {"region": r}) + "</tr>")
+    return page("Regions", "<h1>Regions</h1>"
+                f'<p class="intro">The {len(REGIONS)} ICPC regions. Every series belongs to one; a region\'s page lists its series and all their contests. '
+                "The contest counts are contests that ran (upcoming ones after the +).</p>"
+                + table([th("region"), th("series", num=True), th("contests", num=True), th("years")] + group_heads(), rows), rel, "region/index.html")
 
 
 # ---- seasons ----
@@ -3663,8 +3728,8 @@ def landing_page(series_docs: dict, contests: dict) -> str:
     st = content_counts(cs)
     dark = sum(1 for c in cs if did_run(c) and rec(c)["results"] == "none")
     n_caps = sum(len(R.get("captures") or []) for L in RES.locs.values() for R in L["resources"].values())
-    tiles = [(len(BY_SEASON), "seasons", "season/index.html"), (len(series_docs), "series", "series/index.html"),
-             (st["all"], "contests", "contest/index.html"), (len(SETS), "problem sets", "problemset/index.html"),
+    tiles = [(len(BY_SEASON), "seasons", "season/index.html"), (len(REGIONS), "regions", "region/index.html"),
+             (len(series_docs), "series", "series/index.html"), (st["all"], "contests", "contest/index.html"), (len(SETS), "problem sets", "problemset/index.html"),
              (len(PROBLEMS), "problems", "problem/index.html"), (len(cited_docs()), "sources", "source/index.html"),
              (len(JUDGES), "online judges", "judge/index.html"), (len(LOC), "locations", "location/index.html")]
     seasons = [s for s in sorted(BY_SEASON, reverse=True) if any(contests[m].get("status") != "upcoming" for m in BY_SEASON[s])][:8]
@@ -3680,7 +3745,7 @@ def landing_page(series_docs: dict, contests: dict) -> str:
     rrows = []
     for r in REGIONS:
         n = sum(1 for c in cs if SERIES_REGION.get(SERIES_OF[c["id"]]) == r and c.get("status") != "upcoming")
-        rrows.append(f'<li>{n_link(n, "", {"region": r}, esc(r))} <span class="muted">{n_link(n, "", {"region": r}, plural(n, "contest"))}</span></li>')
+        rrows.append(f'<li>{link_region(r, "")} <span class="muted">{n_link(n, "", {"region": r}, plural(n, "contest"))}</span></li>')
     tiles_html = "".join(f'<div><b>{num(n)}</b><span><a href="{h}">{lab}</a></span></div>' for n, lab, h in tiles)
     srows_html, rrows_html = "".join(srows), "".join(rrows)
     nums_html = group_nums(cs, "", {})
@@ -3698,7 +3763,7 @@ We hold no result at all for {dark_html} of them, and {num(n_caps)} copies are h
 <h2>Start somewhere</h2>
 <div class="cols">
 <div><h3>Recent seasons</h3><ul class="plain">{srows_html}<li><a href="season/index.html">all {len(BY_SEASON)} seasons</a></li></ul></div>
-<div><h3>Regions</h3><ul class="plain">{rrows_html}</ul></div>
+<div><h3>Regions</h3><ul class="plain">{rrows_html}<li><a href="region/index.html">all {len(REGIONS)} regions</a></li></ul></div>
 <div><h3>Other views</h3><ul class="plain">
 <li><a href="calendar/index.html">Calendar</a> <span class="muted">every contest in date order</span></li>
 <li><a href="grid.html">The grid</a> <span class="muted">every contest on one screen</span></li>
@@ -3739,6 +3804,7 @@ def about_page() -> str:
 ))
     objects_dl = dl((
     ('<a href="season/index.html">Season</a>', "From the first regional to the World Finals it feeds. Shown as <i>2024–2025</i>. Its page is the advancement tree."),
+    ('<a href="region/index.html">Region</a>', "One of the nine ICPC regions (<i>Europe</i>). A series belongs to one region; its page lists the region's series and contests."),
     ('<a href="series/index.html">Series</a>', "A line of editions under one name (<i>nwerc</i>). Renamings and splits are recorded as lineage."),
     ('<a href="contest/index.html">Contest</a>', "One edition (<i>nwerc-2020</i>). The year in the id is the season label, not the date: an autumn regional postponed to January keeps its number."),
     ('<a href="problemset/index.html">Problem set</a>', "The problems a contest used; nearly always one set per contest, with the same id. Its page says what we hold of it, and what of that the ICPC Problem Archive holds."),
@@ -3901,7 +3967,7 @@ def build(out: Path):
     load_locations_tree(contests)
     index_sources(contests)
     out.mkdir(parents=True, exist_ok=True)
-    for sub in ("contest", "series", "season", "calendar", "problemset", "problem", "problems", "judge", "location", "source", "source/by-role", "assets"):
+    for sub in ("contest", "region", "series", "season", "calendar", "problemset", "problem", "problems", "judge", "location", "source", "source/by-role", "assets"):
         (out / sub).mkdir(parents=True, exist_ok=True)
     shutil.copytree(ASSETS, out / "assets", dirs_exist_ok=True)
     with (out / "assets" / "site.css").open("a") as css:   # one rule per judge logo (judge_mark)
@@ -3968,6 +4034,9 @@ def build(out: Path):
     for sid, doc in series_docs.items():
         (out / "series" / f"{sid}.html").write_text(series_page(sid, doc, "../"))
     (out / "series" / "index.html").write_text(series_index(series_docs, "../"))
+    for r in REGIONS:
+        (out / "region" / f"{region_slug(r)}.html").write_text(region_page(r, series_docs, "../"))
+    (out / "region" / "index.html").write_text(region_index(series_docs, "../"))
     for season, members in BY_SEASON.items():
         (out / "season" / f"{season}.html").write_text(season_page(season, members, "../"))
     (out / "season" / "index.html").write_text(season_index("../"))
