@@ -6,8 +6,11 @@ Each file: the live address first, resuming a cut transfer with Range requests w
 (neerc.ifmo.ru and sp.urfu.ru close connections after a few kB); else the latest 200 snapshot in the Wayback
 Machine (`id_` address, so the original bytes). An HTML answer for a non-HTML file counts as a failure. A file
 already fetched is skipped. Writes ../fetched-2026-12-10/fetched.json (address, where it came from, size, sha256).
+A host that cannot be reached (no answer, unknown name) is tried once, not five times. The Wayback Machine is asked
+once per folder (a prefix query, cached for the run) rather than once per file, with a pause between its requests
+and a wait-and-retry when it answers 503 or 429 (rate limit).
 Usage: cd ~/Claude/icpc-contests && python3 contests/tools/fetch_repo_gaps_2026_12_10.py"""
-import hashlib, json, sys, time, urllib.parse, urllib.request
+import hashlib, json, re, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT.parent / "fetched-2026-12-10"
@@ -56,7 +59,9 @@ def live(url, dest):
             if e.code in (403, 404, 410):
                 return None
             stall += 1; time.sleep(3)
-        except Exception:
+        except Exception as e:
+            if not have:  # never answered: the host is gone or unreachable, so no resuming to do
+                print("   live failed:", str(e)[:100]); return None
             stall += 1; time.sleep(3)
     if have and (not total or have >= total):
         part.rename(dest)
@@ -64,18 +69,48 @@ def live(url, dest):
     return None
 
 
+CDX = {}  # folder -> {address without scheme: latest timestamp of a 200 capture}
+LAST = [0.0]
+
+
+def wb_open(u, timeout):
+    """One Wayback request: at least 3 s after the previous one, waiting and retrying on 503/429."""
+    for wait in (30, 60, 120, 240, None):
+        time.sleep(max(0, LAST[0] + 3 - time.time()))
+        LAST[0] = time.time()
+        try:
+            return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=timeout)
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 503) or wait is None:
+                raise
+            print(f"   wayback answered {e.code}; waiting {wait} s"); time.sleep(wait)
+
+
+def key(u):
+    return re.sub(r"^https?://(www\.)?", "", u).replace(":80/", "/").lower()
+
+
 def wayback(url, dest):
-    q = ("https://web.archive.org/cdx/search/cdx?url=" + urllib.parse.quote(url, safe="")
-         + "&output=json&filter=statuscode:200&fl=timestamp&limit=-1")
-    try:
-        rows = json.loads(urllib.request.urlopen(urllib.request.Request(q, headers=UA), timeout=90).read() or b"[]")
-    except Exception as e:
-        print("   cdx failed:", e); return None
-    if len(rows) < 2:
+    folder = url.rsplit("/", 1)[0] + "/"
+    if folder not in CDX:
+        q = ("https://web.archive.org/cdx/search/cdx?url=" + urllib.parse.quote(re.sub(r"^https?://", "", folder), safe="")
+             + "&matchType=prefix&output=json&filter=statuscode:200&fl=original,timestamp")
+        try:
+            rows = json.loads(wb_open(q, 120).read() or b"[]")
+        except Exception as e:
+            print("   cdx failed:", e); return None
+        seen = {}
+        for orig, ts in rows[1:]:
+            k = key(orig)
+            if ts > seen.get(k, ""):
+                seen[k] = ts
+        CDX[folder] = seen
+        print(f"   wayback holds {len(seen)} addresses under {folder}")
+    ts = CDX[folder].get(key(url))
+    if not ts:
         return None
-    ts = rows[-1][0]
     try:
-        r = urllib.request.urlopen(urllib.request.Request(f"https://web.archive.org/web/{ts}id_/{url}", headers=UA), timeout=180)
+        r = wb_open(f"https://web.archive.org/web/{ts}id_/{url}", 180)
         b = r.read()
     except Exception as e:
         print("   wayback fetch failed:", e); return None
