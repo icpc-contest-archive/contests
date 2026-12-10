@@ -3597,7 +3597,7 @@ def gauges(cs: list[dict], rel: str, scope: dict | None) -> str:
     cs = [c for c in cs if did_run(c)]
     if not cs:
         return ""
-    return '<div class="gs">' + "".join(gauge(cs, key, rel, scope) for key, *_ in CV.LADDERS) + "</div>" + GAUGE_KEY
+    return '<div class="rings">' + "".join(gauge(cs, key, rel, scope) for key, *_ in CV.LADDERS) + "</div>" + GAUGE_KEY
 
 
 def ladder_heads() -> list[str]:
