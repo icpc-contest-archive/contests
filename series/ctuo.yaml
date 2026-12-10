@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/place_from_documents_2026_12_10.py.
+# Maintained in-repo; last bulk edit: tools/fix_felk_run_lists_2026_12_10.py.
 series:
   id: ctuo
   name: ICPC CTU Open
@@ -1498,11 +1498,6 @@ contests:
   - url: https://contest.felk.cvut.cz/08prg/
     roles:
     - web
-  - url: https://contest.felk.cvut.cz/08prg/submits.html
-    roles:
-    - web
-    note: 'lists the teams'' home directories with their submissions: 80 archives under https://contest.felk.cvut.cz/08prg/home/
-      (one per team); the archives are not captured (added 2026-12-08)'
   - url: https://contest.felk.cvut.cz/08prg/rank.html
     roles:
     - standings
@@ -1513,6 +1508,8 @@ contests:
     - ctuo/ctuo-2008/standings/20260901-live-eca6716d/rank.html
     url_state: live
     url_checked: '2026-11-16'
+    note: 'the page also lists the teams'' home directories with their submissions: 80 archives under
+      https://contest.felk.cvut.cz/08prg/home/ (one per team); the archives are not captured'
   - url: https://icpc.global/regionals/finder/CTU-Open-2009/standings
     roles:
     - standings
@@ -1773,10 +1770,18 @@ contests:
     - editorial
     url_state: live
     url_checked: '2026-11-23'
+  - url: https://contest.felk.cvut.cz/08prg/submits/index.html
+    roles:
+    - report
+    note: 'the run list: every submission with its time, team, problem, language and verdict (read 2026-12-10);
+      published on the contest''s site, linked from https://contest.felk.cvut.cz/08prg/ (added 2026-12-10)'
   problems:
     set: ctuo-2008
   provenance:
   - ICPC Problem Archive progress sheet (2026-11-01)
+  - https://contest.felk.cvut.cz/08prg/submits.html was cited (2026-12-08) as the page of the teams' home
+    directories; it answers 404 live and in the site capture of 2026-09-04, and was removed; the run list
+    is at 08prg/submits/index.html (2026-12-10)
 - id: ctuo-2009
   season: 2010
   name: 2009 CTU Open
@@ -2084,6 +2089,11 @@ contests:
     as_of: '20131106204521'
     url_state: live
     url_checked: '2026-11-23'
+  - url: https://contest.felk.cvut.cz/09prg/submits/index.html
+    roles:
+    - report
+    note: 'the run list: every submission with its time, team, problem, language and verdict (read 2026-12-10);
+      published on the contest''s site, linked from https://contest.felk.cvut.cz/09prg/ (added 2026-12-10)'
   problems:
     set: ctuo-2009
   provenance:
@@ -2387,6 +2397,11 @@ contests:
     - editorial
     url_state: live
     url_checked: '2026-11-23'
+  - url: https://contest.felk.cvut.cz/10prg/submits/index.html
+    roles:
+    - report
+    note: 'the run list: every submission with its time, team, problem, language and verdict (read 2026-12-10);
+      published on the contest''s site, linked from https://contest.felk.cvut.cz/10prg/ (added 2026-12-10)'
   problems:
     set: ctuo-2010
   provenance:
@@ -2422,9 +2437,8 @@ contests:
     - web
   - url: https://contest.felk.cvut.cz/11prg/submits.html
     roles:
-    - web
-    note: 'lists the teams'' home directories with their submissions: 124 archives under https://contest.felk.cvut.cz/11prg/home/
-      (one per team); the archives are not captured (added 2026-12-08)'
+    - report
+    note: 'the run list: every submission with its time, team, problem, language and verdict (read 2026-12-10)'
   - url: https://contest.felk.cvut.cz/11prg/solved/result.ps
     roles:
     - problem
@@ -2461,6 +2475,8 @@ contests:
     - ctuo/ctuo-2011/standings/20260901-live-e82e2469/rank.html
     url_state: live
     url_checked: '2026-11-16'
+    note: 'the page also lists the teams'' home directories with their submissions: 124 archives under
+      https://contest.felk.cvut.cz/11prg/home/ (one per team); the archives are not captured'
   - url: https://icpc.global/regionals/finder/CTU-Open-2012/standings
     roles:
     - standings
@@ -2712,6 +2728,8 @@ contests:
     of Ambiguous Result (H) (checked 2026-12-08)
   - https://contest.felk.cvut.cz/11prg/solved/result.pdf was filed as scoreboard; its copy is the statement
     of Ambiguous Result (H) (checked 2026-12-08)
+  - https://contest.felk.cvut.cz/11prg/submits.html was cited (2026-12-08) as the page of the teams' home
+    directories; it is the run list (report); the home directories are linked from rank.html (2026-12-10)
 - id: ctuo-2012
   season: 2013
   name: 2012 CTU Open
@@ -3121,9 +3139,8 @@ contests:
     - web
   - url: https://contest.felk.cvut.cz/13prg/submits.html
     roles:
-    - web
-    note: 'lists the teams'' home directories with their submissions: 90 archives under https://contest.felk.cvut.cz/13prg/home/
-      (one per team); the archives are not captured (added 2026-12-08)'
+    - report
+    note: 'the run list: every submission with its time, team, problem, language and verdict (read 2026-12-10)'
   - url: https://contest.felk.cvut.cz/13prg/rank.html
     roles:
     - scoreboard
@@ -3133,6 +3150,8 @@ contests:
     - ctuo/ctuo-2013/scoreboard/20140323-wayback-ee3009d1/rank.html
     url_state: live
     url_checked: '2026-11-16'
+    note: 'the page also lists the teams'' home directories with their submissions: 90 archives under
+      https://contest.felk.cvut.cz/13prg/home/ (one per team); the archives are not captured'
   - url: https://icpc.global/regionals/finder/CTU-Open-2014/standings
     roles:
     - standings
@@ -3409,6 +3428,8 @@ contests:
     of Fractional Lotion (A) (checked 2026-12-08)
   - https://contest.felk.cvut.cz/13prg/solved/fo.ps was filed as problem B; its copy is the statement
     of Fence Orthogonality (D) (checked 2026-12-08)
+  - https://contest.felk.cvut.cz/13prg/submits.html was cited (2026-12-08) as the page of the teams' home
+    directories; it is the run list (report); the home directories are linked from rank.html (2026-12-10)
 - id: ctuo-2014
   season: 2015
   name: 2014 CTU Open
@@ -3438,9 +3459,8 @@ contests:
     - web
   - url: https://contest.felk.cvut.cz/14prg/submits.html
     roles:
-    - web
-    note: 'lists the teams'' home directories with their submissions: 82 archives under https://contest.felk.cvut.cz/14prg/home/
-      (one per team); the archives are not captured (added 2026-12-08)'
+    - report
+    note: 'the run list: every submission with its time, team, problem, language and verdict (read 2026-12-10)'
   - url: https://contest.felk.cvut.cz/14prg/rank.html
     roles:
     - scoreboard
@@ -3450,6 +3470,8 @@ contests:
     - ctuo/ctuo-2014/scoreboard/20250430-wayback-90b950ca/rank.html
     url_state: live
     url_checked: '2026-11-16'
+    note: 'the page also lists the teams'' home directories with their submissions: 82 archives under
+      https://contest.felk.cvut.cz/14prg/home/ (one per team); the archives are not captured'
   - url: https://icpc.global/regionals/finder/CTU-Open-2015/standings
     roles:
     - standings
@@ -3637,6 +3659,8 @@ contests:
   - ICPC Problem Archive progress sheet (2026-11-01)
   - 'date 2014-10-18: the last day of the span its documents give (17 and 18 Oct); the contest day is
     not confirmed (rule of 2026-11-25, decision 30)'
+  - https://contest.felk.cvut.cz/14prg/submits.html was cited (2026-12-08) as the page of the teams' home
+    directories; it is the run list (report); the home directories are linked from rank.html (2026-12-10)
 - id: ctuo-2015
   season: 2016
   name: 2015 CTU Open
@@ -3666,9 +3690,8 @@ contests:
     - web
   - url: https://contest.felk.cvut.cz/15prg/submits.html
     roles:
-    - web
-    note: 'lists the teams'' home directories with their submissions: 84 archives under https://contest.felk.cvut.cz/15prg/home/
-      (one per team); the archives are not captured (added 2026-12-08)'
+    - report
+    note: 'the run list: every submission with its time, team, problem, language and verdict (read 2026-12-10)'
   - url: https://contest.felk.cvut.cz/15prg/rank.html
     roles:
     - scoreboard
@@ -3679,6 +3702,8 @@ contests:
     - ctuo/ctuo-2015/scoreboard/20260901-live-70e93573/rank.html
     url_state: live
     url_checked: '2026-11-16'
+    note: 'the page also lists the teams'' home directories with their submissions: 84 archives under
+      https://contest.felk.cvut.cz/15prg/home/ (one per team); the archives are not captured'
   - url: https://icpc.global/regionals/finder/CTU-Open-2016/standings
     roles:
     - standings
@@ -3982,6 +4007,8 @@ contests:
   - ICPC Problem Archive progress sheet (2026-11-01)
   - 'date 2015-10-24: the last day of the span its documents give (23 and 24 Oct); the contest day is
     not confirmed (rule of 2026-11-25, decision 30)'
+  - https://contest.felk.cvut.cz/15prg/submits.html was cited (2026-12-08) as the page of the teams' home
+    directories; it is the run list (report); the home directories are linked from rank.html (2026-12-10)
 - id: ctuo-2016
   season: 2017
   name: 2016 CTU Open
@@ -4014,9 +4041,8 @@ contests:
     - web
   - url: https://contest.felk.cvut.cz/16prg/submits.html
     roles:
-    - web
-    note: 'lists the teams'' home directories with their submissions: 95 archives under https://contest.felk.cvut.cz/16prg/home/
-      (one per team); the archives are not captured (added 2026-12-08)'
+    - report
+    note: 'the run list: every submission with its time, team, problem, language and verdict (read 2026-12-10)'
   - url: https://contest.felk.cvut.cz/16prg/rank.html
     roles:
     - scoreboard
@@ -4027,6 +4053,8 @@ contests:
     - ctuo/ctuo-2016/scoreboard/20260901-live-1678c88a/rank.html
     url_state: live
     url_checked: '2026-11-16'
+    note: 'the page also lists the teams'' home directories with their submissions: 95 archives under
+      https://contest.felk.cvut.cz/16prg/home/ (one per team); the archives are not captured'
   - url: https://icpc.global/regionals/finder/CTU-Open-2017/standings
     roles:
     - standings
@@ -4335,6 +4363,8 @@ contests:
   - ICPC Problem Archive progress sheet (2026-11-01)
   - 'date 2016-10-22: the last day of the span its documents give (21 and 22 Oct); the contest day is
     not confirmed (rule of 2026-11-25, decision 30)'
+  - https://contest.felk.cvut.cz/16prg/submits.html was cited (2026-12-08) as the page of the teams' home
+    directories; it is the run list (report); the home directories are linked from rank.html (2026-12-10)
 - id: ctuo-2017
   season: 2018
   name: 2017 CTU Open
@@ -4366,9 +4396,8 @@ contests:
     - web
   - url: https://contest.felk.cvut.cz/17prg/submits.html
     roles:
-    - web
-    note: 'lists the teams'' home directories with their submissions: 72 archives under https://contest.felk.cvut.cz/17prg/home/
-      (one per team); the archives are not captured (added 2026-12-08)'
+    - report
+    note: 'the run list: every submission with its time, team, problem, language and verdict (read 2026-12-10)'
   - url: https://contest.felk.cvut.cz/17prg/rank.html
     roles:
     - scoreboard
@@ -4379,6 +4408,8 @@ contests:
     - ctuo/ctuo-2017/scoreboard/20260901-live-5c4394a5/rank.html
     url_state: live
     url_checked: '2026-11-16'
+    note: 'the page also lists the teams'' home directories with their submissions: 72 archives under
+      https://contest.felk.cvut.cz/17prg/home/ (one per team); the archives are not captured'
   - url: https://icpc.global/regionals/finder/CTU-Open-2018/standings
     roles:
     - standings
@@ -4704,6 +4735,8 @@ contests:
     set: ctuo-2017
   provenance:
   - ICPC Problem Archive progress sheet (2026-11-01)
+  - https://contest.felk.cvut.cz/17prg/submits.html was cited (2026-12-08) as the page of the teams' home
+    directories; it is the run list (report); the home directories are linked from rank.html (2026-12-10)
 - id: ctuo-2018
   season: 2019
   name: 2018 CTU Open
@@ -4735,9 +4768,8 @@ contests:
     - web
   - url: https://contest.felk.cvut.cz/18prg/submits.html
     roles:
-    - web
-    note: 'lists the teams'' home directories with their submissions: 77 archives under https://contest.felk.cvut.cz/18prg/home/
-      (one per team); the archives are not captured (added 2026-12-08)'
+    - report
+    note: 'the run list: every submission with its time, team, problem, language and verdict (read 2026-12-10)'
   - url: https://contest.felk.cvut.cz/18prg/rank.html
     roles:
     - scoreboard
@@ -4748,6 +4780,8 @@ contests:
     - ctuo/ctuo-2018/scoreboard/20260901-live-1a583515/rank.html
     url_state: live
     url_checked: '2026-11-16'
+    note: 'the page also lists the teams'' home directories with their submissions: 77 archives under
+      https://contest.felk.cvut.cz/18prg/home/ (one per team); the archives are not captured'
   - url: https://icpc.global/regionals/finder/CTU-Open-2019/standings
     roles:
     - standings
@@ -5132,6 +5166,8 @@ contests:
     set: ctuo-2018
   provenance:
   - ICPC Problem Archive progress sheet (2026-11-01)
+  - https://contest.felk.cvut.cz/18prg/submits.html was cited (2026-12-08) as the page of the teams' home
+    directories; it is the run list (report); the home directories are linked from rank.html (2026-12-10)
 - id: ctuo-2019
   season: 2020
   name: 2019 CTU Open
@@ -5163,9 +5199,8 @@ contests:
     - web
   - url: https://contest.felk.cvut.cz/19prg/submits.html
     roles:
-    - web
-    note: 'lists the teams'' home directories with their submissions: 93 archives under https://contest.felk.cvut.cz/19prg/home/
-      (one per team); the archives are not captured (added 2026-12-08)'
+    - report
+    note: 'the run list: every submission with its time, team, problem, language and verdict (read 2026-12-10)'
   - url: https://contest.felk.cvut.cz/19prg/rank.html
     roles:
     - scoreboard
@@ -5176,6 +5211,8 @@ contests:
     - ctuo/ctuo-2019/scoreboard/20260901-live-8f1c3903/rank.html
     url_state: live
     url_checked: '2026-11-16'
+    note: 'the page also lists the teams'' home directories with their submissions: 93 archives under
+      https://contest.felk.cvut.cz/19prg/home/ (one per team); the archives are not captured'
   - url: https://icpc.global/regionals/finder/CTU-Open-2020/standings
     roles:
     - standings
@@ -5553,6 +5590,8 @@ contests:
   - ICPC Problem Archive progress sheet (2026-11-01)
   - 'date 2019-10-19: the last day of the span its documents give (18 and 19 Oct); the contest day is
     not confirmed (rule of 2026-11-25, decision 30)'
+  - https://contest.felk.cvut.cz/19prg/submits.html was cited (2026-12-08) as the page of the teams' home
+    directories; it is the run list (report); the home directories are linked from rank.html (2026-12-10)
 - id: ctuo-2021
   season: 2022
   name: 2021 ICPC CTU Open
@@ -5584,9 +5623,8 @@ contests:
     - web
   - url: https://contest.felk.cvut.cz/21prg/submits.html
     roles:
-    - web
-    note: 'lists the teams'' home directories with their submissions: 34 archives under https://contest.felk.cvut.cz/21prg/home/
-      (one per team); the archives are not captured (added 2026-12-08)'
+    - report
+    note: 'the run list: every submission with its time, team, problem, language and verdict (read 2026-12-10)'
   - url: https://contest.felk.cvut.cz/21prg/rank.html
     roles:
     - scoreboard
@@ -5597,6 +5635,8 @@ contests:
     - ctuo/ctuo-2021/scoreboard/20260901-live-f356992d/rank.html
     url_state: live
     url_checked: '2026-11-16'
+    note: 'the page also lists the teams'' home directories with their submissions: 34 archives under
+      https://contest.felk.cvut.cz/21prg/home/ (one per team); the archives are not captured'
   - url: https://icpc.global/regionals/finder/CTU-Open-2022/standings
     roles:
     - standings
@@ -6055,6 +6095,8 @@ contests:
   - ICPC Problem Archive progress sheet (2026-11-01)
   - 'date 2021-11-27: the last day of the span its documents give (26 and 27 Nov); the contest day is
     not confirmed (rule of 2026-11-25, decision 30)'
+  - https://contest.felk.cvut.cz/21prg/submits.html was cited (2026-12-08) as the page of the teams' home
+    directories; it is the run list (report); the home directories are linked from rank.html (2026-12-10)
 - id: ctuo-2022
   season: 2023
   name: 2022 ICPC CTU Open
@@ -6096,9 +6138,8 @@ contests:
     - web
   - url: https://contest.felk.cvut.cz/22prg/submits.html
     roles:
-    - web
-    note: 'lists the teams'' home directories with their submissions: 63 archives under https://contest.felk.cvut.cz/22prg/home/
-      (one per team); the archives are not captured (added 2026-12-08)'
+    - report
+    note: 'the run list: every submission with its time, team, problem, language and verdict (read 2026-12-10)'
   - url: https://contest.felk.cvut.cz/22prg/rank.html
     roles:
     - scoreboard
@@ -6109,6 +6150,8 @@ contests:
     - ctuo/ctuo-2022/scoreboard/20260901-live-a4dea32e/rank.html
     url_state: live
     url_checked: '2026-11-16'
+    note: 'the page also lists the teams'' home directories with their submissions: 63 archives under
+      https://contest.felk.cvut.cz/22prg/home/ (one per team); the archives are not captured'
   - url: https://icpc.global/regionals/finder/CTU-Open-2023/standings
     roles:
     - standings
@@ -6517,6 +6560,8 @@ contests:
     set: ctuo-2022
   provenance:
   - ICPC Problem Archive progress sheet (2026-11-01)
+  - https://contest.felk.cvut.cz/22prg/submits.html was cited (2026-12-08) as the page of the teams' home
+    directories; it is the run list (report); the home directories are linked from rank.html (2026-12-10)
 - id: ctuo-2023
   season: 2024
   name: 2023 ICPC CTU Open
@@ -6548,9 +6593,8 @@ contests:
     - web
   - url: https://contest.felk.cvut.cz/23prg/submits.html
     roles:
-    - web
-    note: 'lists the teams'' home directories with their submissions: 68 archives under https://contest.felk.cvut.cz/23prg/home/
-      (one per team); the archives are not captured (added 2026-12-08)'
+    - report
+    note: 'the run list: every submission with its time, team, problem, language and verdict (read 2026-12-10)'
   - url: https://contest.felk.cvut.cz/23prg/rank.html
     roles:
     - scoreboard
@@ -6561,6 +6605,8 @@ contests:
     - ctuo/ctuo-2023/scoreboard/20260901-live-615e7bee/rank.html
     url_state: live
     url_checked: '2026-11-16'
+    note: 'the page also lists the teams'' home directories with their submissions: 68 archives under
+      https://contest.felk.cvut.cz/23prg/home/ (one per team); the archives are not captured'
   - url: https://icpc.global/regionals/finder/CTU-Open-2024/standings
     roles:
     - standings
@@ -6976,6 +7022,8 @@ contests:
     set: ctuo-2023
   provenance:
   - ICPC Problem Archive progress sheet (2026-11-01)
+  - https://contest.felk.cvut.cz/23prg/submits.html was cited (2026-12-08) as the page of the teams' home
+    directories; it is the run list (report); the home directories are linked from rank.html (2026-12-10)
 - id: ctuo-2024
   season: 2025
   name: 2024 ICPC CTU Open
@@ -7017,9 +7065,8 @@ contests:
     - web
   - url: https://contest.felk.cvut.cz/24prg/submits.html
     roles:
-    - web
-    note: 'lists the teams'' home directories with their submissions: 80 archives under https://contest.felk.cvut.cz/24prg/home/
-      (one per team); the archives are not captured (added 2026-12-08)'
+    - report
+    note: 'the run list: every submission with its time, team, problem, language and verdict (read 2026-12-10)'
   - url: https://contest.felk.cvut.cz/24prg/rank.html
     roles:
     - scoreboard
@@ -7030,6 +7077,8 @@ contests:
     - ctuo/ctuo-2024/scoreboard/20260901-live-eb2d7956/rank.html
     url_state: live
     url_checked: '2026-11-16'
+    note: 'the page also lists the teams'' home directories with their submissions: 80 archives under
+      https://contest.felk.cvut.cz/24prg/home/ (one per team); the archives are not captured'
   - url: https://icpc.global/regionals/finder/CTU-Open-2025/standings
     roles:
     - standings
@@ -7432,6 +7481,8 @@ contests:
     set: ctuo-2024
   provenance:
   - date read from https://contest.felk.cvut.cz/24prg/ (description round 2026-11-16)
+  - https://contest.felk.cvut.cz/24prg/submits.html was cited (2026-12-08) as the page of the teams' home
+    directories; it is the run list (report); the home directories are linked from rank.html (2026-12-10)
 - id: ctuo-2025
   season: 2026
   name: 2025 ICPC CTU Open
@@ -7917,9 +7968,8 @@ contests:
     - web
   - url: https://contest.felk.cvut.cz/26prg/submits.html
     roles:
-    - web
-    note: 'lists the teams'' home directories with their submissions: 73 archives under https://contest.felk.cvut.cz/26prg/home/
-      (one per team); the archives are not captured (added 2026-12-08)'
+    - report
+    note: 'the run list: every submission with its time, team, problem, language and verdict (read 2026-12-10)'
   - url: https://contest.felk.cvut.cz/26prg/rank.html
     roles:
     - scoreboard
@@ -7927,6 +7977,8 @@ contests:
     url_checked: '2026-11-16'
     archived:
     - ctuo/ctuo-2026/scoreboard/20261113-live-cff75ba8/rank.html
+    note: 'the page also lists the teams'' home directories with their submissions: 73 archives under
+      https://contest.felk.cvut.cz/26prg/home/ (one per team); the archives are not captured'
   - url: https://icpc.global/regionals/finder/CTU-Open-2027/standings
     roles:
     - standings
@@ -8295,5 +8347,7 @@ contests:
   - 'ran 2026-10-24: shown by its icpc standings, scoreboard source(s); date from second day of the event,
     as for earlier CTU Opens (the CMS site date is 23 Oct) (ruling 2026-11-12: upcoming ends when the
     date has passed and a result source or judge page shows the contest ran)'
+  - https://contest.felk.cvut.cz/26prg/submits.html was cited (2026-12-08) as the page of the teams' home
+    directories; it is the run list (report); the home directories are linked from rank.html (2026-12-10)
   problems:
     set: ctuo-2026
