@@ -41,7 +41,7 @@ def main() -> int:
         if cat.find_source(c, r["url"]):
             continue
         held = r.get("held_in")
-        note = f"published on the contest's site, linked from {r['from']} (added 2026-12-08)" + ("" if held else "; not read yet")
+        note = (r.get("note") or f"published on the contest's site, linked from {r['from']} (added 2026-12-08)") + ("" if held else "; not read yet")
         cat.add_source(c, r["url"], r["role"], problem=r.get("problem"), scope=r.get("scope"),
                        contains=r.get("contains"), held_in=held, note=note)
         touched.add(where[c["id"]]); n += 1

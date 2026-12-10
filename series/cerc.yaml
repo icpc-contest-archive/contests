@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_published_read_e_2026_12_10.py.
+# Maintained in-repo; last bulk edit: tools/apply_published_documents_2026_12_08.py.
 series:
   id: cerc
   name: ICPC Central Europe Regional Contest
@@ -1122,6 +1122,13 @@ contests:
     url_state: live
     url_checked: '2026-11-23'
     note: CERC 2004
+  - url: http://icpc.cs.bme.hu/public_download/ACM_ICPC_CERC2004.pdf
+    roles:
+    - problemset
+    contains:
+    - statement
+    note: published on the contest's site, linked from http://icpc.cs.bme.hu/main.php?p=2 (added 2026-12-08);
+      not read yet
   problems:
     set: cerc-2004
   provenance:
@@ -1188,12 +1195,47 @@ contests:
     url_state: live
     url_checked: '2026-11-23'
     note: CERC 2005
+  - url: http://icpc.cs.bme.hu/public_download/ACM-ProblemSet2005.pdf
+    roles:
+    - problemset
+    contains:
+    - statement
+    note: published on the contest's site, linked from http://icpc.cs.bme.hu/main.php?p=2 (added 2026-12-08);
+      not read yet
+  - url: http://icpc.cs.bme.hu/public_download/testdata.zip
+    roles:
+    - problemset
+    contains:
+    - data
+    held_in: icpc-problem-archive/cerc-2005
+    note: published on the contest's site, linked from http://icpc.cs.bme.hu/main.php?p=2 (added 2026-12-08)
   - url: https://qoj.ac/download.php?type=statement&id=19848
     roles:
     - problem
     judge: qoj
     contains:
     - statement
+  - url: http://icpc.cs.bme.hu/public_download/ACM-report-2005-eng.pdf
+    roles:
+    - report
+    note: published on the contest's site, linked from http://icpc.cs.bme.hu/main.php?p=2 (added 2026-12-08);
+      not read yet
+  - url: http://icpc.cs.bme.hu/public_download/ACM-report-2005-hun.pdf
+    roles:
+    - report
+    note: published on the contest's site, linked from http://icpc.cs.bme.hu/main.php?p=2 (added 2026-12-08);
+      not read yet
+  - url: http://icpc.cs.bme.hu/public_download/ACM_2005_CEbeszam.pdf
+    roles:
+    - report
+    note: published on the contest's site, linked from http://icpc.cs.bme.hu/main.php?p=2 (added 2026-12-08);
+      not read yet
+  - url: http://icpc.cs.bme.hu/public_download/homes/cerc_2005/
+    roles:
+    - report
+    scope: teams' home directories
+    note: published on the contest's site, linked from http://icpc.cs.bme.hu/main.php?p=2 (added 2026-12-08);
+      not read yet
   problems:
     set: cerc-2005
   provenance:
@@ -1259,6 +1301,26 @@ contests:
     note: found inside http://icpc.cs.bme.hu/main.php?p=1 by the content check
     contains:
     - statement
+  - url: http://icpc.cs.bme.hu/public_download/billing_address_2006_v2.pdf
+    roles:
+    - report
+    note: published on the contest's site, linked from http://icpc.cs.bme.hu/main.php?p=2 (added 2026-12-08);
+      not read yet
+  - url: http://icpc.cs.bme.hu/public_download/billing_address_2006_v3.pdf
+    roles:
+    - report
+    note: published on the contest's site, linked from http://icpc.cs.bme.hu/main.php?p=2 (added 2026-12-08);
+      not read yet
+  - url: http://icpc.cs.bme.hu/public_download/billing_address_2006_v4.pdf
+    roles:
+    - report
+    note: published on the contest's site, linked from http://icpc.cs.bme.hu/main.php?p=2 (added 2026-12-08);
+      not read yet
+  - url: http://icpc.cs.bme.hu/public_download/billing_address_2006_v5.pdf
+    roles:
+    - report
+    note: published on the contest's site, linked from http://icpc.cs.bme.hu/main.php?p=2 (added 2026-12-08);
+      not read yet
   problems:
     set: cerc-2006
   provenance:
@@ -1296,9 +1358,8 @@ contests:
     url_checked: '2026-11-23'
   - url: https://contest.felk.cvut.cz/07cerc/submits.html
     roles:
-    - web
-    note: 'lists the teams'' home directories with their submissions: 67 archives under https://contest.felk.cvut.cz/07cerc/home/
-      (one per team); the archives are not captured (added 2026-12-08)'
+    - report
+    note: 'the run list: every submission with its time, team, problem, language and verdict (read 2026-12-10)'
   - url: https://contest.felk.cvut.cz/07cerc/rank.html
     roles:
     - standings
@@ -1309,6 +1370,8 @@ contests:
     - cerc/cerc-2007/standings/20260901-live-e5782acd/rank.html
     url_state: live
     url_checked: '2026-11-16'
+    note: 'the page also lists the teams'' home directories with their submissions: 67 archives under
+      https://contest.felk.cvut.cz/07cerc/home/ (one per team); the archives are not captured'
   - url: https://www.acmicpc.net/category/detail/36
     roles:
     - problemset
@@ -1334,6 +1397,8 @@ contests:
     (data scan question 1, ruling 2026-11-25)'
   - 'http://contest.felk.cvut.cz/07cerc/solved/ is now web (was problemset): a directory listing of folders
     (data scan question 1, ruling 2026-11-25)'
+  - https://contest.felk.cvut.cz/07cerc/submits.html was cited (2026-12-08) as the page of the teams'
+    home directories; it is the run list (report); the home directories are linked from rank.html (2026-12-10)
 - id: cerc-2008
   season: 2009
   name: 2008 Central Europe Contest
@@ -1629,9 +1694,8 @@ contests:
     scope: 'side event: CERC Cipher Contest, final rank'
   - url: https://contest.felk.cvut.cz/11cerc/submits.html
     roles:
-    - web
-    note: 'lists the teams'' home directories with their submissions: 64 archives under https://contest.felk.cvut.cz/11cerc/home/
-      (one per team); the archives are not captured (added 2026-12-08)'
+    - report
+    note: 'the run list: every submission with its time, team, problem, language and verdict (read 2026-12-10)'
   - url: https://contest.felk.cvut.cz/11cerc/rank.html
     roles:
     - scoreboard
@@ -1642,6 +1706,8 @@ contests:
     - cerc/cerc-2011/standings/20260901-live-69c440a0/rank.html
     url_state: live
     url_checked: '2026-11-16'
+    note: 'the page also lists the teams'' home directories with their submissions: 64 archives under
+      https://contest.felk.cvut.cz/11cerc/home/ (one per team); the archives are not captured'
   - url: https://icpc.global/regionals/finder/Central-Europe-2012/standings
     roles:
     - standings
@@ -1926,6 +1992,8 @@ contests:
     of a side event, the CERC Cipher Contest (data scan question 1, ruling 2026-11-25)'
   - location Czech Technical University in Prague, Faculty of Electrical Engineering, Prague read from
     https://contest.felk.cvut.cz/11cerc/ (description round 2026-11-16; placed 2026-12-10)
+  - https://contest.felk.cvut.cz/11cerc/submits.html was cited (2026-12-08) as the page of the teams'
+    home directories; it is the run list (report); the home directories are linked from rank.html (2026-12-10)
 - id: cerc-2012
   season: 2013
   name: 2012 Central Europe Regional Contest
@@ -3489,9 +3557,8 @@ contests:
     - web
   - url: https://contest.felk.cvut.cz/18cerc/submits.html
     roles:
-    - web
-    note: 'lists the teams'' home directories with their submissions: 77 archives under https://contest.felk.cvut.cz/18cerc/home/
-      (one per team); the archives are not captured (added 2026-12-08)'
+    - report
+    note: 'the run list: every submission with its time, team, problem, language and verdict (read 2026-12-10)'
   - url: https://contest.felk.cvut.cz/18cerc/rank.html
     roles:
     - scoreboard
@@ -3502,6 +3569,8 @@ contests:
     - cerc/cerc-2018/scoreboard/20260901-live-40376a6c/rank.html
     url_state: live
     url_checked: '2026-11-16'
+    note: 'the page also lists the teams'' home directories with their submissions: 77 archives under
+      https://contest.felk.cvut.cz/18cerc/home/ (one per team); the archives are not captured'
   - url: https://icpc.global/regionals/finder/Central-Europe-2019/standings
     roles:
     - standings
@@ -3924,6 +3993,8 @@ contests:
     set: cerc-2018
   provenance:
   - ICPC Problem Archive progress sheet (2026-11-01)
+  - https://contest.felk.cvut.cz/18cerc/submits.html was cited (2026-12-08) as the page of the teams'
+    home directories; it is the run list (report); the home directories are linked from rank.html (2026-12-10)
 - id: cerc-2019
   season: 2020
   name: 2019 Central Europe Regional Contest
