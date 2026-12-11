@@ -92,7 +92,7 @@ PLACE = {
     "korea-2000": ([("set", "Seoul-Taejon", "kr-daejeon-kaist", True)],
                    "the contest's call for participation (http://cs.kaist.ac.kr/~acmicpc/, our website copy): '5-6 November 2000, "
                    "Korea Advanced Institute of Science and Technology, Taejon, South Korea'; 'Seoul-Taejon' is the CMS's name of the site"),
-    "mausa-1992": (A("us-gettysburg-college", "us-grantham-messiah", "us-norfolk-odu", "us-camden-rutgers", "us-newark-delaware",
+    "mausa-1992": (A("us-gettysburg-college", "us-grantham-messiah", "us-norfolk-odu", "us-camden-rutgers", "us-newark-de-delaware",
                      "us-college-park-umd", "us-blacksburg-virginia-tech"), None),
     "mausa-1994": (A("us-norfolk-odu", "us-blacksburg-virginia-tech", "us-villanova-university", "us-shippensburg-university"), None),
     "mcpc-1992": (A("us-urbana-uiuc", "us-chicago-uic", "us-kansas-city-missouri", "us-murfreesboro-middle-tennessee",
@@ -106,7 +106,7 @@ PLACE = {
                   + [("add", "us-kenosha-wisconsin", "University of Wisconsin - Parkside")]
                   + A("us-winona-state-university", "us-sault-ste-marie-lssu", "us-iowa-city-uiowa", "us-northfield-carleton",
                       "us-fargo-ndsu", "us-oskaloosa-william-penn", "us-appleton-lawrence", "us-rapid-city-south-dakota-mines",
-                      "us-manhattan-kansas"),
+                      "us-manhattan-ks-kansas-state"),
                   "the cities as in the text's source, " + USENET_1994 + ", which gives each site's address"),
     "nena-1992": (A("us-springfield-ma-western-new-england"), None),
     "nena-1994": (A("us-oswego-suny"), "SUNY Oswego only (MIT News of 1994-12-07 has the regional in Oswego); the text's other site, "
