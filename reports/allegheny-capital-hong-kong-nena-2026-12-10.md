@@ -179,6 +179,48 @@ with no source that was replaced on 1989. HQ's 1990 directors sheet has Southern
 hunt left two unread leads for 1990 (The Daily Aztec of 12 and 16 Nov 1990). Proposed: blank the two strings until
 a document names a site.
 
+## Addendum, 2026-12-11: with the Internet Archive back
+
+The Internet Archive answered again on 11 December (with short outages still). What it gave:
+
+**Allegheny and Capital**
+
+- **The two CACM snippets cannot be re-read there.** The microfilm issues of *Communications of the ACM* are no
+  longer in the Archive's full-text index: a search inside a single issue by its identifier returns nothing, and the
+  phrase "tenth annual programming contest" has no hit anywhere. The two claims (Allegheny's tenth contest in fall
+  1987; a coordinator of 1978, 1979 and 1981) still rest on the history project's note alone. The ACM Digital
+  Library holds the issues (May 1984 and mid-1988); it needs a signed-in browser.
+- **New for Capital 1978.** *Computerworld*, 20 Nov 1978, p. 107 (`sim_computerworld_1978-11-20_12_47`), on ACM's
+  annual meeting in Washington on 4-6 December 1978: "students will participate in the Capital Region Scholastic
+  Programming Contest". That dates the first Capital contest to those three days, in Washington.
+- **Nothing else.** Searches of the full-text index for 1977-1992 on both region names (also "Capitol") with
+  "programming contest", and on the finalist schools, return only what is already listed (Washington and Lee's
+  yearbook) and the Finals announcements. The student papers are not in the Internet Archive.
+- **Not reachable from here:** the Daily Pennsylvanian archive (dparchives.library.upenn.edu) and Virginia
+  Chronicle (virginiachronicle.com) answer with a bot check, which was not worked around. A person can search
+  them in a browser for "programming contest", 1978-1992.
+
+**Hong Kong**
+
+- The chapter's contest pages of 1997 are in the Wayback Machine at their first home, `www.cs.hku.hk/~kao/spc/`
+  (snapshots of 21-25 May 1997). The Contestant Guide: "Since 1991, the ACM Hong Kong Chapter has been organizing a
+  local contest in Hong Kong, following the ACM contests in terms of aims, format, and style"; one team of three
+  from each of seven institutions.
+- **Two problem sets are held there**: `spc94.ps` and `spc95.ps`, "ACM Hong Kong Scholastic Programming Contest
+  1994" and "1995", six questions, four hours each (snapshots 19970522204821 and 19970522204853). The 1994 one is
+  the contest HKUST won on its way to the 1995 Finals.
+- The chapter's 1998 page: "the Seventh Scholastic Programming Contest was held on June 27, 1998 at the Hong Kong
+  Baptist University", 13 teams from seven universities in Hong Kong and Macao. A June contest, and a count that
+  starts in 1992, a year later than the winners list.
+- **The link, in a contestant's words.** A member of CUHK's team lists on his own public profile "The Champion of
+  ACM Hong Kong Chapter Scholastic Programming Contest 1993" and then "1994 - Hong Kong Representative of the
+  Eighteenth Annual International Collegiate Programming Contest, USA". First-hand, though self-described; it is
+  the statement that was missing above.
+
+This strengthens option A for Hong Kong: the 1993 and 1994 contests have a winner each, the 1994 one a problem set,
+and a participant who says the winner went to the Finals as Hong Kong's representative. The chapter itself calls it
+a local contest, never a regional.
+
 ## By-catch
 
 - `mausa-1995`, `-1996`, `-1997`: the University of Delaware was one of the sites each year (David Saunders's
