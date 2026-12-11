@@ -16,6 +16,9 @@ Two contests:
     Florida": the place becomes the University of South Florida, Tampa (the contest's own document wins, decision 26).
   - nena-atlantic-2011's location text still named Saint Mary's University, the CMS's leftover of the 2010 edition: the
     text becomes St. Francis Xavier University, where the site already is.
+  - seusa-1996 was placed at the University of Central Florida on its text alone ('UCF', from the progress sheet). That
+    sheet's hosts for this series ran a year late in 1993, 1994 and 1995, and nothing names the 1996 site: the placement
+    is taken back out, the text stays (Fredrik, 2026-12-11), and the node, used by nothing else, leaves the tree.
 Idempotent.
 
 Usage: python3 tools/fix_places_2026_12_11.py [--write]
@@ -47,12 +50,16 @@ NEW = [  # (id, name, type, parent, geonameid, aliases)
 MERGE = {"us-newark-delaware": "us-newark-de-delaware", "us-manhattan-kansas": "us-manhattan-ks-kansas-state",
          "us-manhattan-kansas-u": "us-manhattan-ks-kansas-state", "us-manhattan-college": "us-the-bronx-manhattan",
          "kr-daejeon-kaist-taejon": "kr-daejeon-kaist"}
-RETIRE = list(MERGE) + ["us-manhattan"]          # removed once nothing uses them and nothing hangs under them
+RETIRE = list(MERGE) + ["us-manhattan", "us-orlando-ucf"]          # removed once nothing uses them and nothing hangs under them
 DROP_NAME = {"korea-2001": "Taejon", "korea-2002": "Taejon/ Asia"}   # a site label that says no more than the node's name
 USF_OLD_NOTE = "; the site 'To Be Announced' there, so the University of North Florida on record may be carried over from 1992"
 USF_LINE = ("location University of South Florida, Tampa (was 'Univ. of North Florida (UNF)', no source): the contest's own scoreboard "
             "(news:2bv89p$7n6@suntan.eng.usf.edu, 12 Nov 1993) is headed '1993 Southeast Regional, 18th Annual Scholastic Programming "
             f"Contest, University of South Florida' (tools/{TOOL}, {DAY}; decision 26: the contest's own document wins)")
+UCF_PLACED = "site University of Central Florida: read from the catalogue's own location text 'UCF'"
+UCF_LINE = ("site not placed: the location text 'UCF' is from the progress sheet, whose hosts for this series ran a year late in 1993, "
+            "1994 and 1995, and no source names the 1996 site; the placement of 2026-12-11 was taken back out the same day "
+            f"(tools/{TOOL}; Fredrik, {DAY})")
 STFX_LINE = ("location text St. Francis Xavier University (was 'Administrative Site Location; Saint Mary's University', the CMS's "
              f"leftover of the 2010 edition): the place the site is already at (tools/{TOOL}, {DAY})")
 
@@ -115,6 +122,13 @@ def main() -> int:
                 c.setdefault("provenance", []).append(USF_LINE)
                 touched.add(sid)
                 edits.append("seusa-1993: placed at the University of South Florida, Tampa")
+            if c["id"] == "seusa-1996" and any(s.get("location") == "us-orlando-ucf" for s in c.get("sites") or []):
+                c["sites"] = [s for s in c["sites"] if s.get("location") != "us-orlando-ucf"]
+                if not c["sites"]:
+                    del c["sites"]
+                c["provenance"] = [x for x in c.get("provenance") or [] if not x.startswith(UCF_PLACED)] + [UCF_LINE]
+                touched.add(sid)
+                edits.append("seusa-1996: the placement at the University of Central Florida taken back out")
             if c["id"] == "nena-atlantic-2011" and STFX_LINE not in (c.get("provenance") or []):
                 c["location"] = "St. Francis Xavier University"
                 c.setdefault("provenance", []).append(STFX_LINE)

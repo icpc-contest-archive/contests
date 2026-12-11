@@ -51,7 +51,6 @@ NEW = [  # (id, name, type, parent, geonameid, aliases)
     ("us-durango-fort-lewis", "Fort Lewis College", "institution", "us-durango", None, None),
     ("us-iowa-city", "Iowa City", "city", "us-ia", 4862034, None),
     ("us-iowa-city-uiowa", "University of Iowa", "institution", "us-iowa-city", None, None),
-    ("us-orlando-ucf", "University of Central Florida", "institution", "us-orlando", None, ["UCF"]),
     ("us-patchogue-st-josephs", "St. Joseph's College", "institution", "us-patchogue", None, None),
     ("us-point-lookout", "Point Lookout", "city", "us-mo", 4404079, None),
     ("us-point-lookout-ozarks", "College of the Ozarks", "institution", "us-point-lookout", None, ["School of the Ozarks"]),
@@ -138,7 +137,6 @@ PLACE = {
     "seerc-1992": (A("bg-varna"), "the city only; no venue named"),
     "seusa-1989": (A("us-miami-fiu"), None),
     "seusa-1992": (A("us-jacksonville-unf"), None),
-    "seusa-1996": (A("us-orlando-ucf"), "the text alone; no source on record names the site"),
     "shanghai-1996": (A("cn-shanghai-university"), None),
     "socal-1979": (A(CSUN), None),
     "socal-1980": (A(CSUN), None),
@@ -178,7 +176,7 @@ NOT = {
     "croatia-2021 to 2025: online or at the universities is not known": (
         "croatia-2021 croatia-2022 croatia-2023 croatia-2024 croatia-2025").split(),
     "looked into, not confirmed or in conflict": (
-        "nena-1997 nigeria-2020 nigeria-2021 scusa-1987 seusa-1993 socal-1990 socal-1991").split(),
+        "nena-1997 nigeria-2020 nigeria-2021 scusa-1987 seusa-1993 seusa-1996 socal-1990 socal-1991").split(),
 }
 NOTE = {
     "mcpc-1993": "ACM's 1993-94 list says 'Satellite Sites TBA'; no source on record names them",
@@ -193,16 +191,20 @@ NOTE = {
                   "page lists Rice's placings only)",
     "seusa-1993": "CONFLICT: the text says 'Univ. of North Florida (UNF)', the contest's own scoreboard (news:2bv89p$7n6@"
                   "suntan.eng.usf.edu, posted from USF on 12 Nov 1993) is headed '1993 Southeast Regional … University of South "
-                  "Florida'; the contest's notes already doubt UNF ('may be carried over from 1992'). Not placed: the text wants "
-                  "correcting to the University of South Florida (Tampa) first",
+                  "Florida'; the contest's notes already doubt UNF ('may be carried over from 1992'). Not placed here: the text was "
+                  "corrected and the contest placed at the University of South Florida, Tampa, by tools/fix_places_2026_12_11.py",
+    "seusa-1996": "the text 'UCF' is from the progress sheet, whose hosts for this series ran a year late in 1993, 1994 and 1995; "
+                  "nothing on record or found by a web search names the 1996 site. Placed at first, taken back out the same day "
+                  "(Fredrik, 2026-12-11; tools/fix_places_2026_12_11.py)",
     "socal-1990": "'(Pacific-southern slot)' marks a guess; the Daily Aztec items in the provenance are unread ('Unverified') "
                   "and a web search found nothing naming the 1990 site",
     "socal-1991": "'(Pacific-southern slot)' marks a guess; nothing on record or found by a web search names the 1991 site",
 }
 FLAGS = """\
-- Placed on the text alone, with no source on record that names the site: scusa-1995 (Texas Tech), scusa-1997 (Baylor),
-  seusa-1996 (UCF). The text of seusa-1993, of the same bare form, turned out wrong (see above), so these three are the
-  weakest placements. shanghai-1996 (Shanghai Univ.) has no source for the site either, but the editions of 1998 to 2001
+- Placed on the text alone, with no source on record that names the site: scusa-1995 (Texas Tech), scusa-1997 (Baylor).
+  The text of seusa-1993, of the same bare form, turned out wrong (see above), so these two are the weakest placements
+  (kept: Fredrik, 2026-12-11); seusa-1996 (UCF), of the same kind and from a sheet that was a year late for its series,
+  was taken back out. shanghai-1996 (Shanghai Univ.) has no source for the site either, but the editions of 1998 to 2001
   are at Shanghai University and its problem-set page was kept there.
 - Many of the placed texts are the *planned* site of ACM's lists of 1992-93, 1993-94 and 1994-95 (the contests' own
   provenance says "the list gives what was planned, so the place is not confirmed"): ecna-1992, gny-1992, gny-1993, mausa-1992,
