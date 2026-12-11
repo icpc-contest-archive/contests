@@ -404,46 +404,36 @@ have its problems unlisted.
 **Facets.** The questions above are one list, `coverage.FACETS`: 16 facets in five groups —
 Results (1); Problem metadata (the problem list, names, letters, short names, UUIDs); Problems
 (statements, test data, solutions, packages, editorial); Website (1); Contest metadata (name, full
-date, location, CMS id) — each with its answers in order, best first. Every view on the site is
-drawn from that list with one colour vocabulary (`build_site.facet_q`), which the marks in tables
-share: held (green), partly held or a lesser result (lime, amber, orange: the further from green,
-the less), link only: known at an address with no copy (blue), a hole (white: *not held* for
-material, *missing* for metadata), a source known but its contents not recorded (hatched), *none*:
-there is none to have (grey — not a hole). The words are fixed (ruling of 2026-11-24): *none*
-always means there is none to have; *wanted* is everything short of the best answer, the
-worklist of a facet (a filter value of its own, `statements=wanted`). Website answers: held, no
-copy, no address, none.
+date, location, CMS id) — each with its answers in order, best first. They are what the record
+answers and what the contest list filters on. They are **not drawn** any more (ruling of
+2026-12-11): the panel of sixteen bars, the sixteen pills on a contest and the sixteen-row
+matrices are gone, and what they said is said by the four ladders (*Progress*, below), by what is
+wanted in words, and by the filters. The words are fixed (ruling of 2026-11-24): *none* always
+means there is none to have; *wanted* is everything short of the best answer, the worklist of a
+facet (a filter value of its own, `statements=wanted`). Website answers: held, no copy, no
+address, none. A problem set's page still shows its own facets as pills, in the colours of *The
+site*, rule 3.
 
 **Every category is a link, and it is a list of contests.** The contest list
 (`contest/index.html`) has a filter for every answer, addressable by name in the page address:
 `contest/index.html#f:status=ran&region=Europe&website=wanted`. Names: `country`, `series`,
 `region`, `level`, `season`, `era`, `status`, `loc` (a node of the location tree; set by links
 only), `results`, `fetch`, `also` (frozen scoreboard, partial result, lost source), `problems`
-(the list), `statements`, `data`, `solutions`, `packages`, `editorial`, `pmeta`, `website`, `meta`.
-Filters combine. Anything on the site that counts contests — a segment of a bar, the label under
-it, a number — links to the list filtered to exactly those contests and carries its count
+(the list), `statements`, `data`, `solutions`, `packages`, `editorial`, `pmeta`, `website`, `meta`,
+`progress` (a level of a ladder) and `wanted` (the next step, in words).
+Filters combine. Anything on the site that counts contests — a band of a ring or bar, a level, a
+wanted item, a number — links to the list filtered to exactly those contests and carries its count
 (`data-n`); `tools/check_coverage_links.py` follows every such link of a built site and compares.
 Coverage counts contests that ran, so every such link carries `status=ran`. A category that is
 about a source (frozen scoreboard held, a source is lost) still opens contests: the source is one
 click further, on the contest's row.
 
-**Where coverage is shown — one design, everywhere.** A group of contests (the whole archive
-on `coverage.html`, a season, a series, a location with three or more contests) shows its coverage
-the same way and in the same order (`build_site.group_nums`, `coverage_section`): the four rings
-of progress (*Progress*, below); then the panel, a bar per facet with its answers as linked labels, in three columns
-(results, website and contest metadata; problem metadata; problems); then *where* it is missing
-along the group's own axis — the archive and a location season by season (a strip per facet), a
-series edition by edition, a season contest by contest (a square per contest and facet). The
-members of the group (editions, the advancement tree, contests) come after. A table whose rows are
-groups (the series, season and location lists, the regions and series on `coverage.html`) carries
-the same bars in small (`group_cells`). A contest's page has its own card: a pill per facet and,
-in words, what is wanted. `wanted.html` counts what is missing by region, and `grid.html` colours
-every contest by any one facet (`grid.html#by=data`).
-
-**Progress: four ladders (a trial, 2026-12-10).** The facets say everything; progress says it
-in four numbers. Each of four measures is a **ladder** (`coverage.LADDERS`): a line of levels, best
-first, with *nothing* at the bottom. A contest is at one level of each: the highest it reaches in
-full (`record["ladder"][key]["held"]`). A ladder is a simplification, and that is accepted.
+**Progress: four ladders (trial of 2026-12-10; the one design since 2026-12-11).** The purpose of
+the site is to track how far we have come: *what* we hold, *what* is wanted, and *where* it is
+missing. It is measured the same way on every page, on four **ladders** (`coverage.LADDERS`), always
+in this order: a line of levels, best first, with *nothing* at the bottom. A contest is at one level
+of each: the highest it reaches in full (`record["ladder"][key]["held"]`). A ladder is a
+simplification, and that is accepted.
 
 - **Results** — scoreboard > standings > rankings > winners > team list. The frozen scoreboard stays
   beside the ladder, with one exception: a complete one, with nothing else held, counts as a team
@@ -454,26 +444,68 @@ full (`record["ladder"][key]["held"]`). A ladder is a simplification, and that i
 - **Website** — website > report. A contest that had no website (`none: [web]`, or a season before
   `coverage.WEB_FROM` with no `web` source: the website answer is then *none* without anyone
   marking it) counts by its report alone, and with the report held it is at the top.
-- **Contest data** — name, full date, location: all three > two of three > one of three. By count,
-  because the three are not nested. The CMS id is an identifier and is not on the ladder.
+- **Contest data** — *what, when, where* (ruling of 2026-12-11, replacing a count of fields):
+  **name, day, venue** (the official name, the full date, and every site placed at its venue, an
+  institution, or the contest ran online) > **day and city** (the day, and every site placed at
+  least to its city; the name does not matter below the top) > **day and country** (the day, and
+  some site placed only to a country or state) > **day or place** (one without the other) >
+  nothing (a year and no more). *Every site decides*: the least precisely placed physical site sets
+  the level (`build_site.where_known`). *Online is a complete where*: a contest with only online
+  sites has everything there is to know about its place; with online and physical sites the
+  physical ones decide. A city inferred from the contest's CMS groups counts as a city; a place
+  known only as a line of text does not count; a date known only to the month is not a day. The
+  CMS id is an identifier and is not on the ladder.
 
 `known` is the level the contest would hold with a copy of every source we know of, lost sources
-left out: when it is above `held`, the contest *can move up* by fetching (blue, as everywhere).
+left out: when it is above `held`, the contest *can move up* by fetching (blue).
+
+**The unit is the contest (ruling of 2026-12-11).** Every number on the site counts contests that
+ran: not problem sets, not problems. The problems are among the most valuable things collected, but
+only contests are comparable across the four ladders and across every page; a contest whose problems
+we hold counts once. Inside a contest the unit is the problem: each problem of its list carries one
+square, its level on the problems ladder (`build_site.problem_square`). How many problems there
+are may be stated as a plain fact.
+
+**What is wanted, in words** (`record["want"]`, `Coverage.wants`): per ladder, the next step up —
+*any result* or *a scoreboard*; *the problem set*, *problem names*, *statements*, *test data*,
+*solutions*, *packages*; *the website's address*, *a copy of the website*, *a report*; *the
+official name*, *the day*, *the place*, *the city*, *the venue*. A contest at the top of a ladder
+wants nothing there. These words are the values of the `wanted` filter.
 
 **One number per level: this level or better.** The top level is the default; a reader may pick a
-lower one on any page that shows rings, and the choice is kept in the address
-(`coverage.html#lv:problems=statement`). A level has a colour by what it means, the same on every
-ladder (`.lv-a` … `.lv-g`): dark green complete, greens pretty good, yellow not great, orange and
-reds next to nothing, white nothing held. Grey stays *none: there is none to have*.
+lower one on any page that shows rings or bars, and the choice is kept in the address
+(`progress.html#lv:problems=statement`). A level has a colour by what it means, the same on every
+ladder (`.lv-a` … `.lv-g`, `.lv-0`): dark green complete, greens pretty good, yellow not great,
+orange and reds next to nothing, white nothing held. Blue beside a level: a copy is known, not held.
 
-Where it is shown: a **ring** per ladder at the top of every group of contests (`group_nums` →
-`gauges`): the contests split by level, best first, so the end of each band sits at that level's
-"or better" share; the number in the middle is the chosen one. A contest's card starts with its
-**steps** (`ladder_steps`). The tables of regions and series on `coverage.html` have a banded bar
-per ladder and sort on the chosen level, ties by the next level down. Every band, label and number
-is a link into the contest list through one filter, `progress` (`progress=problems: statement or
-better`, `progress=results: can move up`). Not done yet in the trial: the series, season and
-location lists still show the facet bars, and a lost source is still marked red.
+**Where it is shown — one design, everywhere**, in three shapes (`build_site`, the block *progress*):
+
+- **A ring** per ladder on the page of a group of contests — the whole archive (`progress.html`), a
+  season, a series, a region, a location (`group_nums`): the contests split by level, best first, so
+  the end of each band sits at that level's "or better" share; the number in the middle is the
+  chosen one. Under each ring, what is wanted (`wanted_list`): the next steps counted, largest
+  first, then how many can move up by fetching a known copy. Under the rings, one uncoloured line
+  of what is tracked **off the ladders** (`also_tracked`): editorial, short names, UUIDs, frozen
+  scoreboard, partial result, a lost source.
+- **A banded bar** per ladder in a row that is a group — the lists of series, seasons, regions and
+  countries, the regions on `progress.html` (`ladder_cells`), with the share at the chosen level
+  beside it; the table sorts on it, ties by the next level down, and ends with a row for all.
+- **Four squares** for a contest (`squares`), in every table of contests, beside what is wanted of
+  it in words; they sort on the four levels together (`score`, 0–16). On the contest's own page a
+  card of four rows (`contest_progress`): the steps of each ladder, the level in words, what is
+  wanted.
+
+After the rings a group's page says **where it is missing**, along its own axis (`where_section`):
+a series edition by edition (a square per edition and ladder), a season contest by contest (its
+squares and wants, region by region), the archive, a region and a location season by season (a
+column per season and ladder, split by level). Every band, level, wanted item and number is a link
+into the contest list (filters `progress` and `wanted`). One legend, at the foot of every page that
+shows a level. `coverage.html`, `wanted.html` and `grid.html` were three views of the same thing
+and are now redirects to `progress.html`; the letter marks for results and website in tables of
+contests (S Sd R Wi T F, W) are gone, the four squares say it.
+
+Not decided: a single score per group (points per contest, or progress against par). It is not
+built in; `score` is only what a column of squares sorts on.
 
 ## Resources
 
@@ -759,19 +791,24 @@ address with its branch, not `HEAD`.
    page), a contest's CMS links, a judge's own site. Problem set and problem pages list the
    sources their contests cite for them (ruling of 2026-11-24).
 3. **Three kinds of content per contest** — website, results, problems — always in that
-   order and always present. **One set of colours everywhere** (every pill, mark, bar and
-   square; ruling of 2026-11-16): green = we hold it / it is there; amber = partly, or in doubt;
-   blue = known but not ours yet, or not done yet (pending work); red = lost, confirmed not
-   available; grey = none exists, or does not apply; white = missing and wanted; hatched = not
-   recorded. The card at the top of a contest, problem set and source page is the same component.
+   order and always present. **Two sets of colours, and no more** (ruling of 2026-12-11).
+   *How much we hold* is a level on a ladder (*Progress*): dark green complete, greens pretty
+   good, yellow not great, orange and reds next to nothing, white nothing held; blue beside a
+   level = a copy is known, not held. *Where a source is found* (ruling of 2026-11-16): green =
+   it is there; amber = there, but in doubt; red = confirmed not there (lost); blue = not done yet
+   (pending work); grey = does not apply. The pills of a problem set's page and the marks of a
+   problem use the second set (green held, amber partly, blue link only, white not held, hatched
+   not recorded, grey none to have). On a contest's page, where the colours are levels, a source's
+   three places are words without colour (struck through: confirmed not there).
    A source's availability is one unit of three marks, `address · Wayback · archive` (above, *Sources*),
    shown wherever a source is listed; the checks behind it stay in `data/resources.json`
    and are not shown.
 4. **One anatomy.** List page: title, one paragraph, key, filter bar, sortable table.
    Object page: breadcrumb, title, status chips, facts, sections. Tables of contests
-   pick their columns from one set (`CONTEST_COLS`); groups of contests (a season, a
-   series, a location, the whole archive) show the same numbers strip (`group_nums`): how many
-   contests ran (+ upcoming), then the four rings of progress (DEFINITIONS, *Progress*).
+   pick their columns from one set (`CONTEST_COLS`), with `progress` (four squares) and `wanted`
+   (words) for what we hold. A page about a group of contests (a season, a series, a region, a
+   location, the whole archive) has, after its facts, the same two sections: *Progress*
+   (`group_nums`: how many contests ran, the four rings, what is wanted) and *Where it is missing*.
 5. **One word per thing**: location, level, results, problems, website, online judge
    (never just "judge" in a label or heading), CMS id, type (of a source), address · Wayback ·
    archive (the three places).

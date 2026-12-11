@@ -20,7 +20,9 @@ A record:
     website        "held" | "no copy" | "no address" | "none"
     meta           {name, date, location, cms: have | missing | none}
     ladder         {results, problems, website, data: {held, known, partly}}   the four measures of progress, each
-                   one level on a line of levels (LADDERS; trial of 2026-12-10)
+                   one level on a line of levels (LADDERS)
+    want           {results, problems, website, data: [words]}   the next thing wanted on each ladder, in words
+                   ([] = complete): "a scoreboard", "test data", "the venue"
 
 "Held" always means we hold a copy (ruling of 2026-11-15): a source we only know the address of
 is `link only` / `no copy` / `fetch`, never counted as held. The words of the answers (ruling of
@@ -56,7 +58,7 @@ WEBSITE = ("held", "no copy", "no address", "none")
 # had none: its website answer is "none" without anyone marking it (trial of 2026-12-10; the season is a first guess).
 WEB_FROM = 1996
 
-# ---- ladders: progress as four measures, each a line of levels, best first (trial of 2026-12-10) ----
+# ---- ladders: progress as four measures, each a line of levels, best first (2026-12-10, rulings of 2026-12-11) ----
 # A contest is at ONE level of each ladder: the highest it reaches in full. Counting "this level or better"
 # gives one number per level; the top one is the default everywhere.
 #   (key, label, ((level key, label, colour), ...))    colours: a dark green (complete), b green, c light green,
@@ -65,7 +67,12 @@ WEB_FROM = 1996
 # problems  package > statement, data, solutions > statement, data > statement > names > count only
 #           (a simplification: statement and solutions without data counts as statement)
 # website   website > report; for a contest that had no website, its report is the top
-# data      name, full date, location: how many of the three are recorded
+# data      what, when, where — the official name, the day, the place:
+#             name, day, venue    all three, every site placed at its venue (an institution) or the contest ran online
+#             day and city        the day, and every site placed at least to its city (the name does not matter here)
+#             day and country     the day, and some site placed only to a country or state
+#             day or place        one without the other
+#           (a place with no day shares a level with a day with no place: the simplification of this ladder)
 NOTHING = "nothing"
 LADDERS = (
     ("results", "results", (("scoreboard", "scoreboard", "a"), ("standings", "standings", "b"), ("rankings", "rankings", "d"),
@@ -73,10 +80,14 @@ LADDERS = (
     ("problems", "problems", (("package", "package", "a"), ("material", "statement, data, solutions", "b"), ("data", "statement, data", "c"),
                               ("statement", "statement", "d"), ("names", "names", "f"), ("count", "count only", "g"))),
     ("website", "website", (("website", "website", "a"), ("report", "report", "d"))),
-    ("data", "contest data", (("3", "all three", "a"), ("2", "two of three", "c"), ("1", "one of three", "d"))),
+    ("data", "contest data", (("complete", "name, day, venue", "a"), ("city", "day and city", "b"), ("country", "day and country", "d"),
+                              ("half", "day or place", "f"))),
 )
 LADDER = {k: (lab, levels) for k, lab, levels in LADDERS}
-DATA_FIELDS = ("name", "date", "location")   # contest data on its ladder; the CMS id is an identifier, not a fact about the contest
+# what a contest at each level of the problems ladder wants next
+PROBLEM_WANT = {NOTHING: "the problem set", "count": "problem names", "names": "statements", "statement": "test data",
+                "data": "solutions", "material": "packages"}
+PLACE_WANT = ("the place", "the city", "the venue")   # by how precisely the place is known: not at all, a country, a city
 
 
 def level_keys(key: str) -> tuple:
@@ -151,16 +162,20 @@ def _share(n: int, total: int) -> str:
 
 
 class Coverage:
-    def __init__(self, series_docs: dict, sets: dict, held=None, web_held=None, placed=None, lost=None):
+    def __init__(self, series_docs: dict, sets: dict, held=None, web_held=None, placed=None, lost=None, where=None):
         """`held(contest, source)`: do we hold a copy that is the document (default: any capture reference);
         `web_held(contest)`: do we hold the website (default: a held `web` source);
         `placed(contest)`: is it in the location tree (default: it has `sites`);
-        `lost(contest, source)`: is the source gone for good (default: never) — a lost source is not a copy we could fetch."""
+        `lost(contest, source)`: is the source gone for good (default: never) — a lost source is not a copy we could fetch;
+        `where(contest)`: how precisely the place is known, by its least precisely placed site: 3 every site at its venue,
+        or the contest ran online; 2 a city; 1 a country or state; 0 no place (default: 3 when placed or online — the
+        catalogue alone does not know what kind of node a site points at; the site builder passes the real answer)."""
         self.sets = sets
         self.held = held or (lambda c, s: bool(archived(s)))
         self.web_held = web_held or (lambda c: any(self.held(c, s) for s in by_role(c, "web")))
         self.placed = placed or (lambda c: bool(c.get("sites")))
         self.lost = lost or (lambda c, s: False)
+        self.where = where or (lambda c: 3 if self.placed(c) or any(s.get("type") == "online" for s in c.get("sites") or []) else 0)
         self._reach: dict = {}
         self.contests: dict = {c["id"]: c for doc in series_docs.values() for c in doc["contests"]}
         self._rec: dict = {}
@@ -276,6 +291,19 @@ class Coverage:
         return {"set": {"complete": "listed", "partial": "partly listed", "none": "count only"}[state],
                 "problems": self.set_record(sid), "pmeta": pmeta, "reach": self._reach[sid]}
 
+    def wants(self, c: dict, r: dict) -> dict:
+        """{ladder: [words]}: the next thing wanted of a contest on each ladder; [] when it is at the top."""
+        L = r["ladder"]
+        res = L["results"]["held"]
+        web = L["website"]
+        w = self.where(c)
+        return {"results": [] if res == "scoreboard" else ["any result"] if res == NOTHING else ["a scoreboard"],
+                "problems": [PROBLEM_WANT[L["problems"]["held"]]] if L["problems"]["held"] in PROBLEM_WANT else [],
+                "website": [] if web["held"] == "website" else ["a report"] if web.get("no_site")
+                else ["a copy of the website"] if r["website"] == "no copy" else ["the website's address"],
+                "data": ([] if c.get("name") else ["the official name"]) + ([] if r["meta"]["date"] == "have" else ["the day"])
+                + ([PLACE_WANT[w]] if w < 3 else [])}
+
     # ---- website, metadata ----
     def website(self, c: dict) -> str:
         if self.web_held(c):
@@ -296,6 +324,7 @@ class Coverage:
         if cid not in self._rec:
             r = {**self.results(c), **self.problems(c), "website": self.website(c), "meta": self.meta(c)}
             r["ladder"] = self.ladders(c, r)
+            r["want"] = self.wants(c, r)
             self._rec[cid] = r
         return self._rec[cid]
 
@@ -347,9 +376,10 @@ class Coverage:
         held = "website" if r["website"] == "held" else top(rep_held)
         web_known = r["website"] == "held" or any(not self.lost(c, s) for s in by_role(c, "web"))
         out["website"] = {"held": held, "known": "website" if web_known else top(rep_known), "partly": False, "no_site": no_site}
-        # contest data: how many of name, full date, location
-        n = sum(1 for k in DATA_FIELDS if r["meta"][k] == "have")
-        out["data"] = {"held": str(n) if n else NOTHING, "known": str(n) if n else NOTHING, "partly": False}
+        # contest data: what, when, where
+        n, d, w = bool(c.get("name")), r["meta"]["date"] == "have", self.where(c)
+        held = "complete" if n and d and w == 3 else "city" if d and w >= 2 else "country" if d and w == 1 else "half" if d or w else NOTHING
+        out["data"] = {"held": held, "known": held, "partly": False}
         for key, L in out.items():   # the known level is never below the held one
             ks = level_keys(key)
             if ks.index(L["known"]) > ks.index(L["held"]):

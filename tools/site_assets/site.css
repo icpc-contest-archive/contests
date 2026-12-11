@@ -1,6 +1,7 @@
 /* ICPC contest archive — one stylesheet for every page (copied to site/assets/ by tools/build_site.py).
-   One set of colours (DEFINITIONS.md, The site, rule 3): green held · amber partly, in doubt · blue known, no copy / not done yet ·
-   red lost · grey none exists, does not apply · white missing · hatched not recorded. */
+   Two sets of colours (DEFINITIONS.md, The site, rule 3). How much we hold: the levels of a ladder, lv-a … lv-g, lv-0 (Progress).
+   Where a source is found, and what is held of a problem set: green held / there · amber partly, in doubt · blue known, no copy /
+   not done yet · red lost · grey none exists, does not apply · white missing · hatched not recorded. */
 @font-face { font-family:"Plex Sans"; font-weight:400; font-display:swap; src:url(fonts/plex-sans-latin-400.woff2) format("woff2");
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 @font-face { font-family:"Plex Sans"; font-weight:600; font-display:swap; src:url(fonts/plex-sans-latin-600.woff2) format("woff2");
@@ -162,13 +163,6 @@ tbody tr:hover { background:var(--wash); }
 .tree summary { cursor:pointer; padding:.08rem 0; }
 .tree .meta { color:var(--muted); font-size:.88em; margin-left:.6rem; }
 
-/* ---- the grid (series x year) and the heat tables ---- */
-.grid { width:auto; }
-.grid td, .grid th { border:none; padding:1px; }
-.grid thead th { background:var(--paper); font-size:.7em; font-weight:400; writing-mode:vertical-rl; transform:rotate(180deg); padding:2px 1px; }
-.grid .lbl { position:sticky; left:0; background:var(--paper); white-space:nowrap; padding-right:.6rem; font-size:.84em; z-index:1; }
-.grid .grp td { padding-top:.9rem; font-weight:600; color:var(--muted); }
-.cell { display:block; width:14px; height:14px; border-radius:2px; }
 .c-sb { background:var(--held); }
 .c-res { background:color-mix(in srgb, var(--held) 50%, var(--paper)); }
 .c-ist { background:var(--part-bg); box-shadow:inset 0 0 0 1px var(--part); }
@@ -191,8 +185,6 @@ tbody tr:hover { background:var(--wash); }
 .qr { background:var(--lost); color:#fff; }   /* lost: confirmed not available anywhere */
 h1 .at { color:var(--muted); font-weight:400; white-space:nowrap; }   /* a source's time: address (at 2017-11-12 05:33) */
 .cc .help { align-self:center; }
-table.grid .cell.c-up { box-shadow:inset 0 0 0 1px var(--link); background:none; }
-#gridsel { padding:.2rem .4rem; font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:.35rem; margin-right:.8rem; }
 /* the stacked bar: one question, split by answer; every segment is a link */
 .sb { display:flex; flex:1; min-width:9rem; height:1.4rem; border-radius:.3rem; overflow:hidden; font-size:.78rem; line-height:1.4rem;
   font-variant-numeric:tabular-nums; }
@@ -200,18 +192,8 @@ table.grid .cell.c-up { box-shadow:inset 0 0 0 1px var(--link); background:none;
 .sb a + a, .sb i + i, .sb a + i, .sb i + a { margin-left:1px; }
 .sb a:hover { filter:brightness(.88); text-decoration:none; }
 .sb.sm { display:inline-flex; flex:none; width:4.3rem; min-width:0; height:.72rem; vertical-align:middle; border-radius:.2rem; }
-/* the coverage panel: a card per kind of content, a bar per question, its answers as linked labels underneath */
-.cp { display:grid; grid-template-columns:repeat(auto-fit, minmax(24rem, 1fr)); gap:.2rem 2.8rem; margin:.5rem 0 1.3rem; max-width:104rem; align-items:start; }
-.cp-g { padding-bottom:1rem; }
-.cp-g h3 { margin:0 0 .1rem; }
-.cp-g .gn { margin:.15rem 0 .1rem; font-size:.82rem; }
 .sw.j { margin-left:-.22em; }
-.fr { display:flex; align-items:center; gap:.6rem; margin-top:.5rem; }
-.fl { flex:none; width:7.4rem; font-size:.92rem; }
-.fp { flex:none; width:2.8rem; text-align:right; font-size:.92rem; font-variant-numeric:tabular-nums; }
-.fc { display:flex; flex-wrap:wrap; gap:.05rem .95rem; margin:.2rem 0 0 8rem; font-size:.82rem; color:var(--muted); }
-.cp-1 .fc { margin-left:0; }
-.fc.fn { margin-top:.55rem; }
+.fc { display:flex; flex-wrap:wrap; gap:.05rem .95rem; margin:.2rem 0 0; font-size:.82rem; color:var(--muted); }
 .ch { color:var(--muted); white-space:nowrap; text-decoration:none; }
 .ch b { color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums; }
 a.ch:hover, a.ch:hover b { color:var(--link); text-decoration:none; }
@@ -250,24 +232,52 @@ a.ch:hover, a.ch:hover b { color:var(--link); text-decoration:none; }
 .g-p { max-width:10rem; padding:.1rem .25rem; font:inherit; font-size:.82rem; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:.35rem; }
 .fc.g-k { margin:.25rem 0 0; }
 td.lg .gp { margin-left:.3rem; }
-.gk { margin-top:.2rem; }
-.sw.st-h, .st i.st-h { background:linear-gradient(90deg, var(--muted) 50%, var(--paper) 50%); box-shadow:inset 0 0 0 1px var(--line); }
-/* a contest's steps on the four ladders */
-.lss { flex-basis:100%; display:flex; flex-wrap:wrap; gap:.3rem 2rem; padding-bottom:.45rem; margin-bottom:.15rem; border-bottom:1px solid var(--line); }
-.ls { display:flex; align-items:center; gap:.5rem; font-size:.88rem; }
-.ls > b { font-size:.84rem; font-weight:600; color:var(--muted); }
 .st { display:inline-flex; gap:2px; }
 .st i { display:block; width:1.15rem; height:.74rem; border-radius:.16rem; }
 .st i.st-0 { background:var(--paper); box-shadow:inset 0 0 0 1px var(--line); }
 .st i.st-k { background:var(--paper); box-shadow:inset 0 0 0 2px var(--ql); }
 .st-u { color:var(--link); }
+/* the progress block of a group: how many ran, then per ladder a ring and, under it, what is wanted in words */
+.pg { display:flex; flex-wrap:wrap; gap:1rem 2.2rem; align-items:flex-start; margin:.7rem 0 .4rem; }
+.pg-t { display:flex; flex-direction:column; gap:.9rem; min-width:5.5rem; padding-top:1.6rem; }
+.lcol { width:13.2rem; } .lcol .gg { width:100%; }
+.lcol h4 { margin:.5rem 0 .15rem; font-size:.78rem; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+.g-d { font-size:.82rem; } .g-d summary { cursor:pointer; color:var(--muted); }
+.wl { list-style:none; margin:0; padding:0; font-size:.9rem; border-top:1px solid var(--line); }
+.wl li { display:flex; gap:.6rem; padding:.2rem 0; border-bottom:1px solid var(--line); }
+.wl li b { flex:none; width:2.9rem; text-align:right; font-weight:600; font-variant-numeric:tabular-nums; }
+.wl li.mv, .wl li.mv a { color:var(--link); } .wl li.done { color:var(--muted); }
+.also { color:var(--muted); font-size:.86rem; margin:.5rem 0 .9rem; } .also b { font-weight:600; }
+.legend { margin-top:2.4rem; padding-top:.7rem; border-top:1px solid var(--line); }
+/* the level pickers alone, above a table of groups */
+.rings.mini { align-items:center; gap:.4rem 1.6rem; margin:.5rem 0 .2rem; } .mini .gg { width:auto; } .mini .gr, .mini .g-d { display:none; }
+.mini .g-h { margin:0; } .mini-l { color:var(--muted); font-size:.86rem; }
+/* a contest: four squares in a row of a table, a card of four rows on its own page; a problem: one square */
+.sq4 { display:inline-flex; gap:2px; vertical-align:-2px; } .sq4 i, i.sq { display:inline-block; width:13px; height:13px; border-radius:2px; }
+i.sq { margin-right:.4em; vertical-align:-2px; }
+.pcard { max-width:64rem; margin:.4rem 0 1rem; padding:.3rem .9rem .1rem; border:1px solid var(--line); border-radius:.5rem; }
+.prow { display:grid; grid-template-columns:7.5rem 9rem 14rem 1fr; gap:.7rem; align-items:center; padding:.34rem 0; border-bottom:1px solid var(--line); font-size:.93rem; }
+.prow > b { font-weight:600; }
+@media (max-width:760px) { .prow { grid-template-columns:7.5rem 1fr; gap:.15rem .7rem; } }
+/* a group through the seasons: a row per ladder, a column per season split by level, the best at the bottom */
+.strips { margin:.4rem 0 1rem; overflow-x:auto; } .ssr { display:flex; align-items:flex-end; gap:2px; margin:.3rem 0; }
+.ssl { flex:none; width:7.5rem; font-size:.88rem; }
+.ssc { flex:none; display:flex; flex-direction:column-reverse; width:15px; height:46px; border-radius:2px; overflow:hidden; }
+.ssc i { display:block; min-height:1px; } a.ssc:hover { outline:2px solid var(--link); outline-offset:1px; }
+.ssy { flex:none; width:15px; font-size:.68rem; color:var(--muted); white-space:nowrap; }
+table.sw-t { width:auto; } table.sw-t tr.mg td { padding-top:.8rem; font-size:.8rem; font-weight:600; color:var(--muted); background:none; }
+tr.tot td { border-top:2px solid var(--line); background:var(--wash); }
+td.wn { min-width:13rem; }
+/* beside the level colours a source's three places are words, not colours */
+.plain-av .av .m { background:none; color:var(--ink); border-color:var(--line); font-weight:400; }
+.plain-av .av .m.x, .plain-av .av .m.kx { color:var(--muted); text-decoration:line-through; }
+.plain-av .av .m.g, .plain-av .av .m.p { color:var(--muted); }
 /* a contest's own coverage card */
 .cc { display:flex; flex-wrap:wrap; gap:.4rem 1.7rem; max-width:96rem; margin:.4rem 0 1rem; padding:.6rem .85rem; border:1px solid var(--line); border-radius:.5rem; }
 .cc-g { display:flex; flex-wrap:wrap; align-items:center; gap:.25rem .3rem; }
 .cc-g > b { margin-right:.3rem; font-size:.84rem; font-weight:600; color:var(--muted); }
 .pl { display:inline-block; padding:.04em .55em; border-radius:.3em; font-size:.84rem; white-space:nowrap; text-decoration:none; }
 a.pl:hover { filter:brightness(.9); text-decoration:none; }
-.cc-w { flex-basis:100%; margin:.15rem 0 0; font-size:.92rem; }
 /* matrices: a square per contest and question (a series by edition, a season by contest), and the seasons as strips */
 table.mx { width:auto; border-collapse:separate; border-spacing:0; margin:.4rem 0 1rem; }
 table.mx th, table.mx td { padding:1px; border:0; background:none; vertical-align:middle; }
@@ -275,7 +285,7 @@ table.mx thead th { position:static; }
 table.mx tbody tr:hover { background:none; }
 table.mx tbody tr:hover td.ml { color:var(--link); }
 .mc { display:block; width:14px; height:14px; border-radius:2px; }
-a.mc:hover, a.tc:hover { outline:2px solid var(--link); outline-offset:1px; }
+a.mc:hover { outline:2px solid var(--link); outline-offset:1px; }
 .mu { box-shadow:inset 0 0 0 1px var(--link); opacity:.5; }
 table.mx td.ml { padding-right:.7rem; white-space:nowrap; font-size:.88rem; }
 table.mx td.mn { padding-left:.7rem; white-space:nowrap; font-size:.82rem; color:var(--muted); }
@@ -283,9 +293,6 @@ table.mx tr.mg td { padding-top:.55rem; font-size:.78rem; font-weight:600; color
 table.mx th.vy { writing-mode:vertical-rl; transform:rotate(180deg); padding:0 0 .3rem; font-size:.72rem; font-weight:400; text-align:left;
   vertical-align:bottom; white-space:nowrap; }
 table.mx th.vy a { color:inherit; }
-table.mx .gs { padding-left:8px; }
-.tc { display:flex; flex-direction:column-reverse; box-sizing:border-box; width:14px; height:30px; border:1px solid var(--line); border-radius:2px; overflow:hidden; }
-.tc i { display:block; min-height:1px; box-shadow:none; }
 /* groups side by side (regions, series) */
 td.gb { white-space:nowrap; padding-left:.45rem; padding-right:.2rem; } .gp { display:inline-block; width:2.3rem; text-align:right; font-size:.84rem; color:var(--muted); }
 td.hw a.nl { text-decoration-color:transparent; }

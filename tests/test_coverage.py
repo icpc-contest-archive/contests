@@ -201,11 +201,28 @@ class LadderTests(unittest.TestCase):
         c = {"id": "s-1985", "sources": []}
         self.assertEqual(cov([c]).record(c)["website"], "none")
 
-    def test_contest_data_by_count(self):
-        d = lambda c: self.lad(c)["data"]["held"]
-        self.assertEqual(d({"id": "s-2001", "name": "First", "date": "2001-11-03", "sites": [{"location": "se"}]}), "3")
-        self.assertEqual(d({"id": "s-2001", "name": "First", "date": "2001"}), "1")
-        self.assertEqual(d({"id": "s-2001"}), CV.NOTHING)
+    def test_contest_data_is_what_when_where(self):
+        def d(c, where=None):
+            k = CV.Coverage({"s": {"series": {"id": "s"}, "contests": [c]}}, {}, where=where)
+            return k.record(c)["ladder"]["data"]["held"], k.record(c)["want"]["data"]
+        full = {"id": "s-2001", "name": "First", "date": "2001-11-03", "sites": [{"location": "se-kth"}]}
+        self.assertEqual(d(full, lambda c: 3), ("complete", []))
+        self.assertEqual(d(full, lambda c: 2), ("city", ["the venue"]))                       # every site decides: one short of its venue
+        self.assertEqual(d({**full, "name": None}, lambda c: 3), ("city", ["the official name"]))   # the name only matters at the top
+        self.assertEqual(d(full, lambda c: 1), ("country", ["the city"]))
+        self.assertEqual(d(full, lambda c: 0), ("half", ["the place"]))
+        self.assertEqual(d({"id": "s-2001", "name": "First", "date": "2001"}, lambda c: 2), ("half", ["the day", "the venue"]))
+        self.assertEqual(d({"id": "s-2001"}), (CV.NOTHING, ["the official name", "the day", "the place"]))
+        online = {"id": "s-2020", "name": "Online", "date": "2020-11-03", "sites": [{"type": "online"}]}
+        self.assertEqual(d(online), ("complete", []))                                         # online is a complete where
+
+    def test_wants_name_the_next_step(self):
+        c = {"id": "s-2001", "sources": [src("a", ["standings"], True), src("w", ["web"])], "problems": {"set": "x"}}
+        k = CV.Coverage({"s": {"series": {"id": "s"}, "contests": [c]}}, {"x": {"id": "x", "count": 3, "statement": "full", "contests": [{"contest": "s-2001"}]}})
+        w = k.record(c)["want"]
+        self.assertEqual((w["results"], w["problems"], w["website"]), (["a scoreboard"], ["test data"], ["a copy of the website"]))
+        c2 = {"id": "s-1985"}
+        self.assertEqual(cov([c2]).record(c2)["want"]["website"], ["a report"])               # it had no website
 
 
 if __name__ == "__main__":

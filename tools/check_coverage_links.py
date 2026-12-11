@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Check that every coverage number equals the size of the list behind its link.
+"""Check that every progress number equals the size of the list behind its link.
 
   python3 tools/check_coverage_links.py [--site site]
 
 Reads the built contest list (contest/index.html) the way the page's own filter does: a row passes
 a filter when the cell of that column has the value (data-vs: any of its values; data-v; else its
-text). Then follows every counted link (a bar segment, a label, a number: anything with data-n) on
+text). Then follows every counted link (a band of a ring or bar, a level, a wanted item, a number: anything with data-n) on
 the pages that carry them and compares its number with the rows its filters select. Exit 1 on any
 difference.
 """
@@ -44,9 +44,9 @@ def main() -> int:
     a = ap.parse_args()
     site = Path(a.site)
     rows = load_rows(site / "contest" / "index.html")
-    pages = [site / "coverage.html", site / "wanted.html", site / "index.html", site / "series" / "index.html", site / "season" / "index.html",
-             site / "location" / "index.html"]
-    for sub, k in (("series", 12), ("season", 12), ("location", 40)):   # the largest pages of each kind, and a spread of the rest
+    pages = [site / "progress.html", site / "index.html", site / "series" / "index.html", site / "season" / "index.html",
+             site / "region" / "index.html", site / "location" / "index.html"]
+    for sub, k in (("series", 12), ("season", 12), ("region", 9), ("location", 40)):   # the largest pages of each kind, and a spread of the rest
         files = sorted((site / sub).glob("*.html"), key=lambda f: -f.stat().st_size)
         pages += [f for f in files[:k] + files[k::max(1, len(files) // k)] if f.name != "index.html"]
     pages = list(dict.fromkeys(pages))
