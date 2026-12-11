@@ -6,7 +6,7 @@ Each file: the live address first, resuming a cut transfer with Range requests w
 (neerc.ifmo.ru and sp.urfu.ru close connections after a few kB); else the latest 200 snapshot in the Wayback
 Machine (`id_` address, so the original bytes). An HTML answer for a non-HTML file counts as a failure. A file
 already fetched is skipped. Writes ../fetched-2026-12-10/fetched.json (address, where it came from, size, sha256).
-A host that cannot be reached (no answer, unknown name) is tried once, not five times. The Wayback Machine is asked
+A host that cannot be reached (no answer, unknown name) is tried once, and not again for its other files. The Wayback Machine is asked
 once per folder (a prefix query, cached for the run) rather than once per file, with a pause between its requests
 and a wait-and-retry when it answers 503 or 429 (rate limit).
 Usage: cd ~/Claude/icpc-contests && python3 contests/tools/fetch_repo_gaps_2026_12_10.py"""
@@ -25,7 +25,13 @@ def get(url, start=0, timeout=60):
     return r.status, r.headers, r
 
 
+DEAD = set()  # hosts that never answered in this run
+
+
 def live(url, dest):
+    host = urllib.parse.urlsplit(url).netloc
+    if host in DEAD:
+        return None
     part = dest.with_suffix(dest.suffix + ".part")
     have = part.stat().st_size if part.exists() else 0
     total, stall = None, 0
@@ -61,7 +67,7 @@ def live(url, dest):
             stall += 1; time.sleep(3)
         except Exception as e:
             if not have:  # never answered: the host is gone or unreachable, so no resuming to do
-                print("   live failed:", str(e)[:100]); return None
+                print("   live failed:", str(e)[:100], "- not trying", host, "again"); DEAD.add(host); return None
             stall += 1; time.sleep(3)
     if have and (not total or have >= total):
         part.rename(dest)
