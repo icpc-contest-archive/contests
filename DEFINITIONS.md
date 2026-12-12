@@ -195,7 +195,8 @@ does not trust): the live check records `dead`, the site shows what it is, and i
 toward *lost*. *unverified* = the address answers and there was nothing to compare the page with
 (the checker's `unknown`). *bad* (snapshot or copy) = something was stored, but it is not the
 document: an error page, a login wall, the shell of an app (`archive/tools/audit_not_there.py`
-decides; `content_caveat` records it). *lost* = gone from its address, no snapshot, no copy; *not
+decides; `content_caveat` records it). *lost* = gone from its address, no snapshot that is the document,
+no copy that is (see *Progress*: when a source is lost); *not
 captured* = no copy yet while there is still somewhere to take one from. *n/a*: the Wayback Machine
 for a standings page of the ICPC CMS (an app: a snapshot of it shows nothing), our archive for a
 page that is empty. *changed* is judged on the tables of a results page before the whole page
@@ -457,7 +458,14 @@ simplification, and that is accepted.
   CMS id is an identifier and is not on the ladder.
 
 `known` is the level the contest would hold with a copy of every source we know of, lost sources
-left out: when it is above `held`, the contest *can move up* by fetching (blue).
+left out: when it is above `held`, the contest *can move up* by fetching (blue). It counts a source
+only while a route to a copy is open (ruling of 2026-12-12). A source is **lost** when the address
+no longer shows the document (dead, or replaced by something else) and the Wayback Machine has no
+copy that is the document: none at all, or one that was read and is not it. A citation of a series'
+site (decision 26) is lost when the Wayback Machine took no copy inside the edition's window, whatever
+the address answers today: outside the window it shows another edition. An address that names its
+year and is cited by the contests of one season only (`2008.bapc.eu`, `maratona.sbc.org.br/hist/2005/`)
+is that year's site and has no window: a copy of any day shows the edition.
 
 **The unit is the contest (ruling of 2026-12-11).** Every number on the site counts contests that
 ran: not problem sets, not problems. The problems are among the most valuable things collected, but
@@ -830,6 +838,27 @@ kind: problem pages (statements) and problem sets stay private (rulings of 2026-
 except a page that only lists a contest's problems: an online judge's list, or a problem-set page whose
 source `contains: [names]` (such as an archive's index page of a set), which is published like a result
 (`tools/publish_by_role.py`, 2026-12-06).
+
+**Websites are published** (ruling of 2026-12-12, which takes back decision 6 of 2026-11-24, "the archived
+websites are not published": that line recorded a premise of a question about local links, and the reason
+before it had been size, not principle). Our copy of a public website is public data like any other.
+`replay/tools/bake_sites.py` bakes each crawl into a static copy in a website shard (`replay-5` to
+`replay-9`; `replay/sites-shards.json` says which contest is in which, and a contest never moves):
+its pages, transcoded to UTF-8 with the archive's banner, and their pictures, style sheets and fonts,
+each stored once per shard. Left out of a published copy:
+- documents and files (PDF, PostScript, Word, archives, test data, source code, plain text): statements,
+  data and solutions have their home in the ICPC Problem Archive, and a results sheet, report or team list
+  a contest cites is published by `bake.py` already;
+- a page a contest cites as a `problem`, and a page it cites as a `problemset` (other than a names list)
+  when the page itself reads like the statements; a page that hands out the set's files is a list and is
+  published;
+- scripts, as on the result pages (a baked page is a document);
+- crawls of hosts excluded from the Wayback Machine (the owner asked not to be archived), empty crawls,
+  crawls whose front page is a shell or an error page, and crawls that hold files only.
+A link in a published copy to something that is not in it leads to the Wayback Machine at the page's own
+time (a snapshot crawl) or to the address itself (a live crawl). `data/sites-index.json` (written by the
+bake) lists the published copies; a source's page opens the copy there (*open our copy of the website*).
+A local build (`tools/serve.py`) still plays the whole crawl back, documents included.
 
 ## Review mode
 

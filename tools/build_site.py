@@ -43,6 +43,7 @@ Optional inputs, used when present:
   data/archive-index.json  — captures held by the (private) archive repo
   data/replay-index.json   — pages baked into the public replay shard(s)
   data/website-index.json  — archived contest websites (tools/index_websites.py)
+  data/sites-index.json    — the website copies published in the replay shards (replay/tools/bake_sites.py)
   data/series-site-windows.json — the days on which a copy of a series' site shows an edition (decision 26)
   data/resources.json      — the source/snapshot/capture graph (tools/build_resources.py)
 
@@ -368,6 +369,7 @@ CONTESTS: dict = {}  # filled by load(); lets every link carry the same tooltip
 SERIES_OF: dict = {}
 capture_info: dict = {}  # archive path -> capture entry (from data/archive-index.json)
 website_of: dict = {}    # contest -> primary website capture (from data/website-index.json)
+SITES_PUBLISHED: dict = {}   # a crawl's folder in the archive -> (repository, path) of its published copy (data/sites-index.json)
 CMS_SLUGS: dict = {}
 
 
@@ -452,10 +454,17 @@ def load():
     if p.exists():
         CMS_SLUGS = {int(k): v for k, v in json.loads(p.read_text()).items()}
     p = ROOT / "data" / "series-site-windows.json"
+    SITE_WINDOWS.clear()
+    SITE_NONE.clear()
     if p.exists():
         for kk, w in json.loads(p.read_text())["windows"].items():
             cid, key = kk.split("\t", 1)
             SITE_WINDOWS[(cid, key)] = (w[0], w[1])
+    for f in sorted((ROOT / "data").glob("series-sites-*/history.json")):
+        for key, hist in json.loads(f.read_text()).items():   # what the Wayback Machine was asked (tools/series_site_history.py)
+            for cid, ed in hist["editions"].items():
+                if not ed.get("in_window") and not ed.get("pick"):
+                    SITE_NONE.add((cid, key))
     series_docs = {}
     for f in sorted((ROOT / "series").glob("*.yaml")):
         series_docs[f.stem] = yaml.safe_load(f.read_text())
@@ -468,6 +477,20 @@ def load():
     CONTESTS.update(contests)
     SERIES_OF.clear()
     SERIES_OF.update(series_of)
+    # an address that names its year and is cited by the contests of one season only (2008.bapc.eu for the BAPC
+    # and its preliminaries, maratona.sbc.org.br/hist/2005/ for the Brazilian first phase and final) is that
+    # year's site, not a series' site that is overwritten: it has no window, a copy of any day shows the edition
+    # (ruling of 2026-12-12)
+    cited = defaultdict(set)
+    for cid, key in SITE_WINDOWS:
+        cited[key].add(cid)
+    for key, cids in cited.items():
+        known = [contests[x] for x in cids if x in contests]
+        years = {y for c in known for y in (int(c["id"].rsplit("-", 1)[1]), int(c["id"].rsplit("-", 1)[1]) + 1)}
+        if known and len({season_of(c) for c in known}) == 1 and any(re.search(rf"(?<!\d){y}(?!\d)", key) for y in years):
+            for cid in cids:
+                del SITE_WINDOWS[(cid, key)]
+                SITE_NONE.discard((cid, key))
     prev, children, subsets = defaultdict(list), defaultdict(list), defaultdict(list)
     for cid, c in contests.items():
         for n in refs(c.get("next")):
@@ -477,7 +500,7 @@ def load():
         if c.get("subset_of"):
             subsets[c["subset_of"]].append(cid)
     aux = {}
-    for name in ("archive-index", "replay-index", "website-index"):
+    for name in ("archive-index", "replay-index", "website-index", "sites-index"):
         p = ROOT / "data" / f"{name}.json"
         aux[name] = json.loads(p.read_text()) if p.exists() else None
     return series_docs, contests, series_of, prev, children, subsets, aux
@@ -532,9 +555,13 @@ def lost_locators(c) -> list:
 def local_archive_about(n_sites: int, n_raw: int) -> str:
     """The About section on copies that are held and not published. The public site says what is
     held back; a local build also says how its local links work."""
+    n_pub = len(SITES_PUBLISHED)
     held = (f'<h2 id="local">Copies that are not published</h2>\n<p class="intro">The result pages, team lists, reports, editorials, online judges\' problem lists and other pages that only list a contest\'s problems we hold are published on the replay site. '
-            f'The rest of the archive is held and not published: full crawls of <b>{num(n_sites)}</b> contest websites, and our copies of problem sets, '
-            f'single problems and online judges\' problem pages ({num(n_raw)} contests have copies in all). '
+            f'So are our copies of the contest websites (<b>{num(n_pub)}</b> crawls): their pages, pictures and style sheets, without scripts. '
+            f'A link in such a copy to a page or file that is not in it leads to the Wayback Machine or to the address itself. '
+            f'Held and not published: our copies of problem sets, single problems and online judges\' problem pages, and the documents and files inside the website crawls '
+            f'(problem statements, test data and solutions have their home in the ICPC Problem Archive); the crawls of hosts that are excluded from the Wayback Machine; '
+            f'and crawls that hold no page ({num(n_raw)} contests have copies in all). '
             f'A source page marks such a copy <span class="muted">not published</span>; the Wayback Machine\'s snapshot, where there is one, is linked beside it.</p>')
     if not LOCAL:
         return held
@@ -549,7 +576,8 @@ python3 tools/serve.py              # rebuilds the site with local links, serves
 def local_link(path: str, label: str = "local") -> str:
     """A link to a copy we hold but do not publish (a crawled website, a problem set, an online
     judge's page, an editorial, a report). Only a build for the local archive server links it;
-    on the public site a reader cannot open the copy, so the page says so."""
+    on the public site a reader cannot open the copy, so the page says so. (A website crawl that is
+    published, data/sites-index.json, is linked by open_copy and never comes here on the public site.)"""
     if not LOCAL:
         # only on a source's own page (source/<id>/index.html); the About section says why (ruling of 2026-12-05)
         return '<a class="muted" href="../../about.html#local" title="We hold this copy, but it is not published on this site: why">not published</a>'
@@ -773,7 +801,7 @@ PLACE_TIP = {   # the sentence behind each word, the same wherever the word is s
     "excluded": "the Wayback Machine refuses to serve this address",
     "held": "we hold a copy",
     "bad copy": "we fetched it, but what came back is not the document",
-    "lost": "gone from its address, not in the Wayback Machine, and we hold no copy",
+    "lost": "gone from its address, the Wayback Machine has no copy that is the document, and neither do we",
     "not captured": "we hold no copy yet",
     "not checked": "nobody has looked yet",
     "n/a": "does not apply",
@@ -889,6 +917,7 @@ DOC_ALIAS: dict = {}  # address id -> source id, for an address whose every sour
 
 
 SITE_WINDOWS: dict = {}   # (contest, address key) -> (first day, last day): data/series-site-windows.json
+SITE_NONE: set = set()    # (contest, address key): the Wayback Machine has no capture of the address in that window
 
 
 def in_season(k: str, contests, ts: str) -> bool:
@@ -1064,6 +1093,11 @@ def open_copy(x: dict | None) -> str:
         return ""
     if x["kind"] == "website":
         w = x["site"]
+        pub = SITES_PUBLISHED.get(w["dir"])
+        if pub and not LOCAL:
+            # published since the ruling of 2026-12-12: the pages and pictures of the crawl, as static files.
+            # A local build keeps the playback from the crawl, which has the documents too.
+            return f'<a class="ext" href="{REPLAY_BASE}{pub[0].removeprefix("replay")}/{esc(pub[1])}">open our copy of the website</a>'
         return local_link(f"site/{w['contest']}/{w['dir'].rsplit('/', 1)[-1]}/", "open our copy of the website")
     if x["cap"].get("replay"):
         return f'<a class="ext" href="{replay_url(x["cap"]["replay"])}">open our copy</a>'
@@ -1145,6 +1179,16 @@ def avail(url: str, cid: str | None = None, e: dict | None = None) -> dict:
     else:
         wb = _place("pending", "not checked", ts=None)
     ours_junk = [p for p in probes if p.get("path") or p.get("dir")]
+    # gone (ruling of 2026-12-12): no route to a copy is left. The address no longer shows the document, and the
+    # Wayback Machine has no copy that is the document: none at all, or one that was read and is not it.
+    # A series' site outside the edition's window shows another edition (decision 26); when the Wayback Machine
+    # took no copy inside the window, the edition's site is gone whatever the address answers today.
+    gone = live["s"] == "no" and wb["s"] in ("no", "part")
+    win = SITE_WINDOWS.get((cid, L.get("key")))
+    if win and not cs and (cid, L.get("key")) in SITE_NONE and win[1] < datetime.date.today().strftime("%Y%m%d"):
+        wb = _place("no", "no snapshot", f"the Wayback Machine has no copy from the edition's season ({win[0][:4]}-{win[0][4:6]}-{win[0][6:]} to "
+                    f"{win[1][:4]}-{win[1][4:6]}-{win[1][6:]}); the site is overwritten every season, so a later copy shows another edition", ts=None)
+        gone = True
     cur = None
     if cs:
         prefer = set((cit or {}).get("archived") or [])
@@ -1157,10 +1201,11 @@ def avail(url: str, cid: str | None = None, e: dict | None = None) -> dict:
     elif k in EMPTY_STANDINGS:
         live = _place("part", "empty", checked=when)
         ours = _place("na", "n/a", "does not apply: the page is empty, there is nothing to hold", ts=None)
+    elif gone:
+        ours = _place("no", "lost", PLACE_TIP["lost"] + ("; the copy we took is not the document: " + plain_why(ours_junk[-1].get("evidence"))[:140]
+                                                          if ours_junk else ""), ts=None)
     elif ours_junk:
         ours = _place("part", "bad copy", PLACE_TIP["bad copy"] + ": " + plain_why(ours_junk[-1].get("evidence"))[:160], ts=None)
-    elif live["s"] == "no" and wb["s"] == "no":
-        ours = _place("no", "lost", ts=None)
     else:
         ours = _place("pending", "not captured", PLACE_TIP["not captured"] + (
             "; the address turns our fetcher away, so it needs a browser" if live["word"] == "blocked" else
@@ -3823,6 +3868,9 @@ def build(out: Path):
             if str(e.get("artifact", "")).startswith("judge-") and e.get("url") and not e.get("content_caveat"):
                 JUDGE_CAPS.setdefault((e["contest"], norm_key(e["url"])), e["path"])
     website_of.clear()  # contest -> primary website capture entry
+    SITES_PUBLISHED.clear()
+    for e in (aux.get("sites-index") or {}).get("sites", []):
+        SITES_PUBLISHED[e["dir"]] = (e["repo"], e["path"])
     if aux["website-index"]:
         for e in aux["website-index"]["sites"]:
             if e.get("primary") and not e.get("empty") and not e.get("shell"):  # empty/shell crawls are checks, not archives
