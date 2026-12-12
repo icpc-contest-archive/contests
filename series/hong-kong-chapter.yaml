@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_followups_2026_12_12d.py.
+# Maintained in-repo; last bulk edit: tools/apply_followups_2026_12_12e.py.
 series:
   id: hong-kong-chapter
   name: ACM Hong Kong Chapter Scholastic Programming Contest
@@ -176,6 +176,7 @@ contests:
   notes: 'champion: Hong Kong University of Science and Technology'
 - id: hong-kong-chapter-1997
   season: 1998
+  name: ACM Hong Kong Scholastic Programming Contest 1997
   location: Hong Kong
   cms_ids: []
   sites:
@@ -185,10 +186,18 @@ contests:
   - taiwan-1997
   next: hong-kong-chapter-1998
   sources:
+  - url: http://www.cs.hku.hk/~kao/spc/prog_con.html
+    roles:
+    - web
+    as_of: '19970521160432'
   - url: https://acmhk.comp.polyu.edu.hk/contest/past.html
     roles:
     - winners
     scope: champion
+  - url: http://www.cs.hku.hk/~kao/spc/regulation.html
+    roles:
+    - report
+    as_of: '19970522204914'
   provenance:
   - 'ran: the chapter''s list of past contest winners has 1997, The Chinese University of Hong Kong (https://acmhk.comp.polyu.edu.hk/contest/past.html,
     live, read 2026-12-12)'
@@ -198,9 +207,13 @@ contests:
     not on it'
   - 'entered 2026-12-12 (Fredrik: ''Yes'' to the parents listed in reports/followups-2026-12-12.md)'
   - date and host are not known
+  - the chapter's contest page and its 'Contestant Guide for the ACM Hong Kong Scholastic Programming
+    Contest 1997' (http://www.cs.hku.hk/~kao/spc/regulation.html, read in the Wayback Machine, 2026-12-12);
+    neither gives the day or the host (apply_followups_2026_12_12e.py)
   notes: 'champion: The Chinese University of Hong Kong'
 - id: hong-kong-chapter-1998
   season: 1999
+  name: Seventh Scholastic Programming Contest
   date: '1998-06-27'
   location: Hong Kong Baptist University
   cms_ids: []
@@ -216,6 +229,18 @@ contests:
     roles:
     - winners
     scope: champion
+  - url: http://www.comp.hkbu.edu.hk/~jamesk/spc/spc98.ps
+    roles:
+    - problemset
+    as_of: '20050517203735'
+    contains:
+    - statement
+  - url: http://www.cs.cuhk.edu.hk/~acm-hk/activity/pc/spc/index.html
+    roles:
+    - report
+    as_of: '20020907025750'
+  problems:
+    set: hong-kong-chapter-1998
   provenance:
   - 'ran: the chapter''s list of past contest winners has 1998, City University of Hong Kong (https://acmhk.comp.polyu.edu.hk/contest/past.html,
     live, read 2026-12-12)'
@@ -224,28 +249,39 @@ contests:
     The lists were not read one by one; a regional whose results we do not hold in a readable copy is
     not on it'
   - 'entered 2026-12-12 (Fredrik: ''Yes'' to the parents listed in reports/followups-2026-12-12.md)'
-  - 'date and host: the chapter''s 1998 page, read in the Wayback Machine on 2026-12-11, has the Seventh
-    Scholastic Programming Contest on 27 June 1998 at Hong Kong Baptist University, 13 teams from seven
-    universities in Hong Kong and Macao (reports/allegheny-capital-hong-kong-nena-2026-12-10.md, addendum;
-    the page''s address was not kept and the Wayback Machine was offline when this was entered, so it
-    is not a source yet)'
+  - 'date, host, size and winner: the chapter''s contest page of the following year says the Seventh Scholastic
+    Programming Contest was held on 27 June 1998 at the Hong Kong Baptist University, with 13 teams from
+    seven universities in Hong Kong and Macao, and that a City University team won (http://www.cs.cuhk.edu.hk/~acm-hk/activity/pc/spc/index.html,
+    snapshot of 2002, read in the Wayback Machine, 2026-12-12); it links the 1998 problem set (http://www.comp.hkbu.edu.hk/~jamesk/spc/spc98.ps)
+    (apply_followups_2026_12_12e.py)'
   notes: 'champion: City University of Hong Kong; 13 teams from seven universities in Hong Kong and Macao'
 - id: hong-kong-chapter-1999
   season: 2000
-  location: Hong Kong
+  name: 1999 Scholastic Programming Contest
+  date: '1999-06-19'
+  location: City University of Hong Kong
   cms_ids: []
   sites:
-  - location: hk-hong-kong
+  - location: hk-hong-kong-cityu
   parent:
   - dhaka-1999
   - japan-1999
   - shanghai-1999
   next: hong-kong-chapter-2000
   sources:
+  - url: http://www.cs.cuhk.edu.hk/~acm-hk/activity/pc/index.html
+    roles:
+    - web
+    as_of: '19991130085828'
   - url: https://acmhk.comp.polyu.edu.hk/contest/past.html
     roles:
     - winners
     scope: champion
+  - url: http://www.cs.cuhk.edu.hk/~acm-hk/activity/pc/spc/index.html
+    roles:
+    - winners
+    as_of: '20020907025750'
+    scope: top 3
   provenance:
   - 'ran: the chapter''s list of past contest winners has 1999, The Chinese University of Hong Kong (https://acmhk.comp.polyu.edu.hk/contest/past.html,
     live, read 2026-12-12)'
@@ -254,8 +290,13 @@ contests:
     The lists were not read one by one; a regional whose results we do not hold in a readable copy is
     not on it'
   - 'entered 2026-12-12 (Fredrik: ''Yes'' to the parents listed in reports/followups-2026-12-12.md)'
-  - date and host are not known
-  notes: 'champion: The Chinese University of Hong Kong'
+  - 'date and place: the chapter''s contest page has the contest on 19 June 1999 at the City University
+    of Hong Kong, 2:45 to 6:15 pm (http://www.cs.cuhk.edu.hk/~acm-hk/activity/pc/index.html, snapshot
+    of 1999-11-30, read in the Wayback Machine, 2026-12-12); the first three are on its Scholastic Programming
+    Contest page (http://www.cs.cuhk.edu.hk/~acm-hk/activity/pc/spc/index.html, snapshot of 2002) (apply_followups_2026_12_12e.py)'
+  notes: 'champion: The Chinese University of Hong Kong (Department of Computer Science); second: Hong
+    Kong University of Science and Technology; third: The Chinese University of Hong Kong (Department
+    of Information Engineering)'
 - id: hong-kong-chapter-2000
   season: 2001
   location: Hong Kong
@@ -735,6 +776,7 @@ contests:
   notes: 'champion: The Chinese University of Hong Kong'
 - id: hong-kong-chapter-2017
   season: 2018
+  name: ACM-HK Programming Contest 2017
   location: Hong Kong
   cms_ids: []
   sites:
@@ -742,6 +784,10 @@ contests:
   parent: hong-kong-2017
   next: hong-kong-chapter-2018
   sources:
+  - url: http://acmhk.cs.cityu.edu.hk/contest/2017
+    roles:
+    - web
+    as_of: '20220624192253'
   - url: https://acmhk.comp.polyu.edu.hk/contest/past.html
     roles:
     - winners
@@ -752,6 +798,8 @@ contests:
   - 'parent hong-kong-2017 by the rule for Asia''s national contests: Hong Kong hosted a regional that
     season (DEFINITIONS.md); nothing read says the chapter''s contest chose the regional''s teams'
   - 'entered 2026-12-12 (Fredrik: ''Agreed, mainline it''); date and host are not known'
+  - the chapter's page of the contest (http://acmhk.cs.cityu.edu.hk/contest/2017, snapshot of 2022, read
+    in the Wayback Machine, 2026-12-12); day and host not read from it (apply_followups_2026_12_12e.py)
   notes: 'champion: The Chinese University of Hong Kong'
 - id: hong-kong-chapter-2018
   season: 2019
@@ -775,13 +823,19 @@ contests:
   notes: 'champion: The Chinese University of Hong Kong'
 - id: hong-kong-chapter-2019
   season: 2020
-  location: Hong Kong
+  name: The 29th Annual ACM-HK Programming Contest
+  date: '2019-06-22'
+  location: Hong Kong University of Science and Technology
   cms_ids: []
   sites:
-  - location: hk-hong-kong
+  - location: hk-hong-kong-hkust
   parent: hong-kong-2019
   next: hong-kong-chapter-2022
   sources:
+  - url: http://acmhk.cs.cityu.edu.hk/contest/2019
+    roles:
+    - web
+    as_of: '20200718014614'
   - url: https://acmhk.comp.polyu.edu.hk/contest/past.html
     roles:
     - winners
@@ -792,6 +846,10 @@ contests:
   - 'parent hong-kong-2019 by the rule for Asia''s national contests: Hong Kong hosted a regional that
     season (DEFINITIONS.md); nothing read says the chapter''s contest chose the regional''s teams'
   - 'entered 2026-12-12 (Fredrik: ''Agreed, mainline it''); date and host are not known'
+  - 'date and place: the chapter''s page announces the 29th Annual ACM-HK Programming Contest for Saturday
+    22 June 2019 at the Hong Kong University of Science and Technology (http://acmhk.cs.cityu.edu.hk/contest/2019,
+    snapshot of 2020, read in the Wayback Machine, 2026-12-12); written before the contest, so the day
+    and the place are the planned ones and not confirmed (apply_followups_2026_12_12e.py)'
   notes: 'champion: The Chinese University of Hong Kong'
 - id: hong-kong-chapter-2022
   season: 2023
@@ -815,10 +873,12 @@ contests:
   notes: 'champion: Hong Kong University of Science and Technology'
 - id: hong-kong-chapter-2023
   season: 2024
-  location: Hong Kong
+  name: ACM-HK Programming Contest 2023
+  date: '2023-06-10'
+  location: The Chinese University of Hong Kong
   cms_ids: []
   sites:
-  - location: hk-hong-kong
+  - location: hk-hong-kong-cuhk
   parent:
   - hangzhou-2023
   - hefei-2023
@@ -828,6 +888,10 @@ contests:
   - shenyang-2023
   - xian-2023
   sources:
+  - url: http://acmhk.cse.cuhk.edu.hk/contest/2023/
+    roles:
+    - web
+    as_of: '20240707050534'
   - url: https://acmhk.comp.polyu.edu.hk/contest/past.html
     roles:
     - winners
@@ -840,5 +904,10 @@ contests:
     The lists were not read one by one; a regional whose results we do not hold in a readable copy is
     not on it'
   - 'entered 2026-12-12 (Fredrik: ''Yes'' to the parents listed in reports/followups-2026-12-12.md)'
-  - date and host are not known
+  - 'date and place: the chapter''s page of the contest has ''Date: 10 June 2022 (Saturday)'', Ho Sin-Hang
+    Engineering Building, The Chinese University of Hong Kong (http://acmhk.cse.cuhk.edu.hk/contest/2023/,
+    snapshot of 2024, read in the Wayback Machine, 2026-12-12). 10 June was a Saturday in 2023, not in
+    2022, and the page is the 2023 contest''s with its final standings, so 2023-06-10 is entered; the
+    page also links a picture of the final standings, the awards and a problem analysis, not yet sources
+    (apply_followups_2026_12_12e.py)'
   notes: 'champion: The Chinese University of Hong Kong'
