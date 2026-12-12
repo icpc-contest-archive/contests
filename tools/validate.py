@@ -445,6 +445,10 @@ def main() -> int:
         located = False
         for i, st in enumerate(sites):
             n_sites += 1
+            if st.get("type") == "administrative":
+                # the CMS's bookkeeping groups are not places and are not stored (ruling of 2026-12-12,
+                # tools/drop_administrative_sites_2026_12_12.py; DEFINITIONS.md, Locations)
+                err(f"{cid}: sites[{i}] is an administrative CMS group — not a place, not stored (ruling of 2026-12-12)")
             loc = st.get("location")
             if loc is not None:
                 if loc not in nodes:

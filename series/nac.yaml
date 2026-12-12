@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_published_read_h_2026_12_12.py.
+# Maintained in-repo; last bulk edit: tools/drop_administrative_sites_2026_12_12.py.
 series:
   id: nac
   name: ICPC North America Championship
@@ -13,62 +13,7 @@ contests:
   location: Administrative Site Location; Atlanta; ICPC North America Northeast; Atlanta, Georgia; ICPC
     North America Midwest; ICPC North America West; ICPC North America South; NAC 2020
   sites:
-  - type: administrative
-  - type: administrative
-    name: ICPC North America West
-  - type: administrative
-    name: ICPC North America Midwest
-  - type: administrative
-    name: ICPC North America South
-  - location: us-atlanta
-    name: Host Volunteers
-    type: administrative
-  - name: NAC Judge
-    type: administrative
-  - location: us-atlanta
-    name: NAC Operations
-    type: administrative
-  - location: us-atlanta
-    name: NAC Events Staff
-    type: administrative
-  - location: us-atlanta
-    name: NAC Media
-    type: administrative
-  - type: administrative
-    name: ICPC North America East
-  - location: us-atlanta
-    name: NAC Technology
-    type: administrative
-  - location: us-atlanta
-    name: RCD
-    type: administrative
-  - location: us-atlanta
-    name: ICPC NAC Guest
-    type: administrative
-  - location: us-atlanta
-    name: ICPC Leadership
-    type: administrative
-  - location: us-atlanta
-    name: Upsilon Pi Epsilon
-    type: administrative
-  - location: us-atlanta
-    name: Host Leaders
-    type: administrative
-  - location: us-atlanta
-    name: Host Sponsors
-    type: administrative
-  - location: us-atlanta
-    name: ICPC Guests
-    type: administrative
-  - location: us-atlanta
-    name: ICPC Industrial Partners
-    type: administrative
-  - location: us-atlanta
-    name: ICPC News
-    type: administrative
-  - location: us-atlanta
-    name: ICPC Live
-    type: administrative
+  - location: us-atlanta-georgia
   cms_ids:
   - 4060
   parent: wf-2020
@@ -125,6 +70,9 @@ contests:
     as_of: '20221003155930'
     url_state: unknown
     url_checked: '2026-11-13'
+  - url: https://www.cs.utexas.edu/news/2020/ut-programming-team-competes-icpc-north-america-championship
+    roles:
+    - report
   problems:
     set: nac-2020
   provenance:
@@ -132,6 +80,10 @@ contests:
     the University of Texas copy of the scoreboard is filed as https://www.cs.utexas.edu/~utpc/scoreboards/2020-02-22.pdf;
     the 2020-02-23 on record had no source and looks like the end of the CMS contest window (ICPC history
     project, corrections of 2026-12-10)'
+  - 'location Georgia Institute of Technology (Atlanta) confirmed by a post-contest report (UT Austin
+    news, 26 February 2020): the NAC ''in Atlanta, Georgia, hosted by Georgia Tech'' on 22 February 2020
+    (found on the web 2026-12-12; added as a report), https://www.cs.utexas.edu/news/2020/ut-programming-team-competes-icpc-north-america-championship
+    (administrative CMS groups dropped; Fredrik, 2026-12-12)'
 - id: nac-2021
   season: 2021
   name: 2021 North America Championship
@@ -140,19 +92,8 @@ contests:
   cms_ids:
   - 4334
   sites:
-  - type: administrative
-  - name: NAC Teams
-    date: '2021-08-14'
-    type: administrative
-  - location: us-orlando
-    name: NAPC Teams
-    type: administrative
-  - location: us-orlando
-    name: NAPC Guests
-    type: administrative
-  - location: us-orlando
-    name: NAC - NAPC Staff
-    type: administrative
+  - location: us-orlando-ucf
+    type: online
   parent: wf-2021
   next: nac-2022
   sources:
@@ -218,6 +159,12 @@ contests:
     set: nac-2021
   provenance:
   - date 2021-08-14 read from https://nac21.kattis.com/contests/nac21/standings (data scan 2026-11-23)
+  - 'location online, organised from University of Central Florida (Orlando) confirmed by the NAC website''s
+    FAQ of 2021: ''The NAC 2021 will be online. The contest was originally planned for Orlando, Florida
+    hosted by the University of Central Florida''; its rules: ''held online, ... hosted by the University
+    of Central Florida'', https://nac.icpc.global/history/year2021/faq/ (our copy, nac/nac-2021/website/2026-09-04-live-b9878add/files/489dcd00d1f7b324.html);
+    https://nac.icpc.global/history/year2022/rules/ (our copy, nac/nac-2022/website/2026-09-04-live-ced59e08/files/d780bfe59b7f745b.html)
+    (administrative CMS groups dropped; Fredrik, 2026-12-12)'
 - id: nac-2022
   season: 2022
   name: 2022 ICPC North America Championship
@@ -227,39 +174,7 @@ contests:
   cms_ids:
   - 4675
   sites:
-  - name: NAC Teams
-    type: administrative
-  - location: us-orlando
-    name: NAPC Teams
-    type: administrative
-  - type: administrative
-  - location: us-orlando
-    name: NAPC Guests
-    type: administrative
-  - name: zNAC - TESTING
-    date: '2022-05-30'
-    type: administrative
-  - name: ICPC North America East Division Championship
-    date: '2022-05-30'
-    type: administrative
-  - name: ICPC North America South Division Championship
-    date: '2022-05-30'
-    type: administrative
-  - name: ICPC North America Central Division Championship
-    date: '2022-05-30'
-    type: administrative
-  - name: ICPC North America West Division Championship
-    date: '2022-05-30'
-    type: administrative
-  - name: UCF Volunteer
-    date: '2022-05-29'
-    type: administrative
-  - name: NSA
-    date: '2022-05-30'
-    type: administrative
-  - location: us-orlando
-    name: NAC - NAPC Staff
-    type: administrative
+  - location: us-orlando-ucf
   parent: wf-2022
   next: nac-2023
   sources:
@@ -316,10 +231,17 @@ contests:
     url_state: unknown
     url_checked: '2026-11-13'
     note: QOJ / Universal Cup (QOJ ICPC category tree 2026-11-12)
+  - url: https://www.ucf.edu/news/ucf-students-wins-bronze-at-2022-north-america-collegiate-programming-contest-advance-to-world-finals/
+    roles:
+    - report
   problems:
     set: nac-2022
   provenance:
   - date 2022-05-30 read from https://nac22.kattis.com/contests/nac22/standings (data scan 2026-11-23)
+  - 'location University of Central Florida (Orlando) confirmed by a post-contest report (UCF news, 31
+    May 2022): the championship ''at the University of Central Florida over Memorial Day weekend'', ''UCF
+    hosted the event'', on campus (found on the web 2026-12-12; added as a report), https://www.ucf.edu/news/ucf-students-wins-bronze-at-2022-north-america-collegiate-programming-contest-advance-to-world-finals/
+    (administrative CMS groups dropped; Fredrik, 2026-12-12)'
 - id: nac-2023
   season: 2023
   name: 2023 ICPC North America Championship
@@ -329,34 +251,7 @@ contests:
   cms_ids:
   - 5368
   sites:
-  - type: administrative
-  - location: us-orlando
-    name: NAPC Guests
-    type: administrative
-  - location: us-orlando
-    name: NAC - NAPC Staff
-    type: administrative
-  - location: us-orlando
-    name: NAPC Teams
-    type: administrative
-  - name: NAC Teams
-    type: administrative
-  - location: us-orlando
-    name: NAC - NAPC Volunteers
-    date: '2023-05-29'
-    type: administrative
-  - name: Central Division
-    type: administrative
-  - name: East Division
-    type: administrative
-  - name: South Division
-    type: administrative
-  - name: West Division
-    type: administrative
-  - location: us-orlando
-    name: ICPC Global and NAC Sponsors
-    date: '2023-05-29'
-    type: administrative
+  - location: us-orlando-ucf
   parent: wf-2023
   next: nac-2024
   sources:
@@ -413,42 +308,18 @@ contests:
     note: QOJ / Universal Cup (QOJ ICPC category tree 2026-11-12)
   problems:
     set: nac-2023
+  provenance:
+  - 'location University of Central Florida (Orlando) confirmed by the NAC website''s page of 2023: the
+    participants'' official programme in the UCF Mobile app with ''an interactive map of the UCF campus'',
+    team onsite registration times, https://nac.icpc.global/history/year2023/ (our copy, nac/nac-2023/website/2026-09-04-live-97c016e5/files/b446ae04ec95a1d5.html)
+    (administrative CMS groups dropped; Fredrik, 2026-12-12)'
 - id: nac-2024
   season: 2024
   name: 2024 ICPC North America Championship
   date: '2024-05-28'
   location: NAC; UCF; Orlando; North America; Administrative Site Location
   sites:
-  - type: administrative
-  - name: NAC Teams
-    type: administrative
-  - location: us-orlando
-    name: NAPC Teams
-    type: administrative
-  - location: us-orlando
-    name: NAC - NAPC Staff
-    type: administrative
-  - location: us-orlando
-    name: NAPC Guests
-    type: administrative
-  - location: us-orlando
-    name: NAC - NAPC Volunteers
-    type: administrative
-  - name: NAC - Host Guests
-    type: administrative
-  - name: ICPC NAC South Division
-    date: '2024-05-27'
-    type: administrative
-  - name: ICPC NAC West Division
-    type: administrative
-  - name: ICPC NAC Central Division
-    date: '2024-05-27'
-    type: administrative
-  - name: ICPC NAC East Division
-    date: '2024-05-27'
-    type: administrative
-  - name: NAC - NAPC VIPs and Sponsors
-    type: administrative
+  - location: us-orlando-ucf
   cms_ids:
   - 7447
   parent: wf-2024
@@ -503,37 +374,18 @@ contests:
     url_checked: '2026-11-23'
   problems:
     set: nac-2024
+  provenance:
+  - 'location University of Central Florida (Orlando) confirmed by the NAC website''s page of 2024: ''May
+    23-28, 2024, Hosted by University of Central Florida (UCF)'', with its medallists, https://nac.icpc.global/year2024/
+    (our copy, nac/nac-2024/website/2026-09-04-live-c0b7d09e/files/8de23a1d7a6447c7.html) (administrative
+    CMS groups dropped; Fredrik, 2026-12-12)'
 - id: nac-2025
   season: 2025
   name: 2025 ICPC North America Championship
   date: '2025-05-26'
   location: North America; Orlando; Administrative Site Location; NAC
   sites:
-  - type: administrative
-  - name: NAC Teams
-    type: administrative
-  - name: NAC Host Guests
-    type: administrative
   - location: us-orlando
-    name: NAC Guests
-    type: administrative
-  - location: us-orlando
-    name: NAC Staff
-    type: administrative
-  - location: us-orlando
-    name: UCF Host Volunteers
-    type: administrative
-  - name: ICPC NAC East Division
-    type: administrative
-  - name: ICPC NAC Central Division
-    type: administrative
-  - name: ICPC NAC South Division
-    type: administrative
-  - name: ICPC NAC West Division
-    type: administrative
-  - location: us-orlando
-    name: ICPC Foundation
-    type: administrative
   cms_ids:
   - 8915
   parent: wf-2025
@@ -591,8 +443,17 @@ contests:
     - editorial
     url_state: live
     url_checked: '2026-11-23'
+  - url: https://siebelschool.illinois.edu/news/ICPC-2025
+    roles:
+    - report
   problems:
     set: nac-2025
+  provenance:
+  - 'location Orlando confirmed by a post-contest report (Illinois Siebel School news, 29 May 2025): the
+    North American Championship ''in Orlando, FL'' (found on the web 2026-12-12; added as a report); the
+    NAC website''s page of 2025 lists team onsite registration times, https://siebelschool.illinois.edu/news/ICPC-2025;
+    https://nac.icpc.global/year2025/ (our copy, nac/nac-2025/website/2026-09-04-live-4cafd4cb/files/c5b008bd69a2b849.html)
+    (administrative CMS groups dropped; Fredrik, 2026-12-12)'
 - id: nac-2026
   season: 2026
   name: 2026 ICPC North America Championship
@@ -601,31 +462,7 @@ contests:
   cms_ids:
   - 9323
   sites:
-  - type: administrative
-  - location: us-orlando
-    name: NAC - NAPC Volunteers
-    type: administrative
-  - name: NAC Teams
-    type: administrative
-  - location: us-orlando
-    name: NAPC Teams
-    type: administrative
-  - location: us-orlando
-    name: NAC - NAPC Staff
-    type: administrative
-  - location: us-orlando
-    name: NAPC Guests
-    type: administrative
-  - name: NAC - Host Guests
-    type: administrative
-  - type: administrative
-    name: ICPC NAC East Division
-  - type: administrative
-    name: ICPC NAC West Division
-  - type: administrative
-    name: ICPC NAC South Division
-  - type: administrative
-    name: ICPC NAC Central Division
+  - location: us-orlando-ucf
   parent: wf-2026
   next: nac-2027
   sources:
@@ -832,28 +669,16 @@ contests:
   provenance:
   - date 2026-03-22 read from https://uwaterloo.ca/computer-science/news/waterloo-takes-second-place-2026-icpc-north-america-championship
     (data scan 2026-11-23)
+  - 'location University of Central Florida (Orlando) confirmed by the NAC website as it stood after the
+    2026 contest: the team onsite registration schedule and the 2026 results, and its sponsors page: ''2026
+    ICPC NAC-NAPC HOST University of Central Florida'' (its College of Engineering and Computer Science
+    in Orlando), https://nac.icpc.global/ (our copy, nac/nac-2026/website/2026-09-04-live-bb3716de/files/aded38a74e33aaa7.html);
+    https://nac.icpc.global/history/year2022/sponsors/ (our copy, nac/nac-2022/website/2026-09-04-live-ced59e08/files/0d25b085b98bd9c3.html)
+    (administrative CMS groups dropped; Fredrik, 2026-12-12)'
 - id: nac-2027
   status: upcoming
   season: 2027
   name: 2027 ICPC North America Championship
-  sites:
-  - type: administrative
-  - location: us-orlando
-    name: NAC - NAPC Volunteers
-    type: administrative
-  - name: NAC Teams
-    type: administrative
-  - location: us-orlando
-    name: NAPC Teams
-    type: administrative
-  - location: us-orlando
-    name: NAC - NAPC Staff
-    type: administrative
-  - location: us-orlando
-    name: NAPC Guests
-    type: administrative
-  - name: NAC - Host Guests
-    type: administrative
   cms_ids:
   - 9763
   parent: wf-2027

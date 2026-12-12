@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_published_read_h_2026_12_12.py.
+# Maintained in-repo; last bulk edit: tools/drop_administrative_sites_2026_12_12.py.
 series:
   id: south-pacific
   name: ICPC South Pacific Independent Regional Contest
@@ -529,8 +529,6 @@ contests:
   - location: au-melbourne
   - location: au-brisbane
   - location: au-adelaide
-  - type: administrative
-    name: Any Site
   parent: wf-2000
   next: south-pacific-2000
   sources:
@@ -598,8 +596,6 @@ contests:
   - 1218
   sites:
   - location: au-perth
-  - type: administrative
-    name: Any Site
   - location: au-adelaide
   - location: au-launceston
   - location: nz-dunedin
@@ -700,8 +696,6 @@ contests:
   - location: au-melbourne
   - location: au-launceston
   - location: nz-auckland
-  - type: administrative
-    name: Any Site
   - location: au-brisbane
   - location: au-perth
   - location: au-sydney
@@ -924,8 +918,6 @@ contests:
   - location: au-adelaide
   - location: au-perth
   - location: au-launceston
-  - type: administrative
-    name: Any Site
   - location: au-brisbane
   - location: au-melbourne
   - location: au-sydney
@@ -1210,7 +1202,6 @@ contests:
     name: Sydney
     date: '2004-09-18'
   - location: au-brisbane
-  - type: administrative
   - location: nz-dunedin
   - location: au-canberra
   parent: wf-2004
@@ -1393,7 +1384,6 @@ contests:
   - location: nz-dunedin
   - location: au-perth
   - location: au-melbourne
-  - type: administrative
   - location: nz-auckland
   - location: au-hobart-utas
     name: Hobart
@@ -1471,7 +1461,6 @@ contests:
     Queensland; Canberra, ACT
   sites:
   - location: nz-auckland
-  - type: administrative
   - location: au-sydney
   - location: au-canberra
   - location: au-adelaide
@@ -1555,7 +1544,6 @@ contests:
   cms_ids:
   - 1264
   sites:
-  - type: administrative
   - location: au-hobart-utas
     name: Launceston
   - location: au-perth
@@ -1632,7 +1620,6 @@ contests:
     Victoria; Auckland, New Zealand
   sites:
   - location: au-canberra
-  - type: administrative
   - location: nz-wellington
   - location: au-melbourne
   - location: au-brisbane
@@ -1688,8 +1675,6 @@ contests:
   name: 2008 South Pacific Regional Contest
   date: '2008-09-13'
   location: Administrative Site Location
-  sites:
-  - type: administrative
   cms_ids:
   - 42
   parent: wf-2009
@@ -1779,7 +1764,6 @@ contests:
     name: Christchurch
   - location: au-melbourne-university
     name: Melbourne
-  - type: administrative
   cms_ids:
   - 492
   parent: wf-2010
@@ -1886,7 +1870,6 @@ contests:
   - location: au-darwin
   - location: au-adelaide-flinders
     name: Adelaide Schools
-  - type: administrative
   - location: au-melbourne-rmit
     name: Melbourne Schools
   cms_ids:
@@ -1987,7 +1970,6 @@ contests:
     name: Wellington
   - location: nz-auckland-aut
     name: Auckland
-  - type: administrative
   cms_ids:
   - 744
   parent: wf-2012
@@ -2222,7 +2204,6 @@ contests:
     name: Invercargill
   - location: nz-dunedin-otago
     name: Dunedin
-  - type: administrative
   cms_ids:
   - 1399
   parent: wf-2013
@@ -2352,7 +2333,6 @@ contests:
     name: Wellington
   - location: au-canberra-anu
     name: Canberra
-  - type: administrative
   parent: wf-2014
   next: south-pacific-2014
   sources:
@@ -2413,8 +2393,6 @@ contests:
   location: University of New South Wales
   sites:
   - location: au-sydney-unsw
-    name: Sydney Finals
-    type: administrative
   cms_ids:
   - 2707
   parent: wf-2015
@@ -2480,6 +2458,12 @@ contests:
   - 'https://sppcontests.org/archive/2014-icpc-results/: rankings -> winners (Eastern Division scoreboard
     (15 teams); Regional Finals top 3 and 13 qualifiers in text) (ruling of 2026-12-05: winners is a role
     of its own)'
+  - 'location University of New South Wales (Sydney) confirmed by the website of the 2014 South Pacific
+    Region Finals in Sydney, 26-28 September, hosted by UNSW: venue the K17 Building, UNSW Australia,
+    Kensington; the results page says the finalists met in Sydney on 26 September, http://cgi.cse.unsw.edu.au/~elgindyh/SPRPC/
+    (our copy, south-pacific/south-pacific-2014/website/2026-11-22-wayback-87bda9a4); https://sppcontests.org/archive/2014-icpc-results/
+    (our copy, south-pacific/south-pacific-2014/scoreboard/2026-09-01-live-03d42d6c/page.html) (administrative
+    CMS groups dropped; Fredrik, 2026-12-12)'
 - id: south-pacific-2015
   season: 2016
   name: 2015 South Pacific Regional Finals
@@ -2489,9 +2473,6 @@ contests:
   - 2747
   sites:
   - location: nz-auckland-aut
-    name: Regional Finals (Auckland)
-    type: administrative
-  - type: administrative
   parent: wf-2016
   next: south-pacific-2016
   sources:
@@ -2571,6 +2552,10 @@ contests:
     (data scan 2026-11-23)
   - website http://www.sppcontest.org pinned to the Wayback snapshot of 2015-10-11, which shows this edition
     (read 2026-11-25; decision 26)
+  - 'location AUT University (Auckland) confirmed by the results page''s account of the 2015 Regional
+    Finals: in Auckland, 25-27 September, hosted by AUT University, at AUT''s Tech Central, https://sppcontests.org/archive/2015-icpc-results/
+    (our copy, south-pacific/south-pacific-2015/standings/20250709-wayback-36be9a70/page.html) (administrative
+    CMS groups dropped; Fredrik, 2026-12-12)'
 - id: south-pacific-2016
   season: 2017
   name: 2016 South Pacific Regional Final
@@ -2579,10 +2564,6 @@ contests:
   cms_ids:
   - 3100
   sites:
-  - type: administrative
-  - location: au-sydney-unsw
-    name: Regional Finals (Sydney)
-    type: administrative
   - location: au-sydney
   parent: wf-2017
   next: south-pacific-2017
@@ -2698,10 +2679,6 @@ contests:
   cms_ids:
   - 3243
   sites:
-  - location: au-sydney-unsw
-    name: Regional Finals (Sydney)
-    type: administrative
-  - type: administrative
   - location: au-sydney-unsw
   parent: wf-2018
   next: south-pacific-2018
@@ -2948,11 +2925,6 @@ contests:
   name: 2018 South Pacific Regional Final
   date: '2018-11-24'
   location: Administrative Site Location; University of New South Wales
-  sites:
-  - location: au-sydney-unsw
-    name: Regional Finals (Sydney)
-    type: administrative
-  - type: administrative
   cms_ids:
   - 3614
   parent: wf-2019
@@ -3006,11 +2978,6 @@ contests:
   name: 2019 South Pacific Regional Final
   date: '2019-11-23'
   location: Administrative Site Location; University of New South Wales
-  sites:
-  - type: administrative
-  - location: au-sydney-unsw
-    name: Regional Finals (Sydney)
-    type: administrative
   cms_ids:
   - 4279
   parent: wf-2020
@@ -3091,7 +3058,6 @@ contests:
   - 4316
   - 4317
   sites:
-  - type: administrative
   - location: fj-suva-usp
     name: Lautoka
   - location: au-hobart-utas
@@ -3205,7 +3171,6 @@ contests:
   cms_ids:
   - 4859
   sites:
-  - type: administrative
   - location: fj-suva-usp
     name: Lautoka
   - location: au-hobart-utas
@@ -3284,7 +3249,6 @@ contests:
   cms_ids:
   - 5634
   sites:
-  - type: administrative
   - location: nz-palmerston-north-massey
     name: Palmerston North
   - location: nz-invercargill-sit
@@ -3375,7 +3339,6 @@ contests:
   date: '2023-10-01'
   location: ANU
   sites:
-  - type: administrative
   - location: fj-suva-usp
     name: Lautoka
   - location: au-hobart-utas
@@ -3450,7 +3413,6 @@ contests:
   cms_ids:
   - 8760
   sites:
-  - type: administrative
   - location: fj-suva-usp
     name: Lautoka
   - location: au-hobart-utas
@@ -3535,7 +3497,6 @@ contests:
   cms_ids:
   - 9378
   sites:
-  - type: administrative
   - location: fj-suva-usp
     name: Lautoka
   - location: au-hobart-utas
@@ -3587,7 +3548,6 @@ contests:
   cms_ids:
   - 9681
   sites:
-  - type: administrative
   - location: fj-suva-usp
     name: Lautoka
   - location: au-hobart-utas

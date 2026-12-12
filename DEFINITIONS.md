@@ -151,7 +151,7 @@ not the calendar date.
   *the site moved, now at …*. An edition published on the new host has the new host as its address
   (ruling of 2026-12-02; first entry: seerc.icpc.global → seerc.euc.icpc.global).
 - `sites` — where the contest was held: `[{location: <locations.yaml node id>, name?, date?,
-  type?: administrative|online}]`, one entry per site (see *Locations*). The free-text
+  type?: online}]`, one entry per site (see *Locations*). The free-text
   `location` string stays alongside until `sites` covers every contest.
 - `provenance` — free-text lines recording where the entry's facts came from: where a
   date was read, proof that a contest with no results ran. Kept in the data, never shown
@@ -453,7 +453,8 @@ simplification, and that is accepted.
   nothing (a year and no more). *Every site decides*: the least precisely placed physical site sets
   the level (`build_site.where_known`). *Online is a complete where*: a contest with only online
   sites has everything there is to know about its place; with online and physical sites the
-  physical ones decide. A city inferred from the contest's CMS groups counts as a city; a place
+  physical ones decide. Only a site on record counts: a place the CMS's groups gave is not
+  stored, and nothing is inferred from them (ruling of 2026-12-12); a place
   known only as a line of text does not count; a date known only to the month is not a day. The
   CMS id is an identifier and is not on the ladder.
 
@@ -712,24 +713,34 @@ Australia) › **city** › **institution** (a university or other venue). Every
 - `name` — the site's label as the CMS calls it, kept only when it says more than the
   node's name (`Perth Schools`, a division label, an unplaced institution).
 - `date` — the site's own date when it differs from the contest's (staggered sites).
-- `type` — `administrative` for the CMS's non-physical bookkeeping sites (its
-  "Administrative Site Location", staff, hidden teams, placeholder and registration groups:
-  recorded as `{type: administrative}` with no location; `tools/place_sites_2026_11_13.py`
-  marked 35 more and placed 75 sites whose name was a known place under a division label, an
-  alias, or an institution the tree lacked) or `online` for teams competing remotely (with a location when the
-  organising site is known).
+- `type` — `online` for teams competing remotely (with a location when the organising site is
+  known); a site without a type is a physical site.
+- **The CMS's administrative groups are not stored** (ruling of 2026-12-12: "We store locations,
+  we don't care about administrative sites at all."). Its "Administrative Site Location", staff,
+  guest, hidden-team, placeholder and registration groups, and the host groups it types
+  administrative, are bookkeeping, not places, and no group is evidence of a place: the CMS clones
+  a contest from the previous edition, so a group can carry a *stale* location (central-russia-2019's
+  said Rybinsk, it was held in Yaroslavl; every World Finals 2019–2027 said Beijing), and the
+  free-text `location` mostly repeats the group names. `tools/drop_administrative_sites_2026_12_12.py`
+  removed the 3,149 `type: administrative` entries of 1,819 contests (record:
+  `data/administrative-sites-removed-2026-12-12.json`, every removed entry verbatim). Where a
+  contest had nothing but such groups and one of them named a place, the place was kept only where
+  something independent confirms it (option B of the ruling): a document we hold for the contest
+  (its website or a subregion page, a statement or standings header, a report), or a reasoned check
+  against neighbouring editions of the same series (the editions on both sides placed there by
+  documents, the host unchanged, nothing pointing elsewhere), said so in the contest's provenance;
+  a document that says the contest ran online gives an `online` site. The rest have no place
+  ("place wanted"); nothing unconfirmed survives as a fact. validate.py rejects `type:
+  administrative`, and `tools/migrate_locations.py` drops such groups.
 - An entry with `name` but no `location` is a site the migration could not place; the
   open ones are listed in `data/locations-review-<date>.md`.
 
 **Where a contest was held** is read from `sites` in this order (`held_at` in
 `tools/build_site.py`): its physical sites (entries without a `type`); else, for an
-online contest, the places its online or organising entries point at; else the city
-most of its administrative entries sit in (a single-site event whose CMS record only
-has staff, guest and team groups). The CMS clones a contest from the previous edition,
-so administrative groups can carry a *stale* location (every World Finals 2019–2027
-said Beijing): when the host is known, a group pointing elsewhere loses its location
-(`tools/cleanup_2026_11_12.py`, step I). CMS groups are not institutions — "NAC Guests"
-is a site label, never a node of the tree.
+online contest, the places its online or organising entries point at; else nowhere —
+nothing is inferred (until 2026-12-12 the city most of its administrative CMS groups sat in
+was shown, marked *inferred*; the ruling of that day ended it). CMS groups are not
+institutions — "NAC Guests" is a group label, never a node of the tree.
 
 The free-text `location` string stays on the contest for now (it is what the sheet and the
 CMS gave us, multi-site strings joined by `; `); the redesign drops it once `sites` covers
@@ -752,9 +763,10 @@ is in `data/locations-review-2026-11-02.md`; fix by editing `locations.yaml` and
 and re-pointing its sites), and validate.py keeps the invariants (resolution, parent
 chains, type order, unique ids and aliases).
 
-**Shown on the site.** Sites of type `administrative` (the CMS's staff, guest and bookkeeping
-groups) stay in the data and are never shown. A contest with no real site shows the city its CMS
-record points at, marked *inferred*.
+**Shown on the site.** A contest's sites, placed in the tree; online sites marked *online*. A
+contest with no site shows its free-text location greyed, *not placed in the location tree*,
+without the parts that are CMS group labels (`free_location`: "Administrative Site Location",
+the names of the groups removed on 2026-12-12, read from their record).
 
 ## Levels
 

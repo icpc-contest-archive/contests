@@ -319,7 +319,7 @@
      ]
     }
    ],
-   "description": "one site of a contest. {type: administrative} alone is the CMS's bookkeeping site (no place); {type: online} is a remote site, with a location when the organiser is known; an entry with `name` but no `location` is a site the tool could not place (listed in data/locations-review-*.md)",
+   "description": "one site of a contest: a place where it was held, or {type: online}, a remote site, with a location when the organiser is known (the CMS's administrative groups are not places and are not stored, ruling of 2026-12-12); an entry with `name` but no `location` is a site the tool could not place (listed in data/locations-review-*.md)",
    "properties": {
     "location": {
      "$ref": "#/$defs/locationId",
@@ -337,10 +337,9 @@
     },
     "type": {
      "enum": [
-      "administrative",
       "online"
      ],
-     "description": "administrative: the CMS's non-physical bookkeeping site (staff, hidden teams, 'Administrative Site Location'); online: teams competed remotely"
+     "description": "online: teams competed remotely. A site without a type is a physical site. (The CMS's administrative groups, once typed `administrative`, are not stored: ruling of 2026-12-12.)"
     },
     "note": {
      "type": "string"

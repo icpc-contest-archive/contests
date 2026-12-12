@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_board_audit_2026_12_08.py.
+# Maintained in-repo; last bulk edit: tools/drop_administrative_sites_2026_12_12.py.
 series:
   id: naq
   name: ICPC North America Qualifier
@@ -24,28 +24,7 @@ contests:
   - 1546
   - 1547
   sites:
-  - name: Other Teams
-    type: administrative
-  - name: ICPC Eligible Teams
-    type: administrative
-  - location: us
-    name: Other Teams
-    type: administrative
-  - location: us
-    name: ICPC Eligible Teams
-    type: administrative
-  - location: ca-north-central
-    name: Other Teams
-    type: administrative
-  - location: ca-north-central
-    name: ICPC Eligible Teams
-    type: administrative
-  - location: us-ca
-    name: Other Teams
-    type: administrative
-  - location: us-ca
-    name: ICPC Eligible Teams
-    type: administrative
+  - type: online
   parent:
   - ecna-2012
   - gny-2012
@@ -103,6 +82,10 @@ contests:
   provenance:
   - parent = the 11 North America regionals of the season, read from the ICPC CMS hierarchy (each NAQ
     CMS id is the qualifier subcontest of one regional) (data scan 2026-11-23)
+  - 'location online confirmed by the qualifier''s page: every registered team logs in to the Kattis contest
+    system from its own site (''pictures of the contest at your site''); the later editions call the qualifier
+    an online (distributed) contest, http://cs.baylor.edu/~hamerly/icpc/qualifier_2012/ (our copy, naq/naq-2012/website/2026-09-04-live-8488ec5b/files/dd6ec955fdbb86c5.html)
+    (administrative CMS groups dropped; Fredrik, 2026-12-12)'
 - id: naq-2013
   season: 2014
   name: 2013 North America Qualifier
@@ -122,39 +105,7 @@ contests:
   - 2126
   - 2127
   sites:
-  - type: administrative
-  - location: us
-    name: ICPC Ineligible Site
-    type: administrative
-  - location: us
-    name: East Central NA
-    type: administrative
-  - location: us
-    name: Greater NY
-    type: administrative
-  - location: us
-    name: Mid-Atlantic USA
-    type: administrative
-  - location: us
-    name: Mid-Central USA
-    type: administrative
-  - location: ca-north-central
-    name: North Central NA
-    type: administrative
-  - name: Northeast NA
-    type: administrative
-  - name: Pacific Northwest
-    type: administrative
-  - name: Rocky Mountain
-    type: administrative
-  - name: South Central USA
-    type: administrative
-  - location: us
-    name: Southeast USA
-    type: administrative
-  - location: us-ca
-    name: Southern California
-    type: administrative
+  - type: online
   parent:
   - ecna-2013
   - gny-2013
@@ -212,6 +163,9 @@ contests:
   provenance:
   - parent = the 11 North America regionals of the season, read from the ICPC CMS hierarchy (each NAQ
     CMS id is the qualifier subcontest of one regional) (data scan 2026-11-23)
+  - 'location online confirmed by the qualifier''s page: an online contest held on October 5, 2013 on
+    Kattis, http://cs.baylor.edu/~hamerly/icpc/qualifier_2013/ (our copy, naq/naq-2013/website/2026-09-05-live-30c2aae3/files/57148bee6dd20ced.html)
+    (administrative CMS groups dropped; Fredrik, 2026-12-12)'
 - id: naq-2014
   season: 2015
   name: 2014 North America Qualifier
@@ -220,37 +174,7 @@ contests:
   cms_ids:
   - 2440
   sites:
-  - name: Pacific Northwest Site
-    type: administrative
-  - name: Rocky Mountain Site
-    type: administrative
-  - name: South Central USA Site
-    type: administrative
-  - location: us
-    name: Mid-Atlantic USA Site
-    type: administrative
-  - name: East Central NA Site
-    type: administrative
-  - location: us
-    name: Mid-Central USA Site
-    type: administrative
-  - location: us
-    name: Southeast USA Site
-    type: administrative
-  - location: us-ca
-    name: Southern California Site
-    type: administrative
-  - location: us
-    name: ICPC Ineligible Site
-    type: administrative
-  - name: Northeast North America Site
-    type: administrative
-  - location: ca-north-central
-    name: North Central NA Site
-    type: administrative
-  - name: Greater NY Site
-    type: administrative
-  - type: administrative
+  - type: online
   parent:
   - ecna-2014
   - gny-2014
@@ -322,6 +246,10 @@ contests:
   provenance:
   - parent = the North America regionals of the season held after the NAQ, per the NAQ organisers (https://www.icpc.org/icpc-north-america-qualifier,
     as of 20210625140009) and the CMS structure of 2012/2013 (data scan 2026-11-23)
+  - 'location online confirmed by the qualifier''s page: ''The North America Qualifier is an online (distributed)
+    programming contest'', held on September 27, 2014, http://cs.baylor.edu/~hamerly/icpc/qualifier_2014
+    (our copy, naq/naq-2014/website/2026-09-04-live-ec86868a/files/f463d5022f1ff9ca.html) (administrative
+    CMS groups dropped; Fredrik, 2026-12-12)'
 - id: naq-2015
   season: 2016
   name: 2015 North America Qualifier
@@ -330,37 +258,6 @@ contests:
   cms_ids:
   - 2840
   sites:
-  - location: us
-    name: ICPC Ineligible Site
-    type: administrative
-  - name: East Central NA Site
-    type: administrative
-  - name: Pacific Northwest Site
-    type: administrative
-  - name: Greater NY Site
-    type: administrative
-  - location: us
-    name: Mid-Atlantic USA Site
-    type: administrative
-  - location: us
-    name: Mid-Central USA Site
-    type: administrative
-  - location: ca-north-central
-    name: North Central NA Site
-    type: administrative
-  - name: Northeast North America Site
-    type: administrative
-  - name: Rocky Mountain Site
-    type: administrative
-  - name: South Central USA Site
-    type: administrative
-  - location: us
-    name: Southeast USA Site
-    type: administrative
-  - location: us-ca
-    name: Southern California Site
-    type: administrative
-  - type: administrative
   - type: online
   parent:
   - ecna-2015
@@ -437,37 +334,6 @@ contests:
   cms_ids:
   - 3194
   sites:
-  - name: South Central USA Site
-    type: administrative
-  - type: administrative
-  - location: us
-    name: Southeast USA Site
-    type: administrative
-  - name: East Central NA Site
-    type: administrative
-  - location: us-ca
-    name: Southern California Site
-    type: administrative
-  - name: Pacific Northwest Site
-    type: administrative
-  - location: ca-north-central
-    name: North Central NA Site
-    type: administrative
-  - location: us
-    name: ICPC Ineligible Site
-    type: administrative
-  - name: Greater NY Site
-    type: administrative
-  - location: us
-    name: Mid-Central USA Site
-    type: administrative
-  - name: Northeast North America Site
-    type: administrative
-  - name: Rocky Mountain Site
-    type: administrative
-  - location: us
-    name: Mid-Atlantic USA Site
-    type: administrative
   - type: online
   parent:
   - ecna-2016
@@ -569,37 +435,6 @@ contests:
   cms_ids:
   - 3253
   sites:
-  - name: Greater NY Site
-    type: administrative
-  - location: us
-    name: Mid-Atlantic USA Site
-    type: administrative
-  - name: East Central NA Site
-    type: administrative
-  - name: Northeast North America Site
-    type: administrative
-  - name: Rocky Mountain Site
-    type: administrative
-  - name: Pacific Northwest Site
-    type: administrative
-  - location: us
-    name: Southeast USA Site
-    type: administrative
-  - location: ca-north-central
-    name: North Central NA Site
-    type: administrative
-  - type: administrative
-  - location: us
-    name: Mid-Central USA Site
-    type: administrative
-  - name: South Central USA Site
-    type: administrative
-  - location: us-ca
-    name: Southern California Site
-    type: administrative
-  - location: us
-    name: ICPC Ineligible Site
-    type: administrative
   - type: online
   parent:
   - ecna-2017
@@ -701,37 +536,6 @@ contests:
   cms_ids:
   - 3554
   sites:
-  - name: Rocky Mountain Site
-    type: administrative
-  - name: Northeast North America Site
-    type: administrative
-  - name: Pacific Northwest Site
-    type: administrative
-  - location: us
-    name: Southeast USA Site
-    type: administrative
-  - location: us
-    name: Mid-Central USA Site
-    type: administrative
-  - location: us
-    name: Mid-Atlantic USA Site
-    type: administrative
-  - location: us-ca
-    name: Southern California Site
-    type: administrative
-  - location: ca-north-central
-    name: North Central NA Site
-    type: administrative
-  - location: us
-    name: ICPC Ineligible Site
-    type: administrative
-  - name: South Central USA Site
-    type: administrative
-  - name: Greater NY Site
-    type: administrative
-  - name: East Central NA Site
-    type: administrative
-  - type: administrative
   - type: online
   parent:
   - ecna-2018
@@ -828,37 +632,6 @@ contests:
   cms_ids:
   - 4063
   sites:
-  - type: administrative
-  - location: ca-north-central
-    name: North Central NA Site
-    type: administrative
-  - name: South Central USA Site
-    type: administrative
-  - name: Greater NY Site
-    type: administrative
-  - name: East Central NA Site
-    type: administrative
-  - name: Pacific Northwest Site
-    type: administrative
-  - name: Rocky Mountain Site
-    type: administrative
-  - location: us-ca
-    name: Southern California Site
-    type: administrative
-  - location: us
-    name: Southeast USA Site
-    type: administrative
-  - location: us
-    name: Mid-Central USA Site
-    type: administrative
-  - location: us
-    name: ICPC Ineligible Site
-    type: administrative
-  - location: us
-    name: Mid-Atlantic USA Site
-    type: administrative
-  - name: Northeast North America Site
-    type: administrative
   - type: online
   parent:
   - ecna-2019
@@ -945,37 +718,6 @@ contests:
   cms_ids:
   - 4335
   sites:
-  - type: administrative
-  - name: East Central NA Site
-    type: administrative
-  - name: Greater NY Site
-    type: administrative
-  - location: us
-    name: ICPC Ineligible Site
-    type: administrative
-  - location: us
-    name: Mid-Atlantic USA Site
-    type: administrative
-  - location: us
-    name: Mid-Central USA Site
-    type: administrative
-  - location: ca-north-central
-    name: North Central NA Site
-    type: administrative
-  - name: Northeast North America Site
-    type: administrative
-  - name: Pacific Northwest Site
-    type: administrative
-  - name: Rocky Mountain Site
-    type: administrative
-  - name: South Central USA Site
-    type: administrative
-  - location: us
-    name: Southeast USA Site
-    type: administrative
-  - location: us-ca
-    name: Southern California Site
-    type: administrative
   - type: online
   parent:
   - ecna-2020
@@ -1046,37 +788,6 @@ contests:
   cms_ids:
   - 4696
   sites:
-  - type: administrative
-  - name: East Central NA Site
-    type: administrative
-  - name: Greater NY Site
-    type: administrative
-  - location: us
-    name: Mid-Atlantic USA Site
-    type: administrative
-  - location: ca-north-central
-    name: North Central NA Site
-    type: administrative
-  - name: Northeast North America Site
-    type: administrative
-  - name: Pacific Northwest Site
-    type: administrative
-  - name: Rocky Mountain Site
-    type: administrative
-  - name: South Central USA Site
-    type: administrative
-  - location: us
-    name: Southeast USA Site
-    type: administrative
-  - location: us-ca
-    name: Southern California Site
-    type: administrative
-  - location: us
-    name: Mid-Central USA Site
-    type: administrative
-  - location: us
-    name: ICPC Ineligible Site
-    type: administrative
   - type: online
   parent:
   - ecna-2021
@@ -1153,37 +864,6 @@ contests:
   cms_ids:
   - 5374
   sites:
-  - type: administrative
-  - location: us-ca
-    name: Southern California Site
-    type: administrative
-  - location: us
-    name: Southeast USA Site
-    type: administrative
-  - name: South Central USA Site
-    type: administrative
-  - name: Rocky Mountain Site
-    type: administrative
-  - name: Pacific Northwest Site
-    type: administrative
-  - name: Northeast North America Site
-    type: administrative
-  - location: ca-north-central
-    name: North Central NA Site
-    type: administrative
-  - location: us
-    name: Mid-Central USA Site
-    type: administrative
-  - location: us
-    name: Mid-Atlantic USA Site
-    type: administrative
-  - location: us
-    name: ICPC Ineligible Site
-    type: administrative
-  - name: Greater NY Site
-    type: administrative
-  - name: East Central NA Site
-    type: administrative
   - type: online
   next: naq-2023
   sources:
@@ -1274,37 +954,6 @@ contests:
   - 7466
   - 8666
   sites:
-  - type: administrative
-  - name: Greater NY Site
-    type: administrative
-  - location: us
-    name: ICPC Ineligible Site
-    type: administrative
-  - location: us
-    name: Mid-Atlantic USA Site
-    type: administrative
-  - location: us
-    name: Mid-Central USA Site
-    type: administrative
-  - location: ca-north-central
-    name: North Central NA Site
-    type: administrative
-  - name: Northeast North America Site
-    type: administrative
-  - name: Pacific Northwest Site
-    type: administrative
-  - name: Rocky Mountain Site
-    type: administrative
-  - name: South Central USA Site
-    type: administrative
-  - location: us
-    name: Southeast USA Site
-    type: administrative
-  - name: East Central NA Site
-    type: administrative
-  - location: us-ca
-    name: Southern California Site
-    type: administrative
   - type: online
   next: naq-2024
   sources:
@@ -1381,39 +1030,6 @@ contests:
   - 8917
   - 8932
   sites:
-  - type: administrative
-  - name: Greater NY Site
-    type: administrative
-  - location: us
-    name: ICPC Ineligible Site
-    type: administrative
-  - location: us
-    name: Mid-Atlantic USA Site
-    type: administrative
-  - location: us
-    name: Mid-Central USA Site
-    type: administrative
-  - location: ca-north-central
-    name: North Central NA Site
-    type: administrative
-  - name: Northeast North America Site
-    type: administrative
-  - name: Pacific Northwest Site
-    type: administrative
-  - name: Rocky Mountain Site
-    type: administrative
-  - name: South Central USA Site
-    type: administrative
-  - location: us
-    name: Southeast USA Site
-    type: administrative
-  - name: East Central NA Site
-    type: administrative
-  - location: us-ca
-    name: Southern California Site
-    type: administrative
-  - type: administrative
-    name: ICPC Ineligible Site
   - type: online
   next: naq-2025
   sources:
@@ -1499,37 +1115,6 @@ contests:
   cms_ids:
   - 9333
   sites:
-  - type: administrative
-  - location: us
-    name: Mid-Central USA Site
-    type: administrative
-  - name: Pacific Northwest Site
-    type: administrative
-  - name: East Central NA Site
-    type: administrative
-  - name: Greater NY Site
-    type: administrative
-  - location: us
-    name: Southeast USA Site
-    type: administrative
-  - name: Northeast North America Site
-    type: administrative
-  - location: us-ca
-    name: Southern California Site
-    type: administrative
-  - location: us
-    name: Mid-Atlantic USA Site
-    type: administrative
-  - location: ca-north-central
-    name: North Central NA Site
-    type: administrative
-  - name: Rocky Mountain Site
-    type: administrative
-  - name: South Central USA Site
-    type: administrative
-  - location: us
-    name: ICPC Ineligible Site
-    type: administrative
   - type: online
   next: naq-2026
   sources:
@@ -1599,49 +1184,6 @@ contests:
   cms_ids:
   - 9766
   sites:
-  - type: administrative
-  - name: Greater NY Site
-    date: '2026-10-03'
-    type: administrative
-  - location: us
-    name: ICPC Ineligible Site
-    date: '2026-10-03'
-    type: administrative
-  - location: us
-    name: Mid-Atlantic USA Site
-    date: '2026-10-03'
-    type: administrative
-  - location: us
-    name: Mid-Central USA Site
-    date: '2026-10-03'
-    type: administrative
-  - location: ca-north-central
-    name: North Central NA Site
-    date: '2026-10-03'
-    type: administrative
-  - name: Northeast North America Site
-    date: '2026-10-03'
-    type: administrative
-  - name: Pacific Northwest Site
-    date: '2026-10-03'
-    type: administrative
-  - name: Rocky Mountain Site
-    date: '2026-10-03'
-    type: administrative
-  - name: South Central USA Site
-    date: '2026-10-03'
-    type: administrative
-  - location: us
-    name: Southeast USA Site
-    date: '2026-10-03'
-    type: administrative
-  - name: East Central NA Site
-    date: '2026-10-03'
-    type: administrative
-  - location: us-ca
-    name: Southern California Site
-    date: '2026-10-03'
-    type: administrative
   - type: online
   sources:
   - url: https://na.icpc.global/naq/

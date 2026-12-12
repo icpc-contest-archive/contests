@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: by hand, ruling of 2026-11-25 (series sites pinned to a snapshot of the edition's season).
+# Maintained in-repo; last bulk edit: tools/drop_administrative_sites_2026_12_12.py.
 series:
   id: kabul
   name: ICPC Asia Kabul Regional Contest
@@ -14,9 +14,7 @@ contests:
   cms_ids:
   - 3485
   sites:
-  - location: af-kabul
-    name: Asia Kabul Onsite Contest
-    type: administrative
+  - location: af-kabul-kateb
   parent: wf-2018
   next: kabul-2018
   sources:
@@ -50,15 +48,19 @@ contests:
     url_checked: '2026-11-23'
   problems:
     set: kabul-2017
+  provenance:
+  - 'location Kateb University (Kabul) confirmed by the contest''s website by its host, Kateb University:
+    the schedule of 9 and 10 November 2017 and the results page of the contest of 10 November, http://kateb.edu.af/icpc_kabul_regional/
+    (our copy, kabul/kabul-2017/website/2026-10-20-wayback-41600ef9); http://kateb.edu.af/icpc_kabul_regional/result.php
+    (our copy, kabul/kabul-2017/standings/2026-09-01-wayback-28aaf754/page.html) (administrative CMS groups
+    dropped; Fredrik, 2026-12-12)'
 - id: kabul-2018
   season: 2019
   name: 2018 ICPC Asia Kabul Regional Contest
   date: '2018-11-16'
   location: Kabul Afghanistan
   sites:
-  - location: af-kabul
-    name: Asia Kabul Onsite Contest
-    type: administrative
+  - location: af-kabul-kateb
   cms_ids:
   - 3520
   parent: wf-2019
@@ -85,16 +87,17 @@ contests:
     set: kabul-2018
   provenance:
   - Baekjoon ICPC category tree via Wayback (2026-11-02); site closed 2026-04-28
+  - 'location Kateb University (Kabul) confirmed by the contest''s website (July 2018, before the contest):
+    the 2018 Asia-Kabul regional hosted by Kateb University; the editions of 2017 and 2019 were held there,
+    http://icpc.kateb.edu.af/ (our copy, kabul/kabul-2018/website/2026-10-20-wayback-0bdbaeaa) (administrative
+    CMS groups dropped; Fredrik, 2026-12-12)'
 - id: kabul-2019
   season: 2020
   name: 2019 ICPC Asia Kabul Regional Contest
   date: '2019-11-29'
   location: Administrative Site Location; Kabul Afghanistan
   sites:
-  - type: administrative
-  - location: af-kabul
-    name: Asia Kabul Onsite Contest
-    type: administrative
+  - location: af-kabul-kateb
   cms_ids:
   - 4095
   parent: awc-2019
@@ -254,16 +257,15 @@ contests:
     set: kabul-2019
   provenance:
   - Baekjoon ICPC category tree via Wayback (2026-11-02); site closed 2026-04-28
+  - location Kateb University (Kabul) confirmed by the host's results page (Kateb University) with the
+    standings of the 2019 Asia Kabul regional, and the contest's website hosted by Kateb University, https://kateb.edu.af/icpc/results/results2019.php
+    (our copy, kabul/kabul-2019/standings/2026-09-01-wayback-dcb65575/page.html) (administrative CMS groups
+    dropped; Fredrik, 2026-12-12)
 - id: kabul-2020
   season: 2021
   name: 2020 ICPC Asia Kabul Regional Contest
   date: '2021-08-05'
   location: Kabul Afghanistan; Administrative Site Location
-  sites:
-  - type: administrative
-  - location: af-kabul
-    name: Asia Kabul Onsite Contest
-    type: administrative
   cms_ids:
   - 4484
   parent: wf-2021
@@ -290,10 +292,6 @@ contests:
   name: 2023 ICPC Asia Kabul Regional Contest
   date: '2023-09-29'
   location: Kateb University, Kabul Afghanistan
-  sites:
-  - location: af-kabul-kateb
-    name: The 2023 ICPC Asia Kabul Onsite Contest
-    type: administrative
   cms_ids:
   - 8204
   parent: awc-2023
@@ -326,13 +324,6 @@ contests:
   name: 2024 ICPC Asia Kabul Regional Contest
   date: '2024-10-18'
   location: Kateb University, Kabul Afghanistan
-  sites:
-  - location: af-kabul-kateb
-    name: The 2023 ICPC Asia Kabul Onsite Contest
-    type: administrative
-  - location: af-kabul-kateb
-    name: The 2024 ICPC Asia Kabul Onsite Contest
-    type: administrative
   cms_ids:
   - 8873
   parent: awc-2024
@@ -402,7 +393,6 @@ contests:
   name: 2026 ICPC Asia Kabul Regional Contest
   date: '2026-10-23'
   sites:
-  - type: administrative
   - location: af-kabul-kateb
     name: Kabul
   - location: af-kabul-kateb-university-kabul

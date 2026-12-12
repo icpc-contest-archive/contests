@@ -17,8 +17,11 @@ Resolution, per site: country (CMS country > a country name in the text > a city
 constrained to the series' region's countries > the CMS geographic area), city (CMS city >
 the text > the city read off the institution's name: "University of X", "X University",
 "Campus X", "ACRONYM City"), institution (a label with an institution word or an acronym).
-Administrative CMS sites become {type: administrative}; online delivery becomes
-{type: online}. Everything uncertain goes to the review file, never silently merged.
+Administrative CMS sites (its "Administrative Site Location", staff, guest, hidden-team and
+registration groups, and every site the CMS types ADMINISTRATIVE) are dropped: they are not places
+(ruling of 2026-12-12, "We store locations, we don't care about administrative sites at all");
+online delivery becomes {type: online}. Everything uncertain goes to the review file, never
+silently merged.
 
 Outputs
   locations.yaml               the tree: country > region > city > institution
@@ -2039,8 +2042,8 @@ def main() -> int:
                     stats["cms_sites"] += 1
                     loc_text = clean_text(s.get("location") or "")
                     name = clean_text(s.get("name") or "")
-                    if s["type"] == "ADMINISTRATIVE" and (norm(loc_text) in ADMIN_WORDS or not loc_text and norm(name) in ADMIN_WORDS):
-                        entries.append({"type": "administrative"})
+                    if s["type"] == "ADMINISTRATIVE":
+                        # not a place: dropped (ruling of 2026-12-12), whatever the group says it is
                         stats["cms_sites_administrative"] += 1
                         continue
                     ctry = (s.get("country") or {}).get("a2") if isinstance(s.get("country"), dict) else None
@@ -2050,17 +2053,11 @@ def main() -> int:
                     r = res.resolve_text(loc_text, region, ctx, country_hint=ctry, site_name=name,
                                          state_hint=s.get("state") or None, city_hint=s.get("city") or None,
                                          area=area_of.get(s["id"]))
-                    if r["status"] == "administrative":
-                        e = {"type": "administrative"}
-                        if r.get("name"):
-                            e["name"] = r["name"]
-                        entries.append(e)
-                        stats["cms_sites_administrative"] += 1
+                    if r["status"] == "administrative" or r.get("type") == "administrative":
+                        stats["cms_sites_administrative"] += 1   # a bookkeeping group, not a place: dropped
                         continue
                     if s["delivery"] == "ONLINE":
                         r["type"] = "online"
-                    if s["type"] == "ADMINISTRATIVE":
-                        r["type"] = "administrative"
                     e = {}
                     if r.get("location"):
                         e["location"] = r["location"]
@@ -2089,13 +2086,14 @@ def main() -> int:
                 for part in [p.strip() for p in c["location"].split(";") if p.strip()]:
                     stats["free_text_parts"] += 1
                     if norm(part) in ADMIN_WORDS:
-                        entries.append({"type": "administrative"})
-                        continue
+                        continue   # "Administrative Site Location" is a CMS group, not a place
                     if part.startswith("(") and part.endswith(")"):
                         unresolved[sid].append(f"{cid}: note-like location {part!r}")
                         stats["free_text_unresolved"] += 1
                         continue
                     r = res.resolve_text(part, region, f"{cid} location text", area=series_area or None)
+                    if r["status"] == "administrative" or r.get("type") == "administrative":
+                        continue
                     e = {}
                     if r.get("location"):
                         e["location"] = r["location"]
@@ -2161,7 +2159,7 @@ def main() -> int:
              f"- contests: {stats['contests']}; with CMS sites: {stats['contests_with_cms_sites']}; "
              f"with free-text location only: {stats['contests_free_text']}",
              f"- contests with ≥1 located site: {stats['contests_with_located_site']}",
-             f"- CMS sites: {stats['cms_sites']}; administrative (no location by design): {stats['cms_sites_administrative']}; "
+             f"- CMS sites: {stats['cms_sites']}; administrative (dropped, not places): {stats['cms_sites_administrative']}; "
              f"located: {stats['cms_sites_located']} (institution {stats['cms_level_institution']}, city {stats['cms_level_city']}, "
              f"region {stats['cms_level_region']}, country {stats['cms_level_country']}); "
              f"online without a place: {stats['cms_sites_online_unlocated']}; unresolved: {stats['cms_sites_unresolved']}",

@@ -1252,7 +1252,7 @@ TYPE_ORDER = {"country": 0, "region": 1, "city": 2, "institution": 3}
 
 
 def physical_sites(c: dict) -> list[dict]:
-    return [s for s in c.get("sites") or [] if s.get("type") not in ("administrative", "online") and s.get("location") in LOC]
+    return [s for s in c.get("sites") or [] if not s.get("type") and s.get("location") in LOC]
 
 
 def online_nodes(c: dict) -> list[str]:
@@ -1269,26 +1269,15 @@ def located_at(c: dict) -> list[str]:
 def held_at(c: dict) -> tuple[list[str], str]:
     """(node ids, how we know) — where a contest was held, as nodes of the location tree:
     'sites'    its physical sites;
-    'online'   it ran online: the places its online or organising sites point at;
-    'inferred' it has no physical site on record: the city its administrative CMS groups
-               (staff, guests, teams of a single-site event) sit in.
-    Distinct, in site order; ([], '') when nothing is placed."""
+    'online'   it ran online: the places its online or organising sites point at.
+    Distinct, in site order; ([], '') when nothing is placed. Nothing is inferred: the CMS's administrative
+    groups are not places and are not stored (ruling of 2026-12-12), and a contest with no site has no place."""
     phys = [s["location"] for s in physical_sites(c)]
     if phys:
         return list(dict.fromkeys(phys)), "sites"
-    sites = c.get("sites") or []
-    is_online = any(s.get("type") == "online" for s in sites)
-    located = [s for s in sites if s.get("location") in LOC]
-    online = [s["location"] for s in located if s.get("type") == "online"]
+    online = [s["location"] for s in c.get("sites") or [] if s.get("type") == "online" and s.get("location") in LOC]
     if online:
         return list(dict.fromkeys(online)), "online"
-    adm = Counter(s["location"] for s in located if s.get("type") == "administrative")
-    if adm:
-        cities: Counter = Counter()  # the most common city among the administrative groups
-        for nid, n in adm.items():
-            city = next((x["id"] for x in location_chain(LOC, nid) if x["type"] in ("city", "region", "country")), nid)
-            cities[city] += n
-        return [cities.most_common(1)[0][0]], "online" if is_online else "inferred"
     return [], ""
 
 
@@ -1299,7 +1288,7 @@ def where_known(c: dict) -> int:
     """How precisely we know where a contest was held (coverage's `where`): 3 every physical site is placed at its venue
     (an institution), or the contest ran online — online is a complete answer; 2 at least to a city; 1 some site only to a
     country or state; 0 no place. The least precisely placed site decides (rulings of 2026-12-11); a contest with no
-    physical site and no online one goes by the place its CMS groups point at (inferred)."""
+    physical site and no online one has no place (nothing is inferred from the CMS's groups: ruling of 2026-12-12)."""
     phys = physical_sites(c)
     if phys:
         return min(PLACE_PRECISION[LOC[s["location"]]["type"]] for s in phys)
@@ -1388,9 +1377,6 @@ def place_short(nid: str, rel: str) -> str:
     return loc_link(country or nid, rel)
 
 
-INFERRED_TIP = "no contest site is recorded; this is the city the contest's CMS record points at"
-
-
 def place_cell(c: dict, rel: str, maxn: int = 2) -> str:
     """The location cell of a contest row: `City, Country` per distinct place, linked; the
     free-text location (muted, no link) when the contest is not placed in the tree yet."""
@@ -1405,8 +1391,7 @@ def place_cell(c: dict, rel: str, maxn: int = 2) -> str:
     if out:
         more = f' <span class="small muted" title="{len(out)} places">+{len(out) - maxn} more</span>' if len(out) > maxn else ""
         pre = '<span class="muted">online · </span>' if how == "online" else ""
-        post = " " + chip("inferred", "n", INFERRED_TIP) if how == "inferred" else ""
-        return pre + "; ".join(out[:maxn]) + more + post
+        return pre + "; ".join(out[:maxn]) + more
     if any(s.get("type") == "online" for s in c.get("sites") or []):
         return '<span class="muted">online</span>'
     t = free_location(c)
@@ -1419,12 +1404,30 @@ NOT_A_PLACE = re.compile(r"(?i)^(administrative site( location)?|x+|online( cont
                          r"|unofficial|africa and arab)( \(.*\))?$")
 
 
+_CMS_LABELS: dict | None = None
+
+
+def cms_group_labels(cid: str) -> list[str]:
+    """The names of a contest's CMS groups that were typed administrative (staff, guests, teams, 'NAC Teams'), lower
+    case, from data/administrative-sites-removed-2026-12-12.json: the free-text location repeats them, and they are
+    not places."""
+    global _CMS_LABELS
+    if _CMS_LABELS is None:
+        _CMS_LABELS = {}
+        p = ROOT / "data" / "administrative-sites-removed-2026-12-12.json"
+        if p.exists():
+            for k, v in json.loads(p.read_text()).get("contests", {}).items():
+                _CMS_LABELS[k] = [e["name"].lower() for e in v.get("removed") or [] if e.get("name")]
+    return _CMS_LABELS.get(cid, [])
+
+
 def free_location(c: dict) -> str:
     """The free-text location as recorded, without the parts that are CMS group labels rather
     than places (Administrative Site Location, xxxx, Online, …) and without repeats."""
     seen, out = set(), []
-    # the names of the contest's own CMS groups are bookkeeping too (ruling of 2026-11-24: never listed)
-    adm = [x["name"].lower() for x in c.get("sites") or [] if x.get("type") == "administrative" and x.get("name")]
+    # the names of the contest's own CMS groups are bookkeeping too (ruling of 2026-11-24: never listed); the groups
+    # themselves are no longer stored (ruling of 2026-12-12): their names are read from the record of their removal
+    adm = cms_group_labels(c["id"])
     for part in re.split(r"\s*;\s*", c.get("location") or ""):
         part = re.sub(r"\s*\([^)]*\)|\*+", "", part).strip()   # remarks in parentheses ("(host not recovered)") and markup are notes, not places
         p = part.lower()
@@ -1463,7 +1466,7 @@ def site_line(s: dict, rel: str) -> str:
     if s.get("date"):
         parts.append(f'<span class="small muted">{esc(s["date"])}</span>')
     if s.get("type"):
-        parts.append(chip(s["type"], "n", "a non-physical bookkeeping group in the CMS (staff, guests, teams)" if s["type"] == "administrative" else "teams competing remotely"))
+        parts.append(chip(s["type"], "n", "teams competing remotely"))
     return " ".join(parts)
 
 
@@ -1982,14 +1985,11 @@ def contest_page(cid: str, c: dict, rel: str) -> str:
         return R.U("site", x, key, key) if x else ""
     phys = [x for x in (site_unit(s) for s in all_sites if not s.get("type")) if x]
     remote = [x for x in (site_unit(s) for s in all_sites if s.get("type") == "online") if x]
-    # administrative sites (the CMS's staff, guest and bookkeeping groups) are not places: never listed
+    # the CMS's staff, guest and bookkeeping groups are not places and are not stored (ruling of 2026-12-12)
     nodes, how = held_at(c)
     lines = []
     if how == "online":
         lines.append("Online" + (", organised from " + "; ".join(dict.fromkeys(place_short(n, rel) for n in nodes[:3])) if nodes else ""))
-    elif how == "inferred":
-        lines.append("; ".join(place_short(n, rel) for n in nodes) + " "
-                     + chip("inferred", "n", INFERRED_TIP))
     elif not nodes and any(s.get("type") == "online" for s in all_sites):
         lines.append("Online")
     elif not nodes and free_location(c):
@@ -3113,7 +3113,6 @@ def location_page(nid: str, rel: str) -> str:
             only_online = not any(inside(x) for x in held_at(c)[0]) or held_at(c)[1] == "online"
             spots = [loc_link(x, rel) for x in dict.fromkeys(here) if x != nid]
             return ('<td class="small">' + (", ".join(spots[:3]) + (f" +{len(spots) - 3}" if len(spots) > 3 else "") if spots else '<span class="muted">here</span>')
-                    + (" " + chip("inferred", "n", INFERRED_TIP) if held_at(c)[1] == "inferred" else "")
                     + (" " + chip("online", "n", "teams competed online from here") if only_online else "") + "</td>")
         b.append(contest_table(cs, rel, ("contest+name", "date", "series", "season", "progress", "wanted"),
                                extra=(th("location"), at)))
@@ -3734,8 +3733,8 @@ a copy is known at an address and not held yet. <i>Where a source is found</i> �
 <span class="pl ql">blue</span> not done yet; <span class="pl qx">grey</span> does not apply. A problem set's page uses the second set for what is held of the set:
 green held, amber partly, blue link only, white not held, hatched not recorded, grey none to have.</p>
 <p class="intro">A <b>location</b> is where the contest was held: its sites, as places in the location tree. The CMS also lists staff, guest and
-bookkeeping groups as "sites"; those are not places and are never shown. When no real site is recorded, the city the contest's CMS record points at is shown,
-marked <span class="chip n">inferred</span>; a site the CMS names that is not in the tree yet is marked <span class="chip n">not placed</span>, and teams that
+bookkeeping groups as "sites"; those are not places and are not kept. A place is shown only where it is on record: when no site is, the location the
+contest's record gives as text is shown greyed, not placed; a site that is not in the tree yet is marked <span class="chip n">not placed</span>, and teams that
 competed remotely <span class="chip n">online</span>. A source that covers only part of a contest says so beside its type, like
 <span class="chip sc">Division 1</span>. A results board on an online judge or board site says whose teams it shows:
 <span class="chip n">official teams</span> (the contest's own results), <span class="chip sc">official + replay</span> (the contest's teams with their
