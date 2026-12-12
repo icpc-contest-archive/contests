@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_followups_2026_12_12e.py.
+# Maintained in-repo; last bulk edit: tools/apply_followups_2026_12_12f.py.
 series:
   id: hong-kong-chapter
   name: ACM Hong Kong Chapter Scholastic Programming Contest
@@ -374,10 +374,12 @@ contests:
   notes: 'champion: The Chinese University of Hong Kong'
 - id: hong-kong-chapter-2003
   season: 2004
-  location: Hong Kong
+  name: Association for Computing Machinery Hong Kong Chapter Collegiate Programming Contest 2003
+  date: '2003-06-24'
+  location: The University of Hong Kong
   cms_ids: []
   sites:
-  - location: hk-hong-kong
+  - location: hk-hong-kong-hku
   parent:
   - beijing-2003
   - guangzhou-2003
@@ -391,6 +393,14 @@ contests:
     roles:
     - winners
     scope: champion
+  - url: http://acmhk.cse.ust.hk/docs/acmhk_cpc_qestions_03.pdf
+    roles:
+    - problemset
+    as_of: '20170611164407'
+    contains:
+    - statement
+  problems:
+    set: hong-kong-chapter-2003
   provenance:
   - 'ran: the chapter''s list of past contest winners has 2003, The Chinese University of Hong Kong (https://acmhk.comp.polyu.edu.hk/contest/past.html,
     live, read 2026-12-12)'
@@ -399,7 +409,9 @@ contests:
     The lists were not read one by one; a regional whose results we do not hold in a readable copy is
     not on it'
   - 'entered 2026-12-12 (Fredrik: ''Yes'' to the parents listed in reports/followups-2026-12-12.md)'
-  - date and host are not known
+  - name, date and place from the cover of the contest's problem set (http://acmhk.cse.ust.hk/docs/acmhk_cpc_qestions_03.pdf,
+    Wayback 20170611164407, read 2026-12-12); the chapter's contest pages of 2017 and 2019 link it among
+    the problem sets of past contests (apply_followups_2026_12_12f.py)
   notes: 'champion: The Chinese University of Hong Kong'
 - id: hong-kong-chapter-2004
   season: 2005
@@ -724,10 +736,12 @@ contests:
   notes: 'champion: The University of Hong Kong'
 - id: hong-kong-chapter-2015
   season: 2016
-  location: Hong Kong
+  name: ACM Collegiate Programming Contest 2015 (Hong Kong)
+  date: '2015-06-13'
+  location: The Hong Kong Polytechnic University
   cms_ids: []
   sites:
-  - location: hk-hong-kong
+  - location: hk-hong-kong-polyu
   parent:
   - beijing-2015
   - hefei-2015
@@ -744,6 +758,14 @@ contests:
     roles:
     - winners
     scope: champion
+  - url: http://acmhk.cs.cityu.edu.hk/2015_problems.pdf
+    roles:
+    - problemset
+    as_of: '20190728103438'
+    contains:
+    - statement
+  problems:
+    set: hong-kong-chapter-2015
   provenance:
   - 'ran: the chapter''s list of past contest winners has 2015, The University of Hong Kong (https://acmhk.comp.polyu.edu.hk/contest/past.html,
     live, read 2026-12-12)'
@@ -752,14 +774,19 @@ contests:
     The lists were not read one by one; a regional whose results we do not hold in a readable copy is
     not on it'
   - 'entered 2026-12-12 (Fredrik: ''Yes'' to the parents listed in reports/followups-2026-12-12.md)'
-  - date and host are not known
+  - name, date and place from the cover of the contest's problem set (http://acmhk.cs.cityu.edu.hk/2015_problems.pdf,
+    Wayback 20190728103438, read 2026-12-12); the chapter's contest pages of 2017 and 2019 link it among
+    the problem sets of past contests (apply_followups_2026_12_12f.py)
   notes: 'champion: The University of Hong Kong'
 - id: hong-kong-chapter-2016
   season: 2017
-  location: Hong Kong
+  name: ACM Collegiate Programming Contest 2016 (Hong Kong)
+  date: '2016-06-18'
+  location: Cyberport, Pokfulam, Hong Kong
   cms_ids: []
-  sites:
+  sites: &id001
   - location: hk-hong-kong
+    name: Cyberport, Pokfulam
   parent: hong-kong-2016
   next: hong-kong-chapter-2017
   sources:
@@ -767,20 +794,31 @@ contests:
     roles:
     - winners
     scope: champion
+  - url: http://acmhk.cs.cityu.edu.hk/2016_problems.pdf
+    roles:
+    - problemset
+    as_of: '20190728103544'
+    contains:
+    - statement
+  problems:
+    set: hong-kong-chapter-2016
   provenance:
   - 'ran: the chapter''s list of past contest winners has 2016, The Chinese University of Hong Kong (https://acmhk.comp.polyu.edu.hk/contest/past.html,
     live, read 2026-12-12)'
   - 'parent hong-kong-2016 by the rule for Asia''s national contests: Hong Kong hosted a regional that
     season (DEFINITIONS.md); nothing read says the chapter''s contest chose the regional''s teams'
   - 'entered 2026-12-12 (Fredrik: ''Agreed, mainline it''); date and host are not known'
+  - name, date and place from the cover of the contest's problem set (http://acmhk.cs.cityu.edu.hk/2016_problems.pdf,
+    Wayback 20190728103544, read 2026-12-12); the chapter's contest pages of 2017 and 2019 link it among
+    the problem sets of past contests (apply_followups_2026_12_12f.py)
   notes: 'champion: The Chinese University of Hong Kong'
 - id: hong-kong-chapter-2017
   season: 2018
-  name: ACM-HK Programming Contest 2017
-  location: Hong Kong
+  name: ACM Collegiate Programming Contest 2017 (Hong Kong)
+  date: '2017-06-24'
+  location: Cyberport, Pokfulam, Hong Kong
   cms_ids: []
-  sites:
-  - location: hk-hong-kong
+  sites: *id001
   parent: hong-kong-2017
   next: hong-kong-chapter-2018
   sources:
@@ -792,6 +830,14 @@ contests:
     roles:
     - winners
     scope: champion
+  - url: http://acmhk.cs.cityu.edu.hk/2017_problems.pdf
+    roles:
+    - problemset
+    as_of: '20180614030126'
+    contains:
+    - statement
+  problems:
+    set: hong-kong-chapter-2017
   provenance:
   - 'ran: the chapter''s list of past contest winners has 2017, The Chinese University of Hong Kong (https://acmhk.comp.polyu.edu.hk/contest/past.html,
     live, read 2026-12-12)'
@@ -800,13 +846,18 @@ contests:
   - 'entered 2026-12-12 (Fredrik: ''Agreed, mainline it''); date and host are not known'
   - the chapter's page of the contest (http://acmhk.cs.cityu.edu.hk/contest/2017, snapshot of 2022, read
     in the Wayback Machine, 2026-12-12); day and host not read from it (apply_followups_2026_12_12e.py)
+  - name, date and place from the cover of the contest's problem set (http://acmhk.cs.cityu.edu.hk/2017_problems.pdf,
+    Wayback 20180614030126, read 2026-12-12); the chapter's contest pages of 2017 and 2019 link it among
+    the problem sets of past contests (apply_followups_2026_12_12f.py)
   notes: 'champion: The Chinese University of Hong Kong'
 - id: hong-kong-chapter-2018
   season: 2019
-  location: Hong Kong
+  name: ACM Collegiate Programming Contest 2018 (Hong Kong)
+  date: '2018-06-23'
+  location: City University of Hong Kong
   cms_ids: []
   sites:
-  - location: hk-hong-kong
+  - location: hk-hong-kong-cityu
   parent: hong-kong-2018
   next: hong-kong-chapter-2019
   sources:
@@ -814,12 +865,23 @@ contests:
     roles:
     - winners
     scope: champion
+  - url: http://acmhk.cs.cityu.edu.hk/2018_problems.pdf
+    roles:
+    - problemset
+    as_of: '20231129194305'
+    contains:
+    - statement
+  problems:
+    set: hong-kong-chapter-2018
   provenance:
   - 'ran: the chapter''s list of past contest winners has 2018, The Chinese University of Hong Kong (https://acmhk.comp.polyu.edu.hk/contest/past.html,
     live, read 2026-12-12)'
   - 'parent hong-kong-2018 by the rule for Asia''s national contests: Hong Kong hosted a regional that
     season (DEFINITIONS.md); nothing read says the chapter''s contest chose the regional''s teams'
   - 'entered 2026-12-12 (Fredrik: ''Agreed, mainline it''); date and host are not known'
+  - name, date and place from the cover of the contest's problem set (http://acmhk.cs.cityu.edu.hk/2018_problems.pdf,
+    Wayback 20231129194305, read 2026-12-12); the chapter's contest pages of 2017 and 2019 link it among
+    the problem sets of past contests (apply_followups_2026_12_12f.py)
   notes: 'champion: The Chinese University of Hong Kong'
 - id: hong-kong-chapter-2019
   season: 2020
