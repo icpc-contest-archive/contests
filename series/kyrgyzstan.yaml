@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_url_states.py.
+# Maintained in-repo; last bulk edit: tools/apply_facts_run8_2026_12_12.py.
 series:
   id: kyrgyzstan
   name: ICPC Kyrgyzstan Regional Contest
@@ -805,20 +805,23 @@ contests:
   sources:
   - url: https://olymp.krsu.kg/conteststandings/177
     roles:
-    - web
     - scoreboard
+    field: official
     archived:
     - kyrgyzstan/kyrgyzstan-2018/scoreboard/20261122-live-618f5514/page.html
     - kyrgyzstan/kyrgyzstan-2018/scoreboard/20261207-live-618f5514/page.html
     url_state: changed
     url_checked: '2026-11-22'
-    field: official
   - url: https://neerc.ifmo.ru/subregions/kyrgyzstan.html
     roles:
     - web
     as_of: '20181209222543'
     url_state: changed
     url_checked: '2026-11-14'
+  provenance:
+  - 'https://olymp.krsu.kg/conteststandings/177 is now scoreboard (was web/scoreboard): the KRSU judge''s
+    results page alone (''Kyrgyzstan Subregional 2018'', 44 teams against problems A to I), not a website
+    (description round 2026-12-11, second reading; applied 2026-12-12)'
 - id: kyrgyzstan-2019
   season: 2020
   name: 2019 Kyrgyzstan Regional Contest
@@ -904,14 +907,13 @@ contests:
   sources:
   - url: https://olymp.krsu.kg/conteststandings/313
     roles:
-    - web
     - scoreboard
-    url_state: changed
-    url_checked: '2026-12-05'
+    field: official
     archived:
     - kyrgyzstan/kyrgyzstan-2020/scoreboard/20261205-live-06976af9/page.html
     - kyrgyzstan/kyrgyzstan-2020/scoreboard/20261207-live-06976af9/page.html
-    field: official
+    url_state: changed
+    url_checked: '2026-12-05'
   - url: https://neerc.ifmo.ru/subregions/kyrgyzstan.html
     roles:
     - web
@@ -922,6 +924,9 @@ contests:
   provenance:
   - 'removed https://github.com/iensen/olymp.krsu.edu.kg (was web): the front page of a code repository
     (data scan question 1, ruling 2026-11-25)'
+  - 'https://olymp.krsu.kg/conteststandings/313 is now scoreboard (was web/scoreboard): the KRSU judge''s
+    results page alone (''ICPC Kyrgyzstan Regional 2020'', 78 teams against problems A to H), not a website
+    (description round 2026-12-11, second reading; applied 2026-12-12)'
 - id: kyrgyzstan-2021
   season: 2022
   name: 2021 ICPC Kyrgyzstan Regional Contest
@@ -1099,7 +1104,7 @@ contests:
     field: official
   - url: https://olymp.krsu.edu.kg/conteststandings/16214
     roles:
-    - standings
+    - scoreboard
     archived:
     - kyrgyzstan/kyrgyzstan-2024/external-standings/2026-04-15-external/content.html
     - kyrgyzstan/kyrgyzstan-2024/standings/20261122-live-5144adaa/page.html
@@ -1122,10 +1127,14 @@ contests:
     url_checked: '2026-11-23'
   problems:
     set: kyrgyzstan-2024
+  provenance:
+  - 'https://olymp.krsu.edu.kg/conteststandings/16214 is now scoreboard (was standings): the KRSU judge''s
+    board, attempts and times per problem A to I for 42 teams: a scoreboard, not bare standings (description
+    round 2026-12-11, second reading; applied 2026-12-12)'
 - id: kyrgyzstan-2025
   season: 2026
   name: 2025 ICPC Kyrgyzstan Regional Contest
-  date: '2025-11-01'
+  date: '2025-11-02'
   location: Administrative Site Location; Bishkek
   sites:
   - type: administrative
@@ -1141,7 +1150,8 @@ contests:
     - web
   - url: https://olymp.krsu.kg/conteststandings/16406
     roles:
-    - scoreboard
+    - frozen_scoreboard
+    field: official
     as_of: '20251207012224'
     archived:
     - kyrgyzstan/kyrgyzstan-2025/scoreboard/20251207-wayback-3358117f/page.html
@@ -1149,7 +1159,6 @@ contests:
     - kyrgyzstan/kyrgyzstan-2025/scoreboard/20261207-live-0de948f3/page.html
     url_state: replaced
     url_checked: '2026-11-22'
-    field: official
   - url: https://codeforces.com/gym/106169/standings
     roles:
     - scoreboard
@@ -1162,7 +1171,7 @@ contests:
     field: official
   - url: https://olymp.krsu.edu.kg/conteststandings/16406
     roles:
-    - standings
+    - frozen_scoreboard
     archived:
     - kyrgyzstan/kyrgyzstan-2025/external-standings/2026-04-15-external/content.html
     - kyrgyzstan/kyrgyzstan-2025/standings/20261122-live-687f241d/page.html
@@ -1184,6 +1193,16 @@ contests:
     url_checked: '2026-11-23'
   problems:
     set: kyrgyzstan-2025
+  provenance:
+  - 'date 2025-11-02 (was 2025-11-01, the CMS''s) read from https://olymp.krsu.edu.kg/conteststandings/16406
+    (the contest''s own board on the KRSU judge in Bishkek: ''Начало: 02.11.2025 10:45:00'' (start), 300
+    minutes) (description round 2026-12-11; applied 2026-12-12)'
+  - 'https://olymp.krsu.kg/conteststandings/16406 is now frozen_scoreboard (was scoreboard): the KRSU
+    judge''s board as it stood at the freeze: no solve after 3:59 of 300 minutes, 53 pending ''?'' cells;
+    the judge never unfroze it (description round 2026-12-11, second reading; applied 2026-12-12)'
+  - 'https://olymp.krsu.edu.kg/conteststandings/16406 is now frozen_scoreboard (was standings): the same
+    board (the address redirects to olymp.krsu.kg/conteststandings/16406), frozen at 4:00 with 53 pending
+    ''?'' cells, not standings (description round 2026-12-11, second reading; applied 2026-12-12)'
 - id: kyrgyzstan-2026
   season: 2027
   name: 2026 ICPC Kyrgyzstan Regional Contest

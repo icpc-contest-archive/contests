@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_published_read_f_2026_12_10.py.
+# Maintained in-repo; last bulk edit: tools/apply_facts_run8_2026_12_12.py.
 series:
   id: neerc
   name: Northeastern Europe Regional Contest
@@ -155,14 +155,14 @@ contests:
     note: added by url-hunt 2026-09-01 (cdx-baylor-regionals)
   - url: http://neerc.ifmo.ru/archive/1998/standings.html
     roles:
-    - standings
+    - scoreboard
     as_of: '20210413204857'
-    note: found inside https://neerc.ifmo.ru/subregions/central.html by the content check
-    url_state: live
-    url_checked: '2026-11-16'
     archived:
     - neerc/neerc-1998/standings/20210413-wayback-1d69955b/standings.html
     - neerc/neerc-1998/standings/20261116-live-86156c55/standings.html
+    url_state: live
+    url_checked: '2026-11-16'
+    note: found inside https://neerc.ifmo.ru/subregions/central.html by the content check
   - url: http://www.acm.inf.ethz.ch/ProblemSetArchive/B_EU_NERC/1998/index.html
     roles:
     - problemset
@@ -306,6 +306,10 @@ contests:
     url_checked: '2026-12-10'
   problems:
     set: neerc-1998
+  provenance:
+  - 'http://neerc.ifmo.ru/archive/1998/standings.html is now scoreboard (was standings): byte for byte
+    the scoreboard at nerc.itmo.ru (per-problem tries, A to H, 86 teams) (description round 2026-12-11,
+    second reading; applied 2026-12-12)'
 - id: neerc-1999
   season: 2000
   name: 1999 ACM Northeastern Europe Programming Contest
@@ -371,7 +375,7 @@ contests:
     note: added by url-hunt 2026-09-01 (cdx-baylor-regionals)
   - url: http://neerc.ifmo.ru/archive/1999/standings.html
     roles:
-    - standings
+    - scoreboard
     as_of: '20210413185403'
     archived:
     - neerc/neerc-1999/standings/20210413-wayback-ef75f2e5/standings.html
@@ -536,6 +540,9 @@ contests:
   provenance:
   - date 1999-11-23 read from http://icpc.baylor.edu/past/icpc2000/regionals/NEERC99/Standings.html (data
     scan 2026-11-23)
+  - 'http://neerc.ifmo.ru/archive/1999/standings.html is now scoreboard (was standings): byte for byte
+    the scoreboard at nerc.itmo.ru (per-problem attempts, A to H, 84 teams) (description round 2026-12-11,
+    second reading; applied 2026-12-12)'
 - id: neerc-2000
   season: 2001
   name: 2000 ACM Northeastern Europe Programming Contest
@@ -1560,6 +1567,7 @@ contests:
     name: Northern Subregion
   - location: ru-krasnoyarsk
     name: East Siberian Subregion
+  - location: ru-barnaul
   parent: wf-2004
   next: neerc-2004
   sources:
@@ -1591,7 +1599,7 @@ contests:
     note: added by url-hunt 2026-09-01 (cdx-viewstandings)
   - url: http://neerc.ifmo.ru/regional/standings.html
     roles:
-    - standings
+    - scoreboard
     as_of: '20031224045707'
     archived:
     - neerc/neerc-2003/standings/20030511-wayback-d5a7e18a/standings.html
@@ -1655,6 +1663,11 @@ contests:
     contacts page of the same crawl lists a Yerevan site led by Yerevan State University. The same page
     says the group ''does not run subregional contest and teams from that group proceed directly to regionals''
     (2026-12-04)'
+  - location St Petersburg – Barnaul – Yerevan (Barnaul added; St Petersburg and Yerevan already on record)
+    read from https://neerc.ifmo.ru/archive/2003/problems.pdf (description round 2026-12-11; applied 2026-12-12)
+  - 'http://neerc.ifmo.ru/regional/standings.html is now scoreboard (was standings): the final results
+    of 2003-12-24, attempts and times per problem A to K for 115 teams: a scoreboard (description round
+    2026-12-11, second reading; applied 2026-12-12)'
 - id: neerc-2004
   season: 2005
   name: 2004 ACM Northeastern Europe Programming Contest
