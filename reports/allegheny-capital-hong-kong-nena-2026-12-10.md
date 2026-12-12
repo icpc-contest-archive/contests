@@ -227,3 +227,73 @@ a local contest, never a regional.
   page, eecis.udel.edu/~saunders/prog-contest.html); the catalogue has no place for 1995 and 1996.
 - Otago's 1989 title came through the Southern California regional; how its team sat the contest (at UNLV or at
   home) is not in anything read here.
+
+## Rulings and what was applied, 2026-12-12
+
+Fredrik, 2026-12-12: "Agree on the open issues" (the four recommendations above); the Bills Archive problem sets may
+go into the problem archive; `wf-1982`'s problem 8 moves to unused there. Applied by
+`tools/apply_rulings_2026_12_12.py`.
+
+**1. Allegheny and Capital.** New series `allegheny` (1987, 1989, 1990) and `capital` (1978, 1980, 1983, 1987, 1989,
+1990), each continuing as `mausa` in 1991. Only editions with a document of their own; no inferred years.
+`mausa-1990` is now `capital-1990` (Virginia Tech, planned). `mausa-1991` is the "First Annual Allegheny/Capitol
+Regional Programming Contest", 2 November 1991, University of Maryland, College Park. Left out: Allegheny 1986
+(Swarthmore's plaque does not name the region) and Capital 1988 (known only by its director).
+
+**2. Northeast preliminaries of 1992.** `nena-rpi-1992` (SUNY Albany, Central) and `nena-central-1992` (Providence
+College, Eastern), both 17 October 1992, planned.
+
+**3. Hong Kong, option A.** New series `hong-kong-chapter` with `hong-kong-chapter-1993` (champion CUHK, parent
+`wf-1994`) and `hong-kong-chapter-1994` (champion HKUST, parent `wf-1995`, problem set held). The parents are
+inferred and say so. `taiwan-1993` and `taiwan-1994` carry a line on where Hong Kong's team came from.
+
+**4. socal.** `socal-1989`: the CMS site "The California State University" is administrative. `socal-1990` and
+`socal-1991`: "San Diego State (Pacific-southern slot)" removed.
+
+**Also.** University of Delaware as a site of `mausa-1995`, `-1996`, `-1997` (one of several; Saunders's page).
+`awc-2023`: three sites from GIK Institute's event report (GIK Institute, Topi; GLA University, Mathura; BUBT,
+Dhaka), replacing the CMS text "Kolkata, India and Tehran, Iran". `awc-2022` still carries that text: the contest of
+20 May 2023 ran on CodeDrills, and no document read names its sites.
+
+### The newspaper archives
+
+Both answer a person's browser. Read in Fredrik's Chrome on 2026-12-12.
+
+- **Daily Pennsylvanian** (dparchives.library.upenn.edu), 1977-1993, "programming contest", "programming
+  competition", "computing machinery" contest, "programming team", "Allegheny region": one article, 6 March 1991,
+  "Engineers to compete in Texas". Pennsylvania was second in the regional of fall 1990 and had been third at the
+  Finals three years earlier. A team member describes two regional problems that are not among the six held
+  "Allegheny Region 1990" problems; one reads like Capital 1990's "Parallel Task Scheduling". Not resolved.
+- **Virginia Chronicle** (virginiachronicle.com), 1977-1992, the same searches: 28 pages for "programming contest",
+  nearly all high-school contests (Longwood College's Southern Piedmont contest). Three bear on the regionals:
+  - Captain's Log (Christopher Newport College), 21 Nov 1991: the combined regional of 2 November 1991, 36 schools,
+    Virginia Tech, Drexel, Maryland first to third, eight problems in five hours. Now a results source of
+    `mausa-1991`.
+  - Springfield Independent, 21 June 1984: a Virginia Tech team won the Capital region contest. Now the champion of
+    `capital-1983`; the item does not date the contest.
+  - Yellow Jacket (Randolph-Macon College), 29 Oct 1982: the college's ACM chapter at "a statewide programming
+    contest at Virginia Commonwealth University on October 30", three problems, teams of four. Statewide, so
+    probably not the regional; not entered.
+
+### Problem archive
+
+- `statement-only`: `capital-1980.pdf` (one problem), `capital-1989.pdf`, `capital-1990.pdf`, `allegheny-1990.pdf`,
+  `mausa-1991.pdf`, cut from the HQ scans, with their remarks in its README.
+- New repos (local, to be created on GitHub): `hong-kong-chapter-1994`, `hong-kong-chapter-1995` (the organisers'
+  PostScript sets from the Wayback Machine; 1995 is parked, the contest is not in the catalogue).
+- `wf-1982`: problem 8 under `unused-problems`.
+
+### Not done
+
+- The copy of `capital-1990`'s one source is still in `../archive/mausa/mausa-1990/`. The folder, its manifest and
+  `index.json` were not renamed: another session had `index.json` uncommitted. The source description
+  (`data/source-descriptions/capital/capital-1990.yaml`) points at the copy where it is.
+- The scan `1505_Bin3_ContainerYY_0001` is a collection of regional problems, and holds more than the Capitol
+  problem: the Northeast regional of 15 November 1980 at the U.S. Coast Guard Academy (the catalogue's `nena` starts
+  in 1983), the "4th Annual ACM Pacific Regional" of 20 December 1980 at CSU Sacramento, the 1980 Southern California
+  regional's sample problem and problems 1 to 4 with its scoring rules, and a Mountain region problem of 1980-81.
+  Not entered.
+- The two CACM snippets (Allegheny's "tenth annual" contest; the coordinator of 1978, 1979 and 1981) are still
+  unread. The coordinator was at Allegheny College in Meadville, which lies outside ACM's Allegheny region, so the
+  bio may name another contest.
+- `reports/for-the-history-project-2026-12-12.md` is the write-up for the ICPC history project.

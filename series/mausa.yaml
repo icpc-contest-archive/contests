@@ -1,42 +1,26 @@
-# Maintained in-repo; last bulk edit: tools/fix_places_2026_12_11.py.
+# Maintained in-repo; last bulk edit: tools/apply_rulings_2026_12_12.py.
 series:
   id: mausa
   name: ICPC North America Mid-Atlantic Regional Contest
   tier: regional
   region: North America
   naming: season-start
+  lineage:
+  - type: continues-from
+    series: allegheny
+    year: 1991
+  - type: continues-from
+    series: capital
+    year: 1991
 contests:
-- id: mausa-1990
-  season: 1991
-  cms_ids: []
-  parent: wf-1991
-  next: mausa-1991
-  sources:
-  - url: https://scholar.lib.vt.edu/VA-news/ROA-Times/issues/1991/rt9103/910322/03220693.htm
-    roles:
-    - report
-    as_of: '20191116003259'
-    note: 'found by the data scan 2026-11-23 (Roanoke Times 1991-03-22 ''Computing with the best'': UVA
-      lost to Tech in the regional qualifying match held in the fall)'
-    url_state: dead
-    url_checked: '2026-11-23'
-  provenance:
-  - 'ran: Roanoke Times 1991-03-22, ''Computing with the best'' (Virginia Tech third at the 15th Annual
-    Scholastic Programming Contest, San Antonio, 1991-03-06): the University of Virginia lost to Tech
-    in the "regional qualifying match held in the fall"; Tech "traditionally places first or second in
-    the regional competition" — https://scholar.lib.vt.edu/VA-news/ROA-Times/issues/1991/rt9103/910322/03220693.htm
-    (Wayback 20191116003259) (data scan 2026-11-23)'
-  notes: 'added by the data scan 2026-11-23 (early-years): the article does not name the region; Virginia
-    Tech and Virginia (both in the wf-1991 standings) were in the Mid-Atlantic region (called Allegheny/Capital
-    in the 1991-92 rules). Date and host not found'
 - id: mausa-1991
   season: 1992
-  date: 1991-10
-  location: University of Maryland
+  name: First Annual Allegheny/Capitol Regional Programming Contest
+  date: '1991-11-02'
+  location: University of Maryland, College Park
   cms_ids: []
   sites:
-  - location: us-md
-    name: University of Maryland
+  - location: us-college-park-umd
   parent: wf-1992
   next: mausa-1992
   sources:
@@ -52,6 +36,13 @@ contests:
     url_checked: '2026-11-23'
     archived:
     - mausa/mausa-1991/rankings/20191115-wayback-caab95bc/03070105.htm
+  - url: https://www.virginiachronicle.com/?a=d&d=TCL19911121.1.6
+    roles:
+    - winners
+    - report
+    scope: top 3
+  problems:
+    set: mausa-1991
   provenance:
   - 'ran: Roanoke Times 1992-03-07, ''Tech computer team takes 4th in national AT&T competition'': "Tech
     won the regional competition in October at the University of Maryland"; the finals had 30 teams from
@@ -63,9 +54,25 @@ contests:
     (data scan 2026-11-23)
   - 'https://scholar.lib.vt.edu/VA-news/ROA-Times/issues/1992/rt9203/920307/03070105.htm: rankings ->
     winners (champion) (ruling of 2026-12-05: winners is a role of its own)'
-  notes: 'added by the data scan 2026-11-23 (early-years): the 1991-92 rules (comp.org.acm 1991-05-17)
-    call this region Allegheny/Capital, two finals places; Virginia Tech (4th) and Drexel are in the wf-1992
-    standings'
+  - 'date 1991-11-02 (was 1991-10, from the Roanoke Times'' ''in October''): the contest''s problem set
+    (the Bills Archive, held by the ICPC history project as sources/bills-archive/lidia-bin-scans/1505_Bin3_ContainerGGG_0005),
+    whose cover reads ''First Annual Allegheny/Capitol Regional Programming Contest, University of Maryland,
+    November 2, 1991''; the Allegheny/Capitol regional''s mailing of 8 Oct 1991 (the Bills Archive, held
+    by the ICPC history project as sources/bills-archive/lidia-bin-scans/1505_Bin5_ContainerT_0001), which
+    encloses ''the problems from last years contests'' has the contest at the University of Maryland at
+    College Park, LeFrak Hall, 12:40 to 17:40; and the Captain''s Log (Christopher Newport College), 21
+    Nov 1991, p. 6, reports it as held ''on Nov. 2'' (https://www.virginiachronicle.com/?a=d&d=TCL19911121.1.6;
+    read in Fredrik''s browser, 2026-12-12)'
+  - 'results from the Captain''s Log: 36 colleges and universities; Virginia Tech first, Drexel University
+    second, the University of Maryland third; five hours, eight problems, at most six solved; Christopher
+    Newport College eighth with four'
+  - 'the first contest of the combined region: the Contest Group''s minutes of 5 April 1991 (the Bills
+    Archive, held by the ICPC history project as sources/bills-archive/lidia-bin-scans/1505_Bin3_ContainerE_0001):
+    ''Combine Capital and Allegheny Regions - two slots in finals for combined region''. The contests
+    before it are in the series allegheny and capital (ruling of 2026-12-12)'
+  notes: '36 colleges and universities; eight problems in five hours; first to third: Virginia Tech, Drexel
+    University, University of Maryland; contest director Olafur Gudmundsson, head judge Paul Wolfgang;
+    teams advancing: Virginia Tech, Drexel University'
 - id: mausa-1992
   season: 1993
   date: '1992-11-14'
@@ -198,6 +205,9 @@ contests:
   season: 1996
   date: '1995-11-11'
   cms_ids: []
+  sites:
+  - location: us-newark-de-delaware
+    note: one of the contest's sites; the others are not known here
   parent: wf-1996
   next: mausa-1996
   sources:
@@ -216,14 +226,23 @@ contests:
     scope: top 3
     archived:
     - cerc/cerc-1995/winners/20261208-usenet-ec1a539d/message.txt
+  - url: https://www.eecis.udel.edu/~saunders/prog-contest.html
+    roles:
+    - report
   provenance:
   - 'date 1995-11-11: given as the contest date in the post ''ACM programming contest finals 1996 - Q.
     about finalists, 14 Dec 1995'' to comp.org.acm (news:4aq9d8$sle@age.cs.columbia.edu); its author calls
     the list unofficial; one source (2026-12-08)'
+  - 'site University of Delaware: B. David Saunders''s page of Delaware''s contests, which lists a University
+    of Delaware contest site under the regional of 11 November 1995 (https://www.eecis.udel.edu/~saunders/prog-contest.html,
+    live, read 2026-12-12); the contest had several sites and the others are not entered'
 - id: mausa-1996
   season: 1997
   date: '1996-11-16'
   cms_ids: []
+  sites:
+  - location: us-newark-de-delaware
+    note: one of the contest's sites; the others are not known here
   parent: wf-1997
   next: mausa-1997
   sources:
@@ -275,15 +294,24 @@ contests:
     as_of: '20201025002956'
     url_state: live
     url_checked: '2026-11-23'
+  - url: https://www.eecis.udel.edu/~saunders/prog-contest.html
+    roles:
+    - report
   problems:
     set: mausa-1996
   provenance:
   - ICPC Problem Archive progress sheet (2026-11-01)
   - date 1996-11-16 read from https://www.eecis.udel.edu/~saunders/regional96/schedule.html (data scan
     2026-11-23)
+  - 'site University of Delaware: B. David Saunders''s page of Delaware''s contests, which links the U.
+    Delaware site of the 1996 contest (https://www.eecis.udel.edu/~saunders/prog-contest.html, live, read
+    2026-12-12); the contest had several sites and the others are not entered'
 - id: mausa-1997
   season: 1998
   cms_ids: []
+  sites:
+  - location: us-newark-de-delaware
+    note: one of the contest's sites; the others are not known here
   parent: wf-1998
   next: mausa-1998
   sources:
@@ -298,6 +326,9 @@ contests:
     as_of: '20090713053252'
     url_state: dead
     url_checked: '2026-11-23'
+  - url: https://www.eecis.udel.edu/~saunders/prog-contest.html
+    roles:
+    - report
   problems:
     set: mausa-1997
   provenance:
@@ -314,6 +345,9 @@ contests:
     35th of 101) — no 1997 content. — https://www.eecis.udel.edu/~saunders/regional98/UDteams.html [existence
     hunt 2026-10-22]'
   - ICPC Problem Archive progress sheet (2026-11-01)
+  - 'site University of Delaware: B. David Saunders''s page of Delaware''s contests, ''Again this year
+    U. Delaware was a site of the Mid-Atlantic contest'' (https://www.eecis.udel.edu/~saunders/prog-contest.html,
+    live, read 2026-12-12); the contest had several sites and the others are not entered'
 - id: mausa-1998
   season: 1999
   name: 1998 ACM Mid-Atlantic USA Programming Contest
