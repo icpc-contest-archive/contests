@@ -121,3 +121,9 @@ Hong Kong, Shenzhen; HKUST Guangzhou) are not counted as Hong Kong.
 
 Known beyond the champion: 1998 ran on 27 June 1998 at Hong Kong Baptist University with 13 teams; 2009 was hosted by
 HKUST (its news page is live). The chapter's own pages for 2017-2019, 2022 and 2023 did not answer on 2026-12-12.
+
+**Step two applied** (Fredrik: "Yes"), by `tools/apply_followups_2026_12_12d.py`: the 22 editions are in with the
+parents of the table above, 1991 and 1992 with `parent: null`. 1998 has its day and host (27 June 1998, Hong Kong
+Baptist University), 2009 its host (HKUST). The series `hong-kong-chapter` now has all 31 editions on the chapter's
+list of winners. Still to do for it: the chapter's 1998 page as a source once the Wayback Machine answers; the
+chapter's own pages for 2017-2019, 2022 and 2023; a read by eye of the parent lists.
