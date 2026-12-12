@@ -156,6 +156,24 @@ The two newspaper archives (DP's and Virginia Chronicle) sit behind a bot check;
     U.S. Coast Guard Academy), `pacnw-1980` ("4th Annual ACM Pacific Regional", 20 December 1980, CSU Sacramento),
     `rmc-1980` ("1980-81 ACM Mountain Region") and `ncna-1980` ("1980-81 ACM North Central Regional", East Section),
     the last two without a date.
+25. **The Hong Kong regional of 2000: 28 October, not 29.** *Correction, if you carry the 29th.* The organisers' site
+    (`http://www.cintec.cuhk.edu.hk/icpc2000/`, Wayback Machine) has "October 28, 2000 Date of Contest" and the
+    excursion on the 29th in its call, a press release dated 28 October saying the contest was held that day at the
+    Hong Kong Convention and Exhibition Centre, and a PC^2 standings page last updated on Saturday 28 October 2000 at
+    18:18 (Tsinghua first with four problems, Zhongshan second, the University of Hong Kong third). The ACM Hong Kong
+    Chapter's page of 2001 gives 37 teams from over 20 universities. The chapter held no contest of its own in 2000:
+    its lists of winners carry "2000 Regional, University of Hong Kong". The catalogue's `hong-kong-chapter-2000`,
+    entered earlier on 2026-12-12, is removed again.
+26. **The Hong Kong chapter's contest, days and hosts.** *New.* From the chapter's pages on its earlier hosts (Wayback
+    Machine) and its live site: 27 June 1998 (Baptist University), 19 June 1999 (City University), 2 June 2001
+    (Polytechnic University, inside IT Contest 2001), 8 June 2002 (CUHK), 24 June 2003 (HKU), 12 June 2004 (Baptist
+    University), 14 July 2005 (HKU), 29 July 2006 (Polytechnic University), 7 July 2007 (CUHK), 20 June 2009 (HKUST),
+    16 July 2011 (Caritas Institute of Higher Education), 26 June 2022 and 10 June 2023 (CUHK), 8 June 2024 and 7 June
+    2025 (Polytechnic University), 14 June 2026 (HKU). The contest was the Scholastic Programming Contest to 1999 and
+    in 2002, the Collegiate Programming Contest in 2001 and 2003 to 2009, and is the ACM-HK Programming Contest from
+    2012. Details: `reports/hong-kong-chapter-2-2026-12-12.md` in the contests repo.
+27. **Item 2, Cupper's biography.** The contents of CACM May 1984 in the ACM Digital Library (twelve items) have no
+    election or candidate pages, so the biography cannot be read there. It needs a paper or microfilm copy.
 
 ## What the catalogue now has
 
