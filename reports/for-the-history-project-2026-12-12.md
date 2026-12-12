@@ -59,7 +59,8 @@ The two newspaper archives (DP's and Virginia Chronicle) sit behind a bot check;
    with one Finals place for Taiwan and one for Hong Kong, and Hong Kong's team was the winner of the **ACM Hong Kong
    Chapter's own contest** (items 14–16). From fall 1995 Hong Kong's teams went through the Asia regionals (HKUST:
    "ACM-ICPC Regional Contest: 3rd", Taipei, November 1995). The catalogue has `hong-kong-chapter-1993` and
-   `hong-kong-chapter-1994` in a series of their own, parent the Finals; 1995 is a local contest and is not entered.
+   `hong-kong-chapter-1994` in a series of their own, parent the Finals, and `hong-kong-chapter-1995` as Hong Kong's
+   own contest feeding the Taipei regional of 5 November 1995 (its standings list HKUST, CityU, CUHK and HKU).
 8. **`socal-1989`: "The California State University".** For the record of where the CMS's site came from: E_0010 has
    "Marc Furon, Director, ACM Southern California Region, Office of the Chancellor, Computing & Comm. Resources, The
    California State University, P.O. Box 3842, Seal Beach". The CMS backfill took the director's address for the site.
@@ -137,6 +138,24 @@ The two newspaper archives (DP's and Virginia Chronicle) sit behind a bot check;
     programming contest for the Allegheny Region was held last November", CACM 1988; the coordinator bio of May 1984)
     have no snippet file. They cannot be re-fetched from the Internet Archive any more; the issues are in the ACM
     Digital Library.
+
+## Added later on 2026-12-12
+
+23. **Robert Cupper, and the 1984 contest staff.** *New.* "General information" in the proceedings of CSC '84
+    (pp. 3–10, https://doi.org/10.1145/800014.808135; open in the ACM Digital Library, read in Fredrik's browser
+    2026-12-12) has the Eighth contest on Wednesday 15 February 1984 at the Franklin Plaza Hotel, Philadelphia, on
+    Hewlett-Packard equipment, and its staff, names and affiliations in the order the page gives them: Contest Head
+    Lionel Deimel (North Carolina State), Chief Judge Gary Ford (Colorado), **ACM Representative Robert Cupper
+    (Allegheny College)**; judges James Comer (Texas Christian), John Metzner (Missouri-Rolla), Charles Pfleeger
+    (Tennessee), Richard Rinewalt (Texas-Arlington), Patrick Ryan (U.S. Coast Guard Academy), Judith Schlesinger,
+    David Straight (Tennessee). It expects the European region at the Finals "for the first time". So Cupper was a
+    national contest official from Allegheny College; nothing here makes him the Allegheny region's director (item 2
+    stays open). The Digital Library's search does not reach CACM's news and biography pages, so the two snippets of
+    item 22 are still unread.
+24. **Four regionals of fall 1980, from YY_0001** (item 19). Entered in the catalogue: `nena-1980` (15 November 1980,
+    U.S. Coast Guard Academy), `pacnw-1980` ("4th Annual ACM Pacific Regional", 20 December 1980, CSU Sacramento),
+    `rmc-1980` ("1980-81 ACM Mountain Region") and `ncna-1980` ("1980-81 ACM North Central Regional", East Section),
+    the last two without a date.
 
 ## What the catalogue now has
 
