@@ -73,3 +73,51 @@ Allegheny region. Whether he ran that region's regional is still not shown.
 1. May the other problem pages of `1505_Bin3_ContainerYY_0001` go into the problem archive (and their problems into
    the catalogue)? And is `capital-1980.pdf` all right where it is?
 2. The Hong Kong chapter's other editions: enter them all, with the parents read from each season's standings?
+
+## Fredrik's answers, and what followed (later 2026-12-12)
+
+"1. Yes to both. 2. Agreed, mainline it." Applied by `tools/apply_followups_2026_12_12c.py`.
+
+**1. The 1980 problem pages.** Filed in `statement-only`: `socal-1980.pdf`, `ncna-1980.pdf`, `rmc-1980.pdf`,
+`nena-1980.pdf`, `pacnw-1980.pdf`. In the catalogue: `socal-1980` has its problem set (four problems; problem 1, the
+contest's own scorer, reads times for problems 1 to 4), and the four new 1980 regionals have part sets of one or two
+problems. `capital-1980.pdf` stays. The answer covers these five sets; it is not taken as a standing rule for the
+other problem-set scans of the Bills Archive.
+
+**2. Hong Kong chapter, mainline.** Step one is in: the editions of 2000, 2016, 2017, 2018, 2019 and 2022, each under
+that season's Hong Kong regional. The series now has nine editions.
+
+Step two is the other 22 editions. Their parents, proposed and **not yet written**: the regionals of the season whose
+held results name a Hong Kong university. Found by a text search of the copies we hold (every Asian regional of these
+seasons has a readable results copy except one each in 2008 and 2023); the lists have not been read by eye one by one.
+
+| Edition | Proposed parent |
+|---|---|
+| 1991, 1992 | none (`parent: null`): no Hong Kong university in the season's one or two Asian regionals |
+| 1996 | taiwan-1996 |
+| 1997 | shanghai-1997, taiwan-1997 |
+| 1998 | japan-1998, shanghai-1998, taiwan-1998 |
+| 1999 | dhaka-1999, japan-1999, shanghai-1999 |
+| 2001 | japan-2001, shanghai-2001, singapore-2001, taiwan-2001 |
+| 2002 | japan-2002, korea-2002, manila-2002, taiwan-2002, xian-2002 |
+| 2003 | beijing-2003, guangzhou-2003, japan-2003, korea-2003, manila-2003, taiwan-2003 |
+| 2004 | korea-2004, manila-2004, shanghai-2004, taiwan-2004 |
+| 2005 | hangzhou-2005, japan-2005, korea-2005, manila-2005, taiwan-2005 |
+| 2006 | beijing-2006, japan-2006, korea-2006, manila-2006, taiwan-2006, vietnam-2006 |
+| 2007 | chengdu-2007, japan-2007, korea-2007, singapore-2007, taiwan-2007, vietnam-2007 |
+| 2008 | jakarta-2008, japan-2008 |
+| 2009 | harbin-2009, jakarta-2009, japan-2009, korea-2009, manila-2009, ningbo-2009, taiwan-2009, thailand-2009, wuhan-2009 |
+| 2010 | jakarta-2010, kuala-lumpur-2010, taiwan-2010, vietnam-2010 |
+| 2011 | fuzhou-2011, japan-2011, kuala-lumpur-2011, manila-2011, taiwan-2011, thailand-2011 |
+| 2012 | chengdu-2012, hangzhou-2012, jakarta-2012, japan-2012, korea-2012, taiwan-2012, thailand-2012, vietnam-2012 |
+| 2013 | changsha-2013, hangzhou-2013, jakarta-2013, taiwan-2013, thailand-2013, vietnam-2013 |
+| 2014 | beijing-2014, guangzhou-2014, korea-2014, kuala-lumpur-2014, shanghai-2014, taiwan-2014, thailand-2014, xian-2014 |
+| 2015 | beijing-2015, hefei-2015, japan-2015, korea-2015, shanghai-2015, shenyang-2015, singapore-2015, taiwan-2015, thailand-2015 |
+| 2023 | hangzhou-2023, hefei-2023, jinan-2023, macau-2023, nanjing-2023, shenyang-2023, xian-2023 |
+
+Left off the lists: tianjin-2010 (the match was a menu line about the 2016 Hong Kong site), dhaka-2023 and
+taiwan-2023 (a match that could not be traced to a university name). The mainland campuses (the Chinese University of
+Hong Kong, Shenzhen; HKUST Guangzhou) are not counted as Hong Kong.
+
+Known beyond the champion: 1998 ran on 27 June 1998 at Hong Kong Baptist University with 13 teams; 2009 was hosted by
+HKUST (its news page is live). The chapter's own pages for 2017-2019, 2022 and 2023 did not answer on 2026-12-12.
