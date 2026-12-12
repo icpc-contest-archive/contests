@@ -17,8 +17,8 @@ https://dparchives.library.upenn.edu/?a=d&d=tdp19910306-01.2.12. **CL** = Captai
 21 June 1984, p. 11, https://www.virginiachronicle.com/?a=d&d=SFI19840621.1.11. **CW78** = Computerworld, 20 November
 1978, p. 107, https://archive.org/details/sim_computerworld_1978-11-20_12_47.
 
-The two newspaper archives (DP's and Virginia Chronicle) sit behind a bot check; the three articles were read in
-Fredrik's browser on 2026-12-12 and are not captured anywhere yet.
+The two newspaper archives (DP's and Virginia Chronicle) sit behind a bot check; the four articles cited from them
+(DP, CL, SI and item 18) were read in Fredrik's browser on 2026-12-12 and are not captured anywhere yet.
 
 ## Corrections
 
