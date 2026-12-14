@@ -4,27 +4,28 @@ Run of 2026-12-14, rubric 1 (`tools/describe_rubric.md`). Applied.
 
 | | |
 | --- | --- |
-| contests read | 216 |
-| sources | 707 |
-| read | 707 |
-| first readings | 451 |
-| described | 693 |
-| verdict confirm | 653 |
-| verdict correct | 40 |
-| verdict not-the-document | 9 |
-| verdict wrong-contest | 4 |
+| contests read | 418 |
+| sources | 1,305 |
+| read | 1,305 |
+| first readings | 838 |
+| described | 1,282 |
+| verdict confirm | 1,228 |
+| verdict correct | 54 |
+| verdict not-the-document | 16 |
+| verdict wrong-contest | 6 |
 | verdict cannot-tell | 1 |
-| disagrees with the earlier reader | 48 |
-| contest facts fills-blank | 5 |
-| contest facts conflict | 41 |
-| contest facts listed | 92 |
-| words per description | 89 |
+| disagrees with the earlier reader | 70 |
+| blank date that a document fills (not written: --fill-blanks) | 1 |
+| contest facts fills-blank | 7 |
+| contest facts conflict | 84 |
+| contest facts listed | 211 |
+| words per description | 94 |
 
-Not finished: 202 contests: south-america-north-2020, south-america-north-2021, south-america-north-2024, south-america-north-2025, south-america-north-2026, south-america-south-2009, south-america-south-2011, south-america-south-2012, south-america-south-2013, south-america-south-2021, south-america-south-2022, south-america-south-2024, south-america-south-2025, south-america-south-2026, south-na-2026, south-pacific-1992, south-pacific-1993, south-pacific-1994, south-pacific-1995, south-pacific-1998, south-pacific-2003, south-pacific-2009, south-pacific-2010, south-pacific-2011, south-pacific-2015, south-pacific-2017, south-pacific-2019, south-pacific-2024, south-pacific-2025, south-pacific-2026, south-pacific-division-2023, south-pacific-division-2024, south-pacific-division-2025, south-pacific-division-2026, south-pacific-east-2016, south-pacific-west-2016, south-russia-2000, south-russia-2021, south-russia-2022, south-russia-2023.
+Not finished: 0 contests.
 Results that do not check: 0.
 
 
-## Second reading: 65 sources to look at
+## Second reading: 105 sources to look at
 
 The reader did not confirm the catalogue, or disagrees with the content check of 2026-11-14. Nothing here was applied.
 
@@ -94,9 +95,49 @@ The reader did not confirm the catalogue, or disagrees with the content check of
 | south-africa-2018 | https://acm.cs.up.ac.za/ | web+scoreboard | correct → web (high) | wrong-contest | The earlier reader had the live 2019 page; our copy, replaced since, is from 2018-10-29 and is the site's page for the 2018 edition, a web page without a scoreboard on it. |
 | south-america-2002 | http://www.ic.unicamp.br/~acmcntst | web+standings | correct → web (high) | wrong-contest | The earlier reader had the live page serving the 2007 site; our copy, replaced since, is from 2003-02-21 and is the 2002 edition's front page, a web page that only links the results. |
 | south-america-2006 | http://www.ic.unicamp.br/~acmcntst/ | standings | correct → web (high) | wrong-contest | The earlier reader had the live page serving the 2007 site; our copy, replaced since, is from 2006-11-24 and is the 2006 edition's front page, a web page that only links the scoreboards. |
+| south-pacific-1993 | https://sppcontests.org/archive/1993-icpc-results/ | winners | confirm (high) | correct → rankings | The earlier reader called the page rankings; it names only the two national champion teams, which the catalogue now records as winners. |
+| south-pacific-1994 | https://sppcontests.org/archive/1994-icpc-results/ | winners | confirm (high) | correct → rankings | The earlier reader called the page rankings; it names only the two national champions, which the catalogue now records as winners. |
 | south-pacific-2001 | http://elena.aut.ac.nz/homepages/acm_contest/SP_Results_2001.html | rankings | correct → standings (high) | none | Page 'South Pacific Regional Results 2001' with a 'Regional Top 10' table giving Position, Team, Institution, Accepted Solutions and Time Taken, and the finals representatives. |
+| south-pacific-2019 | https://sppcontests.org/wp-content/uploads/2024/07/2019_archive/2019R_ | scoreboard | confirm (high) | correct → frozen_scoreboard | The earlier reader took it for a frozen scoreboard; the board has no pending cells and shows solves up to minute 298, so it is the full board, marked preliminary only. |
+| south-russia-2023 | https://contest.sgu.ru/monitor/1 | standings | correct → scoreboard (high) | wrong-contest | The earlier reader saw a copy of the 2025-2026 monitor and called it wrong-contest; our copy now is the 2023-2024 monitor with a per-problem grid, so it is this contest's scoreboard. |
+| south-russia-2024 | https://contest.sgu.ru/monitor/1 | scoreboard | wrong-contest (high) | wrong-contest | The page's title and heading read '2025-2026 ICPC, Northern Eurasia, Southern and Volga Russian Regional Contest', with problems A to M; nothing in it is of the 2024-2025 edition. |
+| south-russia-2025 | https://contest.sgu.ru/monitor/1 | frozen_scoreboard | correct → scoreboard (medium) | correct → frozen_scoreboard | The earlier reader saw a frozen state (leader at 9 solved); our copy has been replaced and shows the leader at 12 solved, the frozen note hidden and no pending cells, so it is the scoreboard after the contest. |
+| swerc-2006 | https://sites.google.com/site/swerc2006/swerc2006results | web+scoreboard | correct → web (high) | not-the-document | The earlier reader saw a Google Drive sign-in page; our copy has since been replaced by a 2020 capture of the site's results page, which is a page of the contest's website but holds no scoreboard. |
+| tap-2014 | https://github.com/ssebastianj/taip-2014/blob/HEAD/docs/tap2014-proble | problemset | confirm (high) | not-the-document | The earlier reader held GitHub's viewer page without the statements; our copy is now the PDF itself, with all eleven problems. |
+| tehran-2005 | https://icpc.ir/2005/problems.html | problemset | correct → web (high) | none | Page titled 'Problems' whose only content links are 'all problems' (problems/all-problems.zip) and 'test cases' (problems/tc05.zip); it names no problems. |
+| tehran-2011 | https://icpc.ir/2011/problems.html | problemset | correct → web (high) | none | Page titled 'ACM/ICPC Tehran Site 2011' reading '36th ACM International Collegiate Programming Contest, 13th Asian Regional Contest in Iran, University of Tehran, 1–2 December, 2011' with links Final Rankings, Problems ( |
+| tehran-2018 | https://icpc.sharif.edu/2018/scoreboard/ | scoreboard | confirm (high) | correct →  | The earlier reader saw only the header and totals row and took it for no results; the team rows are in the page's script data, 84 teams with per-problem tries and times. |
+| thailand-2011 | http://www.acmicpc-thailand.org/asia/2011/ScoreBoard/ContestSession/ | scoreboard+standings | correct → scoreboard (high) | not-the-document | The earlier reader had a later copy of the address, an unrelated casino page; our copy is the 2011 contest-session scoreboard. |
+| togo-2016 | https://github.com/kitihounel/competitive-programming-africa/blob/mast | problemset | confirm (high) | not-the-document | The earlier reader held a GitHub HTML page saved under the PDF's name; our copy is now the PDF itself, with the six problem statements. |
+| togo-2017 | https://github.com/kitihounel/competitive-programming-africa/blob/mast | problemset | confirm (high) | not-the-document | The earlier reader held a GitHub HTML page saved under the PDF's name; our copy is now the PDF itself, with the six problem statements. |
+| torneo-chileno-2019 | https://ingenieria.uchile.cl/noticias/estudiantes-de-la-u-de-chile-gan | web | correct → report+winners (high) | cannot-tell | The earlier reader's copy held only images and could not tell; our copy is the article itself, a university news report that names the top four teams. |
+| turkey-2020 | https://algotester.com/en/Contest/ViewScoreboard/60345 | scoreboard | not-the-document (high) | not-the-document | Algotester page "Scoreboard OPC 2020" with a list of universities and no scoreboard table or team rows. |
+| turkey-2020 | https://algotester.com/en/Contest/ViewScoreboard/60350 | scoreboard | not-the-document (high) | not-the-document | Algotester page "Scoreboard OPC 2020" whose table has only its header (Rank, Who, Group, Score, Penalty, A to K) and no team rows. |
+| turkey-2020 | https://inzva.com/reports/2020/online-programming-contest-2020 | report | correct → report+rankings (medium) | none | inzva report on OPC 2020 with round dates and numbers and an image "Top 10 Team" ranking the ten best finalists. |
+| turkey-2023 | https://www.algoleague.com/contest/online-programming-contest-2023/lea | scoreboard | not-the-document (high) | none | The page is the empty algoleague app shell, titled 'algoleague / competitive programming platform in Turkey', whose only visible text is 'Loading'; no leaderboard data, contest name or teams are in it. |
+| ukraine-2021 | https://vntu.edu.ua/docs/icpc2021/ReportAll2021-2.pdf | winners+report | confirm (high) | correct → report+rankings | The earlier reader called the lists rankings; they name the top six teams overall and the best six to ten per site, which the catalogue now records as winners. |
+| ukraine-stage-1-2025 | https://icpc2025.algotester.com/uk/Contest/ViewScoreboard/10014?showUn | standings | not-the-document (high) | none | Algotester page 'Першість України з програмування 2025 - 1 етап / Турнірна таблиця' whose scoreboard table is loaded by script from the server and has no rows in our copy, only column headings and 13 problem columns. |
+| urals-2024 | https://sp.urfu.ru/qf/2024/winners.html | rankings | correct → winners (high) | none | The UrFU page 'Победители и призеры' names only the first-degree diploma team, Ural FU: eldermen; no other places. |
+| urals-2025 | https://sp.urfu.ru/qf/2025/winners.html | rankings | correct → winners (high) | none | The UrFU page 'Победители и призеры' names only the first-degree diploma team, Ural FU: looks like a team name; no other places. |
+| urals-qualification-2025 | https://sp.urfu.ru/qf/2025/qual/certificates.pdf | report | correct → rankings (medium) | none | 1,235-page PDF of certificates headed 'The 2025 ICPC Ural Qualification, 18 - 18 October 2025', 320 different ones: places First Place to One-hundred Ninety-ninth Place for 199 teams and Honorable Mention for 121, with i |
+| werc-1993 | http://www.acm.inf.ethz.ch/SWERCHome.html | web | wrong-contest (high) | none | Our copy holds a single page, "1993 East-Central Regionals" (The Battle of Waterloo, University of Waterloo, 5-6 November 1993), with that contest's problems; nothing of the Western European contest. |
+| west-neerc-2008 | http://www.fpmi.bsu.by/acmicpc | web | confirm (high) | correct →  | The earlier reader saw a 2023 view of the faculty homepage with nothing on 2008; our copy, replaced since, is the contest site's page as of October 2008 announcing this edition. |
+| wf-1994 | news:mckin-140394154648@church.cs.byu.edu | report | correct → report+winners (high) | none | ACM press release dated March 9, 1994 naming Waterloo, Otago and Duke first to third and the fourth to sixth places of the 18th finals. |
+| wf-1995 | http://icpc.baylor.edu/past/icpc95/Report.html | report | correct → report+winners (high) | none | Page '1994-95 19th Annual ACM International Collegiate Programming Contest Final Report' giving the March 1, 1995 finals in Nashville, 38 finalists and the Freiburg champions. |
+| wf-2000 | news:2000Mar20.174926.15918@jarvis.cs.toronto.edu | report | correct → report+rankings (high) | none | Usenet post on the 2000 finals in Orlando ending with a list of 21 teams in order clipped from the results page. |
+| wf-2008 | https://zibada.guru/finals/2008/ | scoreboard | confirm (high) | not-the-document | The earlier reader had an empty copy of this live-scoreboard page; our copy holds the full table of 97 teams. |
+| wf-2009 | https://zibada.guru/finals/2009/ | frozen_scoreboard | confirm (high) | not-the-document | The earlier reader had an empty copy of this live-scoreboard page; our copy holds the frozen table of 99 teams. |
+| wf-2010 | https://zibada.guru/finals/2010/ | scoreboard | not-the-document (high) | not-the-document | Page 'world finals 2010' with empty contest and status fields ('status: 0:00 / 0:00') and no team table; the data would be loaded by script. |
+| wf-2012 | https://zibada.guru/finals/2012/ | scoreboard | not-the-document (high) | not-the-document | Page titled 'world finals 2012' with only the controls of an unofficial live scoreboard script (auto update, chat settings, 'log in with topcoder account'), clock 0:00 and no table of teams. |
+| wf-2012 | https://news.icpc.global/wf2012/ | winners+report | confirm (high) | confirm | The earlier reader took the page for the contest's web page; it is a one-paragraph ICPC News item naming the champions, so winners and report, as the pack now has it. |
+| wf-2013 | https://news.icpc.global/wf2013/ | winners+report | confirm (high) | confirm | The earlier reader took the page for the contest's web page; it is a one-paragraph ICPC News item naming the champions, so winners and report, as the pack now has it. |
+| wf-2016 | https://zibada.guru/finals/2016/ | scoreboard | confirm (high) | not-the-document | The earlier reader saw only the empty page frame; our present copy also holds the page's data file, with the full final scoreboard of all 128 teams. |
+| wf-2016 | https://news.icpc.global/wf2016/ | winners+report | confirm (high) | correct → report+rankings | The earlier reader filed it as rankings; the page names only the champion team, which is winners. |
+| wf-2017 | https://zibada.guru/finals/2017/ | scoreboard | not-the-document (high) | not-the-document | Our copy is the zibada.guru frame 'world finals 2017' with a 0:00 of 0:00 timer and a login box; its data file standings.js is not in our copy, so no results are shown. |
+| wf-2022 | https://zibada.guru/finals/2022/ | scoreboard | confirm (high) | not-the-document | The earlier reader saw only the empty script shell; our copy now holds the page's data files, which give the full final board. |
+| wf-2023 | https://zibada.guru/finals/2023/ | scoreboard | confirm (high) | not-the-document | The earlier reader saw only the page frame; our copy also holds the page's data files, with the final scoreboard of all 130 teams. |
 
-## Contest facts: 46 that fill a blank or differ
+## Contest facts: 91 that fill a blank or differ
 
 | contest | fact | document says | catalogue | confidence | applied | where it is stated |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -141,8 +182,53 @@ The reader did not confirm the catalogue, or disagrees with the content check of
 | socal-2011 | location | Riverside Community College | Administrative Site Location; RCC | high | no | the home page heading reads '2011 Contest: 12-Nov at Riverside Community College' |
 | south-america-south-2015 | location | Buenos Aires, Argentina; Yacuiba, Bolivia; Santiago de Chile | Lima, PERU; Oruro, Bolivia; Administrative Site Lo | medium | no | The panel's 'Sites' list names Buenos Aires, Yacuiba, Santiago de Chile and Lima; the pack has Oruro for Bolivia. |
 | south-america-south-2016 | location | Buenos Aires, Argentina; Lima, Perú; Santiago de Chile, Chil | Lima, PERU; Santiago, CHILE; Buenos Aires, ARGENTI | medium | no | The entry page's 'Sites' list names Buenos Aires, Lima, Santiago de Chile and La Paz; the pack has Oruro for Bolivia. |
+| south-america-south-2026 | location | Universidad Tecnológica Nacional – Facultad Regional Santa F | (sites) | high | no | the AAPC page says the UTN Facultad Regional Santa Fe will be the Sudamérica-Sur site. |
+| south-pacific-1993 | date | 1993-11-11 | 1993-12-04 | low | no | the scanned page 12 of the problem set is headed 'South Pacific Regional Final 1993 (11 Nov 1993)'; the TeX pages carry no date and source 7 gives 'December 4'. |
+| south-pacific-2009 | date | 2009-09-12 | 2009-09-13 | high | no | the 2009 contest report on the website reads 'The 2009 ACM South Pacific Programming Contest sponsored by IBM was held on Saturday 12th September at 9 sites acr |
+| south-pacific-2015 | location | AUT Tech Central | Auckland, New Zealand; Administrative Site Locatio | medium | no | 'Regional Final held September 26, 2015 at AUT Tech Central.' |
+| south-pacific-2025 | location | UNSW Sydney | Administrative Site Location | high | no | 'The Regional Finals will be held on 24th – 26th October 2025 at UNSW Sydney.' |
+| south-pacific-2026 | location | UNSW Sydney | (sites) | high | no | 'The Regional Finals will be held on 10th – 12th October 2026 at UNSW Sydney.' |
+| south-russia-2021 | location | Saratov State University (online) | Saratov; Administrative Site Location | high | no | the Information section reads "Host city: Online" and "Host university: Saratov State University". |
+| south-russia-2026 | location | Saratov State University, Saratov | (sites) | medium | no | The page titles end 'ICPC · Саратов' and the footer reads 'Чемпионат Юга и Поволжья России по программированию · СГУ'. |
+| swerc-1996 | location | ETH Zuerich (Switzerland) and Universidad da Valladolid (Spa | ETH Zürich | medium | no | The call for participation says 'we decided to have two sites for this Contest: ETH Zuerich (Switzerland) and Universidad da Valladolid (Spain)', written before |
+| swiss-subregional-2024 | location | EPFL, rooms CO5 and CO6 (Lausanne) | (sites) | high | no | the ICPC page gives 'Location: CO5/C06, EPFL' and says the subregional happens 'right here in Lausanne'. |
+| syria-2014 | location | Damascus University and Tishreen University (multisite) | Syria; Administrative Site Location; syria; Damasc | high | no | the Syria page says the contest 'was held as multisite contest in Damascus university and Tishreen university'. |
+| tajikistan-2023 | location | Dushanbe, Tajikistan | Tajikistan | high | no | the page's table reads 'Host city: Dushanbe' and 'Participating regions: Tajikistan'. |
+| tap-2021 | location | virtual (online) | Administrative Site Location | high | no | the post reads 'Sede: **Virtual**' for the 11th Torneo Argentino de Programación. |
+| tehran-2002 | location | Sharif University of Technology, Tehran | Tehran, Iran; Tehran; Internet | high | no | every problem header reads 'Asia Region, Tehran Site, Sharif University of Technology, 15 Nov. 2002'. |
+| thailand-national-2026 | location | Kasetsart University, Bangkok | (sites) | high | no | the front page reads 'HOSTED BY CSKU ... Bangkok, Thailand' and the schedule says qualified teams advance to the National round at Kasetsart University |
+| tunisia-2017 | location | Sup'Com and El Gazala Technopark, Ariana | Tunis; Administrative Site Location | high | no | the header reads "March 25-26, 2017 Sup'Com - Technopark Elgazala Ariana, Tunisia" and the text names Sup'Com as this year's host. |
+| turkey-2019 | location | Beykoz Kundura, Istanbul (inzva) | Ankara; Administrative Site Location | high | no | the report says inzva held the contest "in our home, Beykoz Kundura", and the Facebook post (source 4) places it at Beykoz Kundura, Istanbul. |
+| turkmenistan-2025 | location | International University for the Humanities and Development | Turkmenistan Regional Contest | high | no | the contest page gives 'Host University: International University for the Humanities and Development'. |
+| urals-2002 | date | 2002-04-24 | 2002-04-26 | medium | no | the schedule gives 'Основной тур I' on 24.04.02 and 'Основной тур II' on 26.04.02, and the letter says the results of the two main rounds are added up. |
+| urals-2002 | location | South Ural State University, Chelyabinsk | South Ural State University | high | no | 'пройдут на базе Южно-Уральского государственного университета (г.Челябинск)'. |
+| urals-2003 | date | 2003-04-23 | 2003-04-25 | medium | no | the schedule gives 'Основной тур I' on 23.04.03 and 'Основной тур II' on 25.04.03; the standings add up the two rounds. |
+| vietnam-2021 | location | FPT University, Hoa Lac Hi-Tech Park, Hanoi | Administrative Site Location; online | medium | no | the schedule page: 'will be held on March 24-25, 2022 at the FPT University' with venue address Hoa Lac Hi-Tech Park, Thach That, Hanoi. |
+| vietnam-2022 | location | HCMC University of Technology and Education, Ho Chi Minh Cit | Administrative Site Location; online | high | no | the home page reads "Hosted by HCMC UNIVERSITY OF TECHNOLOGY AND EDUCATION" under the contest's name. |
+| vietnam-2023 | location | Hue University of Sciences (HUSC), Hue City | online; Administrative Site Location | high | no | the home page reads "Hosted by HUE UNIVERSITY OF SCIENCES" and the schedule gives the venue as HUSC, No 77 Nguyen Hue Street, Hue City. |
+| vietnam-2024 | location | Hanoi University of Industry (HaUI), Hanoi | Administrative Site Location; online | high | no | the home page reads "Hosted by HANOI UNIVERSITY OF INDUSTRY" and the schedule gives the venue as HaUI, No 298 Cau Dien road, Hanoi. |
+| werc-1992 | date | 1992-11-14 | 1992-11-15 | medium | no | the Western European entry reads "CONTEST DATE: 11/14/92" in a list dated as of 10/6/92, before the contest. |
+| werc-1992 | location | University of Ghent | Gent | high | no | the Western European entry reads "CONTEST SITE: University of Ghent". |
+| west-neerc-2008 | location | Belarusian State University, Faculty of Applied Mathematics  | Minsk | medium | no | the contest page names the BSU Faculty of Applied Mathematics and Informatics as organiser of the 2008 Western region quarterfinal. |
+| west-neerc-2021 | location | Belarusian State University, Minsk | Minsk; Administrative Site Location | high | no | the page gives 'Host city: Minsk' and 'Host university: Belarusian State University'. |
+| west-neerc-2023 | location | Belarusian State University, Minsk | Administrative Site Location; Minsk | high | no | 'Host city: Minsk', 'Host university: Belarusian State University'. |
+| west-neerc-2026 | location | Belarusian State University | (sites) | high | no | 'Host University: Belarusian State University' (given twice). |
+| west-siberia-2021 | location | Novosibirsk State Technical University, Novosibirsk | Administrative Site Location; Novosibirsk | high | no | 'Host city: Novosibirsk', 'Host university: Novosibirsk State Technical University'. |
+| west-siberia-2023 | location | Novosibirsk State Technical University, Novosibirsk | Novosibirsk; Administrative Site Location | high | no | 'Host city: Novosibirsk', 'Host university: Novosibirsk State Technical University'. |
+| west-siberia-2025 | location | Novosibirsk State Technical University, Novosibirsk | Administrative Site Location; Novosibirsk | high | no | NERC page 'Host University: Novosibirsk State Technical University'; the problem set is headed 'Novosibirsk 2025, NSTU'. |
+| west-siberia-2026 | location | Novosibirsk State Technical University | (sites) | high | no | NERC page 'Host University: Novosibirsk State Technical University'. |
+| wf-2016 | location | Prince of Songkla University (host), Phuket, Thailand | Phuket, Thailand | high | no | The page says the World Finals were held 'in Phuket, Thailand, and hosted by Prince of Songkla University'. |
+| wf-2017 | location | Rushmore Plaza Civic Center, Rapid City, SD, United States | Rapid City, SD, USA | high | no | The standings header reads 'Venue: Rushmore Plaza Civic Center, Rapid City, SD, United States'. |
+| wf-2018 | location | Peking University's Khoo Teck Puat Gymnasium, Beijing, China | Beijing, China | high | no | The standings header reads 'Venue: Peking University's Khoo Teck Puat Gymnasium, Beijing, China'. |
+| wf-2019 | location | University of Porto, Alfândega do Porto, Porto, Portugal | Porto, Portugal | high | no | the schedule page reads 'The 2019 ICPC World Finals hosted by University of Porto' and the home page names the Alfândega do Porto building as the contest venue |
+| wf-2020 | location | Moscow Manege, Moscow, Russia | Moscow, Russia | high | no | the standings page gives 'Venue: Moscow Manege, Moscow, Russia' |
+| wf-2021 | location | University of Asia Pacific (host), International Convention  | Dhaka, Bangladesh | high | no | the home page says the Finals are hosted by the University of Asia Pacific, and the pocket guide's schedule puts the contest in ICCB Hall 4 |
+| wf-2022 | location | AASTMT (host), Jolie Ville Resort & SPA Kings Island Luxor,  | Luxor, Egypt | high | no | the problem set banner reads 'hosted by AASTMT' and the standings page gives 'Venue: Jolie Ville Resort & SPA Kings Island Luxor, Luxor, Egypt' |
+| wf-2025 | location | Baku Convention Center, Baku, Azerbaijan | Baku, Azerbaijan | medium | no | the cphof.org header reads 'Venue: Baku Convention Center, Baku, Azerbaijan'. |
 | north-russia-qualification-2019 | location | Saint Petersburg, Petrozavodsk, Murmansk, Novgorod | — | high | no | Each page header reads 'Санкт-Петербург, Петрозаводск, Мурманск, Новгород, 6 октября 2019 года'. |
 | north-russia-qualification-2022 | location | Saint Petersburg, Murmansk, Novgorod, Pskov, Petrozavodsk | — | high | no | Each page header reads 'Санкт-Петербург, Мурманск, Новгород, Псков, Петрозаводск, 8 октября 2022'. |
 | north-russia-qualification-2023 | location | Online | — | high | no | Each page header reads 'Онлайн, 14 октября 2023' (Online, 14 October 2023). |
 | north-russia-qualification-2024 | location | ITMO, SPb SU, PetrSU, MAU, Online | — | high | no | Each page header reads 'ITMO, SPb SU, PetrSU, MAU, Online, October 27, 2024'. |
 | pacnw-1996 | location | University of Washington, Seattle | — | medium | no | The forwarded e-mail says the Pacific Region Contest was 'held at the UW in Seattle last Saturday'; the standings show a second, unnamed site. |
+| south-pacific-division-2025 | date | 2025-09-14 | — | high | no | the page states "The Preliminary Contest will be held on 14th September 2025 (note this is a Sunday)". |
+| turkey-2020 | date | 2020-12-12 | — | medium | no | the report says the Final Contest "was held on December 26 following the first round, Qualification Round, on December 12, 2020"; the contest ran in two rounds. |
