@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_roles_runs9_12_2026_12_14.py.
+# Maintained in-repo; last bulk edit: tools/drop_runs9_12_copies_2026_12_14.py.
 series:
   id: amritapuri
   name: ICPC Asia West Amritapuri Multisite Regional Contest
@@ -508,9 +508,6 @@ contests:
   parent: wf-2012
   next: amritapuri-2012
   sources:
-  - url: http://www.amrita.edu/icpc
-    roles:
-    - web
   - url: http://icpc.amrita.ac.in/2011/others/Asia-AmritapuriRankings2011.html
     roles:
     - scoreboard
@@ -621,6 +618,11 @@ contests:
     url_checked: '2026-11-23'
   problems:
     set: amritapuri-2011
+  provenance:
+  - 'http://www.amrita.edu/icpc is no longer a source: every 200 snapshot of the address from 2010-10
+    to 2011-11 is the same meta refresh to the 2010 site (icpc.amrita.ac.in/2010), and there is none after
+    it before the next edition; no copy of it as it stood for 2011 can be had (description rounds 9 to
+    12, 2026-12-12; Fredrik''s rulings of 2026-12-06 to 2026-12-12, applied 2026-12-14)'
 - id: amritapuri-2012
   season: 2013
   name: 2012 ACM-ICPC Asia Amritapuri Regional Contest
@@ -1490,7 +1492,6 @@ contests:
     contains:
     - statement
     judge: codechef
-    as_of: '20200808030804'
     url_state: dead
     url_checked: '2026-11-23'
   - url: https://www.codechef.com/problems/MORTGAGE
