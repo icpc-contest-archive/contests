@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_published_documents_2026_12_08.py.
+# Maintained in-repo; last bulk edit: tools/merge_sweep_fragments_2026_12_10.py.
 series:
   id: nena-west
   name: Buffalo - Western Contest
@@ -49,6 +49,64 @@ contests:
   - 'date 1993-10-16: the post says ''Saturday, October 17th'', but 17 October 1993 was a Sunday (it was
     a Saturday in 1992); the preliminaries whose day we know ran on Saturdays, so Saturday 16 October
     is entered; the contest day is not confirmed (2026-12-10)'
+- id: nena-west-1996
+  season: 1997
+  name: 1996 Northeast North America Western Preliminary
+  location: SUNY Oswego
+  sites:
+  - location: us-oswego-suny
+  next: nena-west-1997
+  sources:
+  - url: http://www.cs.oswego.edu/~mohammad/contest/f96/
+    roles:
+    - problemset
+    as_of: '20151201235212'
+    contains:
+    - statement
+    note: 'Oswego''s page ''ACM Contest--1996 Preliminary'': links to six questions (c1-c6.html, Wayback
+      2006-09-08) and a results picture con_96.gif (not captured)'
+  problems:
+    set: nena-west-1996
+  provenance:
+  - 'ran: SUNY Oswego''s contest page ''ACM Contest--1996 Preliminary'' (http://www.cs.oswego.edu/~mohammad/contest/f96/,
+    Wayback); Oswego''s f99 and f01 pages list it as ''Fall 96 preliminary''; treated as the Northeast
+    North America Western Preliminary on Fredrik''s ruling of 2026-12-08, inferred from Oswego''s own
+    word ''preliminary''; no date, school list or results held (2026-12-10)'
+  - 'no parent: the catalogue has no nena-1996 (the 1996-97 regional final); nena-1995 is followed by
+    nena-1997 (2026-12-10)'
+- id: nena-west-1997
+  season: 1998
+  name: 1997 Northeast North America Western Preliminary
+  location: SUNY Oswego
+  sites:
+  - location: us-oswego-suny
+  parent: nena-1997
+  next: nena-west-1998
+  sources:
+  - url: http://www.cs.oswego.edu/~mohammad/contest/f97/
+    roles:
+    - problemset
+    as_of: '20151201235217'
+    contains:
+    - statement
+    note: directory listing of the six questions c1-c6.html (Wayback 2006-09-08), dated 16-17 October
+      1997
+  - url: http://www.cs.oswego.edu/~mohammad/contest/f95/
+    roles:
+    - problemset
+    as_of: '20041102221717'
+    contains:
+    - statement
+    note: despite the folder name, PostScript printouts (1.ps-6.ps, Wayback 2006-09-08) of the same six
+      1997 questions, made minutes after the f97 pages; there is no 1995 set
+  problems:
+    set: nena-west-1997
+  provenance:
+  - 'ran: SUNY Oswego''s contest pages http://www.cs.oswego.edu/~mohammad/contest/f97/ (questions dated
+    16-17 October 1997); Oswego''s f99 and f01 pages list ''Fall 97 preliminary''; treated as the Northeast
+    North America Western Preliminary on Fredrik''s ruling of 2026-12-08, inferred from Oswego''s own
+    word ''preliminary''; no date, school list or results held (2026-12-10)'
+  - the f95 folder on the same site holds this contest's questions, not a 1995 contest (2026-12-10)
 - id: nena-west-1998
   season: 1999
   name: 1998 Northeast North America Western Preliminary
@@ -138,11 +196,21 @@ contests:
     - rankings
     scope: 'Preliminary Site: SUNY-Oswego'
     as_of: '20020701110157'
+  - url: http://www.cs.oswego.edu/~mohammad/contest/f01/
+    roles:
+    - problemset
+    as_of: '20151201235127'
+    contains:
+    - statement
+    note: 'Oswego''s page ''Fall 2001-ACM Preliminary programming Contest at Oswego'': links to the six
+      questions (q1-q6.html, Wayback 2006-09-08) and the final standings'
   provenance:
   - 'date, host and results from the regional''s standings page on icpc.baylor.edu, section ''Preliminary
     Site: SUNY-Oswego'': 15 teams, ranked, no scores'
   - entered 2026-12-02 (ruling on the preliminaries of the Northeast North America regional before 2008;
     reports/nena-preliminaries-2026-12-02.md)
+  problems:
+    set: nena-west-2001
 - id: nena-west-2002
   season: 2003
   name: 2002 Northeast North America Western Preliminary
@@ -201,6 +269,8 @@ contests:
     is cited on nena-2003 (2026-12-12)
   - entered 2026-12-02 (ruling on the preliminaries of the Northeast North America regional before 2008;
     reports/nena-preliminaries-2026-12-02.md)
+  problems:
+    set: nena-west-2003
 - id: nena-west-2004
   season: 2005
   name: 2004 Northeast North America Western Preliminary
@@ -216,11 +286,21 @@ contests:
     - standings
     scope: 'Preliminary Site: SUNY-Oswego'
     as_of: '20071012162900'
+  - url: http://www.cs.oswego.edu/~mohammad/contest/f04/Problems.htm
+    roles:
+    - problemset
+    as_of: '20060908181651'
+    contains:
+    - statement
+    note: headed 'Northeast North America Region Western Preliminary @ SUNY Oswego October 9, 2004'; the
+      same bytes were captured at http://www.cs.oswego.edu/~mohammad/contest/Problems.htm on 2004-10-31
   provenance:
   - 'date, host and results from the regional''s standings page on icpc.baylor.edu, section ''Preliminary
     Site: SUNY-Oswego'': 8 teams, ranked with problems solved and time'
   - entered 2026-12-02 (ruling on the preliminaries of the Northeast North America regional before 2008;
     reports/nena-preliminaries-2026-12-02.md)
+  problems:
+    set: nena-west-2004
 - id: nena-west-2005
   season: 2006
   name: 2005 Northeast North America Western Preliminary
@@ -236,11 +316,29 @@ contests:
     - standings
     scope: 'Preliminary Site: SUNY-Oswego'
     as_of: '20090103065030'
+  - url: http://www.cs.oswego.edu/~mohammad/contest/f05/Problems.htm
+    roles:
+    - problemset
+    as_of: '20201114153233'
+    contains:
+    - statement
+    note: headed 'Northeast Preliminary Site SUNY Oswego October 29, 2005'; the same bytes were captured
+      at http://www.cs.oswego.edu/~mohammad/contest/Problems.htm on 2006-01-17
+  - url: https://www.cs.rit.edu/~icpc/questions/2005/Oswego_2005.pdf
+    roles:
+    - problemset
+    url_state: live
+    url_checked: '2026-12-06'
+    contains:
+    - statement
+    note: a browser printout (11/5/2005) of Oswego's Problems.htm, in the regional's question archive
   provenance:
   - 'date, host and results from the regional''s standings page on icpc.baylor.edu, section ''Preliminary
     Site: SUNY-Oswego'': 14 teams, ranked with problems solved and time'
   - entered 2026-12-02 (ruling on the preliminaries of the Northeast North America regional before 2008;
     reports/nena-preliminaries-2026-12-02.md)
+  problems:
+    set: nena-west-2005
 - id: nena-west-2006
   season: 2007
   name: 2006 Northeast North America Western Preliminary
@@ -256,11 +354,21 @@ contests:
     - standings
     scope: 'Preliminary Site: Western Preliminary (Oswego)'
     as_of: '20071011185717'
+  - url: https://www.cs.rit.edu/~icpc/questions/2006/Oswego_2006.pdf
+    roles:
+    - problemset
+    url_state: live
+    url_checked: '2026-12-06'
+    contains:
+    - statement
+    note: in the regional's question archive
   provenance:
   - 'date, host and results from the regional''s standings page on icpc.baylor.edu, section ''Preliminary
     Site: Western Preliminary (Oswego)'': 12 teams, ranked with problems solved and time'
   - entered 2026-12-02 (ruling on the preliminaries of the Northeast North America regional before 2008;
     reports/nena-preliminaries-2026-12-02.md)
+  problems:
+    set: nena-west-2006
 - id: nena-west-2007
   season: 2008
   name: 2007 Northeast North America Western Preliminary
@@ -276,11 +384,21 @@ contests:
     - standings
     scope: 'Preliminary Site: SUNY-Oswego'
     as_of: '20080915032317'
+  - url: http://www.cs.fredonia.edu/acm/2007_questions.pdf
+    roles:
+    - problemset
+    as_of: '20091104032625'
+    contains:
+    - statement
+    note: SUNY Fredonia's scan of the organisers' booklet ('2007 ACM Northeast North America Programming
+      Contest at SUNY-Oswego October 6, 2007 Contest Questions'), 9 pages, no text layer
   provenance:
   - 'date, host and results from the regional''s standings page on icpc.baylor.edu, section ''Preliminary
     Site: SUNY-Oswego'': 16 teams, ranked with problems solved and time'
   - entered 2026-12-02 (ruling on the preliminaries of the Northeast North America regional before 2008;
     reports/nena-preliminaries-2026-12-02.md)
+  problems:
+    set: nena-west-2007
 - id: nena-west-2008
   season: 2009
   name: 2008 Oswego Preliminary Contest

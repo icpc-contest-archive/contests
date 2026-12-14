@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_published_documents_2026_12_08.py.
+# Maintained in-repo; last bulk edit: tools/merge_sweep_fragments_2026_12_10.py.
 series:
   id: tap
   name: Torneo Argentino de Programación
@@ -20,6 +20,15 @@ contests:
     - standings
     archived:
     - tap/tap-2011/standings/api-20261202/standings.html
+  - url: http://torneoprogramacion.com.ar/wp-content/uploads/2015/07/pruebaTAIP2011.pdf
+    roles:
+    - problemset
+    contains:
+    - statement
+    as_of: '20160909223228'
+    note: 'the problem set, published on the tournament''s site torneoprogramacion.com.ar; cover: Torneo
+      Argentino Interuniversitario de Programación, sesión de competencia, 24 de septiembre de 2011 (UBA
+      FCEyN, UNLP, UNL, UNC) (archive copy fetched 2026-12-08 by the Wayback sweep)'
   provenance:
   - name, date and CMS id 933 from the ICPC CMS record, which sits under the 2011 South America/South
     regional like the Bolivian preliminary of the same day (ruling of 2026-12-02; the id had been held
@@ -27,6 +36,8 @@ contests:
   - 'inferred: that this is the first Torneo Argentino de Programación rests on the announcement of the
     2013 tournament, which calls it the third edition (https://alejolp.blogspot.com/2013/07/3er-torneo-argentino-de-programacion.html);
     no page we hold names the 2011 contest so'
+  problems:
+    set: tap-2011
 - id: tap-2012
   season: 2013
   name: Torneo Argentino de Programación 2012
@@ -60,7 +71,18 @@ contests:
     - tap/tap-2012/standings/api-20261123/standings.html
     note: found by the data scan 2026-11-23 (ICPC CMS standings page not cited; the 2026-11-13 fetch of
       the page holds 37 rows, 37 with problems solved)
+  - url: http://torneoprogramacion.com.ar/wp-content/uploads/2015/07/pruebaTAP2012.pdf
+    roles:
+    - problemset
+    contains:
+    - statement
+    as_of: '20160509135737'
+    note: 'the problem set, published on the tournament''s site torneoprogramacion.com.ar; cover: Torneo
+      Argentino de Programación, sesión de competencia, 29 de septiembre de 2012 (archive copy fetched
+      2026-12-08 by the Wayback sweep)'
   notes: 37 teams; from icpc-history master_contests (family ruling 2026-09-04)
+  problems:
+    set: tap-2012
 - id: tap-2013
   season: 2014
   name: Torneo Argentino de Programación 2013
@@ -103,7 +125,18 @@ contests:
     as_of: '20190815041141'
     url_state: live
     url_checked: '2026-11-23'
+  - url: http://torneoprogramacion.com.ar/wp-content/uploads/2015/07/pruebaTAP2013.pdf
+    roles:
+    - problemset
+    contains:
+    - statement
+    as_of: '20160910030819'
+    note: 'the problem set, published on the tournament''s site torneoprogramacion.com.ar; cover: Torneo
+      Argentino de Programación 2013, problem set (10 problems) (archive copy fetched 2026-12-08 by the
+      Wayback sweep)'
   notes: 55 teams; from icpc-history master_contests (family ruling 2026-09-04)
+  problems:
+    set: tap-2013
 - id: tap-2014
   season: 2015
   name: Torneo Argentino de Programación 2014
@@ -218,6 +251,8 @@ contests:
   provenance:
   - 'https://www.dc.uba.ar/resultados-del-torneo-argentino-de-programacion-tap-2015/: rankings -> winners
     (champions and site winners) (ruling of 2026-12-05: winners is a role of its own)'
+  problems:
+    set: tap-2015
 - id: tap-2016
   season: 2017
   name: Torneo Argentino de Programación 2016

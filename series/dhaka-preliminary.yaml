@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_roles_runs9_12_2026_12_14.py.
+# Maintained in-repo; last bulk edit: tools/merge_sweep_fragments_2026_12_10.py.
 series:
   id: dhaka-preliminary
   name: ICPC Asia Dhaka Regional Site Online Preliminary Contest
@@ -20,10 +20,20 @@ contests:
     - standings
     archived:
     - dhaka-preliminary/dhaka-preliminary-2012/standings/api-20261124/standings.html
+  - url: http://icpcdhaka2012.daffodilvarsity.edu.bd/assets/uploads/files/files/16fc8-ACM-ICPCDhakaPrelimProblemSet.pdf
+    roles:
+    - problemset
+    contains:
+    - statement
+    as_of: '20140913042322'
+    note: the problem set on the regional host's site (Daffodil International University), headed "ACM-ICPC
+      2012 Asia Regional Dhaka Site Online Preliminary Contest"; 14 pages, A-F
   provenance:
   - name, date and the contest it advances to from the ICPC CMS record 1493; 529 teams in its ICPC standings
   - 'in the triage registry as a preliminary until 2026-11-24 (rulings: a round is a contest, and it enters
     the catalogue when we hold something of it)'
+  problems:
+    set: dhaka-preliminary-2012
 - id: dhaka-preliminary-2014
   season: 2015
   name: ACM-ICPC 2014 Asia Regional Dhaka Site Online Preliminary Contest
@@ -84,6 +94,18 @@ contests:
       (judge sweep 2026-12-09)
     url_state: dead
     url_checked: '2026-12-08'
+  - url: http://uap-bd.edu/cse/acm-icpc/Online%20Preliminary%20Problem%20Set_ACM-ICPC%202016.pdf
+    roles:
+    - problemset
+    contains:
+    - statement
+    as_of: '20170303104652'
+    note: the problem set on the host's site (University of Asia Pacific); 13 pages, A-I
+  - url: http://uap-bd.edu/cse/acm-icpc/ACMICPCDhakaPreliminary2016ProblemsetAnalysis.pdf
+    roles:
+    - editorial
+    as_of: '20161019172516'
+    note: the problem setters' analysis, A-I
   problems:
     set: dhaka-preliminary-2016
   provenance:
@@ -119,6 +141,13 @@ contests:
       Round Hosted by University of Asia Pacific" (judge sweep 2026-12-09)
     url_state: dead
     url_checked: '2026-12-08'
+  - url: http://uap-bd.edu/cse/acm-icpc/Online%20Preliminary%20Problem%20Set_ACM-ICPC%202017.pdf
+    roles:
+    - problemset
+    contains:
+    - statement
+    as_of: '20171010202558'
+    note: the problem set on the host's site (University of Asia Pacific); 18 pages, A-J
   problems:
     set: dhaka-preliminary-2017
   provenance:
@@ -303,7 +332,47 @@ contests:
     - standings
     archived:
     - dhaka-preliminary/dhaka-preliminary-2023/standings/api-20261124/standings.html
+  - url: https://bapsoj.org/ICPC-Preli-2023-37x225d.pdf
+    roles:
+    - problemset
+    contains:
+    - statement
+    as_of: '20231020184916'
+    note: 'the problem set on BAPS OJ, "ICPC Dhaka Regional Preliminary Contest, 2023 Hosted by: BUBT";
+      10 pages, A-H; the Wayback copy is stored gzip-encoded'
   provenance:
   - name, date and the contest it advances to from the ICPC CMS record 7473; 2000 teams in its ICPC standings
   - 'in the triage registry as a preliminary until 2026-11-24 (rulings: a round is a contest, and it enters
     the catalogue when we hold something of it)'
+  problems:
+    set: dhaka-preliminary-2023
+  next: dhaka-preliminary-2024
+- id: dhaka-preliminary-2024
+  season: 2025
+  name: The 2024 ICPC Asia Dhaka Regional Online Preliminary Contest
+  date: '2024-11-09'
+  cms_ids:
+  - 8862
+  parent: dhaka-2024
+  sources:
+  - url: https://bapsoj.org/icpc-preli-online-2024-c4asujje.pdf
+    roles:
+    - problemset
+    contains:
+    - statement
+    as_of: '20241118180231'
+    note: 'cover: hosted by Daffodil International University, 09 November 2024'
+  - url: https://bapsoj.org/icpc-preli-2024-mock-asjdkl212a.pdf
+    roles:
+    - problemset
+    contains:
+    - statement
+    as_of: '20241108105903'
+    note: the mock contest (practice problems)
+  problems:
+    set: dhaka-preliminary-2024
+  provenance:
+  - CMS 8862 ("The 2024 ICPC Asia Dhaka Regional Site Online Preliminary Round", dated 2024-10-02 there);
+    date 2024-11-09 from the cover of the problem set (the contest's document wins)
+  - by the ruling that a round of a contest is a contest of its own and enters the catalogue when we hold
+    something of it (2026-11-24); filed from the parked finds of the Wayback sweep (2026-12-10)

@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/drop_administrative_sites_2026_12_12.py.
+# Maintained in-repo; last bulk edit: tools/merge_sweep_fragments_2026_12_10.py.
 series:
   id: nena-north
   name: Northern Preliminary Contest
@@ -41,11 +41,34 @@ contests:
     - standings
     scope: 'Preliminary Site: McGill University'
     as_of: '20090103065030'
+  - url: http://acm.cs.mcgill.ca/prelim/
+    roles:
+    - web
+    - problemset
+    as_of: '20060806043242'
+    contains:
+    - statement
+    - data
+    - solutions
+    held_in: icpc-problem-archive/nena-north-2005
+    note: 'McGill''s page ''IPCP 2005: Northern Preliminary for Northeast North-America'' (Concordia won):
+      questions.pdf and the ''Judge Data and solutions'' folder test_data/ (judges'' input and output,
+      solutions, generators, checker); the same files are also at http://acm.cs.mcgill.ca/prelim2005/'
+  - url: https://www.cs.rit.edu/~icpc/questions/2005/McGill_2005.pdf
+    roles:
+    - problemset
+    url_state: live
+    url_checked: '2026-12-06'
+    contains:
+    - statement
+    note: in the regional's question archive; the same bytes as McGill's questions.pdf
   provenance:
   - 'date, host and results from the regional''s standings page on icpc.baylor.edu, section ''Preliminary
     Site: McGill University'': 8 teams, ranked with problems solved and time'
   - entered 2026-12-02 (ruling on the preliminaries of the Northeast North America regional before 2008;
     reports/nena-preliminaries-2026-12-02.md)
+  problems:
+    set: nena-north-2005
 - id: nena-north-2006
   season: 2007
   name: 2006 Northeast North America Northern Preliminary
@@ -61,11 +84,21 @@ contests:
     - standings
     scope: 'Preliminary Site: Northern Preliminary (McGill)'
     as_of: '20071011185717'
+  - url: https://www.cs.rit.edu/~icpc/questions/2006/McGill_2006.pdf
+    roles:
+    - problemset
+    url_state: live
+    url_checked: '2026-12-06'
+    contains:
+    - statement
+    note: in the regional's question archive
   provenance:
   - 'date, host and results from the regional''s standings page on icpc.baylor.edu, section ''Preliminary
     Site: Northern Preliminary (McGill)'': 14 teams, ranked with problems solved and time'
   - entered 2026-12-02 (ruling on the preliminaries of the Northeast North America regional before 2008;
     reports/nena-preliminaries-2026-12-02.md)
+  problems:
+    set: nena-north-2006
 - id: nena-north-2007
   season: 2008
   name: 2007 Northeast North America Northern Preliminary

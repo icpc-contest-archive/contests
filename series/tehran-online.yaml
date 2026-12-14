@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_published_documents_2026_12_08.py.
+# Maintained in-repo; last bulk edit: tools/merge_sweep_fragments_2026_12_10.py.
 series:
   id: tehran-online
   name: Iran Internet Programming Contest
@@ -6,6 +6,26 @@ series:
   region: Asia West
   naming: season-start
 contests:
+- id: tehran-online-2004
+  season: 2005
+  name: The 2nd Iran Internet Programming Contest (2004)
+  date: '2004-10-28'
+  cms_ids: []
+  parent: tehran-2004
+  sources:
+  - url: https://icpc.ir/2004/inipc/problems.zip
+    roles:
+    - problemset
+    contains:
+    - statement
+    note: statement files dated 2004-10-27; the same file is at https://icpc.ir/2005/iipc/problems.zip
+  problems:
+    set: tehran-online-2004
+  provenance:
+  - tehran-2004 lists the CMS site "Asia - Iran Preliminaries (Online Contest)" on 2004-10-28
+  - by the ruling that a round of a contest is a contest of its own and enters the catalogue when we hold
+    something of it (2026-11-24); filed from the parked finds of the Wayback sweep (2026-12-10)
+  next: tehran-online-2013
 - id: tehran-online-2013
   season: 2014
   name: Asia  2013 Tehran - Internet Programming Contest
@@ -128,10 +148,36 @@ contests:
     - standings
     archived:
     - tehran-online/tehran-online-2018/standings/api-20261124/standings.html
+  - url: https://icpc.ir/2018/iipc/P97.pdf
+    roles:
+    - problemset
+    contains:
+    - statement
+    url_state: live
+    url_checked: '2026-12-06'
+    note: the organisers' problem set (Persian); fetched 2026-12-06 into icpc-problem-archive/tehran-online-2018
+  - url: https://icpc.ir/2018/iipc/TD97.zip
+    roles:
+    - problemset
+    contains:
+    - data
+    held_in: icpc-problem-archive/tehran-online-2018
+    url_state: live
+    url_checked: '2026-12-06'
+    note: the organisers' test data, folders by problem letter
+  - url: http://icpc.sharif.edu/2018/iipc/P97-practice.pdf
+    roles:
+    - problemset
+    contains:
+    - statement
+    as_of: '20181220231450'
+    note: the practice round (trial round) statement, the day before the contest
   provenance:
   - name, date and the contest it advances to from the ICPC CMS record 3528; 880 teams in its ICPC standings
   - 'in the triage registry as a preliminary until 2026-11-24 (rulings: a round is a contest, and it enters
     the catalogue when we hold something of it)'
+  problems:
+    set: tehran-online-2018
 - id: tehran-online-2019
   season: 2020
   name: Asia Tehran - Internet Online Programming Contest
@@ -146,10 +192,36 @@ contests:
     - standings
     archived:
     - tehran-online/tehran-online-2019/standings/api-20261124/standings.html
+  - url: https://icpc.ir/2019/iipc/P98.pdf
+    roles:
+    - problemset
+    contains:
+    - statement
+    url_state: live
+    url_checked: '2026-12-06'
+    note: the organisers' problem set (Persian); fetched 2026-12-06 into icpc-problem-archive/tehran-online-2019
+  - url: https://icpc.ir/2019/iipc/TD98.zip
+    roles:
+    - problemset
+    contains:
+    - data
+    held_in: icpc-problem-archive/tehran-online-2019
+    url_state: live
+    url_checked: '2026-12-06'
+    note: the organisers' test data, folders by problem letter
+  - url: http://icpc.sharif.edu/2019/iipc/P98-practice.pdf
+    roles:
+    - problemset
+    contains:
+    - statement
+    as_of: '20200111015138'
+    note: the practice round (trial round) statement, the day before the contest
   provenance:
   - name, date and the contest it advances to from the ICPC CMS record 4089; 735 teams in its ICPC standings
   - 'in the triage registry as a preliminary until 2026-11-24 (rulings: a round is a contest, and it enters
     the catalogue when we hold something of it)'
+  problems:
+    set: tehran-online-2019
 - id: tehran-online-2020
   season: 2021
   name: Asia Tehran - Online Regional Contest
