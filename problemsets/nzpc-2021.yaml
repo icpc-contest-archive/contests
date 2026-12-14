@@ -11,45 +11,132 @@ contests:
   letters:
     A: p-70be4bfa
     B: p-6c7c9107
-    C: p-20a32f34
-    D: p-19423ff5
+    C: p-fa860c28
+    D: p-11443da8
     E: p-e6995502
-    F: p-9e643c2f
-    G: p-cb47078b
-    H: p-3ef3f2f5
-    I: p-43c0a45f
-    J: p-f32824b5
+    F: p-eed617a4
+    G: p-40bc7675
+    H: p-a88b154f
+    I: p-834b6e84
+    J: p-87d1c7ca
     K: p-e0ca8eca
-    M: p-5c72815b
-    N: p-f90515b9
+    M: p-09cd6105
+    N: p-bba96eec
     O: p-dc87b2de
 problems:
 - id: p-70be4bfa
   name: SECURITY CHECK
 - id: p-6c7c9107
   name: HAVE YOU HAD YOUR BIRTHDAY YET?
-- id: p-20a32f34
+- id: p-fa860c28
+  aliases:
+  - p-20a32f34
   name: SEQUENCES
-- id: p-19423ff5
+  judges:
+  - judge: baekjoon
+    url: https://www.acmicpc.net/problem/5101
+    id: '5101'
+    as_of: '20201124184800'
+  reused_from:
+    set: nzpc-2010
+  other_names:
+  - Sequences
+- id: p-11443da8
+  aliases:
+  - p-19423ff5
   name: CAR PARK
+  judges:
+  - judge: baekjoon
+    url: https://www.acmicpc.net/problem/5075
+    id: '5075'
+    as_of: '20201026182941'
+  reused_from:
+    set: nzpc-2012
+  other_names:
+  - Car Park
 - id: p-e6995502
   name: WORD EXTRACTION
-- id: p-9e643c2f
+- id: p-eed617a4
+  aliases:
+  - p-9e643c2f
   name: POSTMAN JOE
-- id: p-cb47078b
+  judges:
+  - judge: baekjoon
+    url: https://www.acmicpc.net/problem/5105
+    id: '5105'
+    as_of: '20201124184800'
+  reused_from:
+    set: nzpc-2010
+  other_names:
+  - Postman Joe
+- id: p-40bc7675
+  aliases:
+  - p-cb47078b
   name: HOSTEL NIGHTS
-- id: p-3ef3f2f5
+  judges:
+  - judge: baekjoon
+    url: https://www.acmicpc.net/problem/5091
+    id: '5091'
+    as_of: '20201028152744'
+  reused_from:
+    set: nzpc-2011
+  other_names:
+  - Hostel Nights
+- id: p-a88b154f
+  aliases:
+  - p-3ef3f2f5
   name: SET GAME
-- id: p-43c0a45f
+  reused_from:
+    set: nzpc-2013
+- id: p-834b6e84
+  aliases:
+  - p-43c0a45f
   name: FAMILY TREES
-- id: p-f32824b5
+  judges:
+  - judge: baekjoon
+    url: https://www.acmicpc.net/problem/9222
+    id: '9222'
+    as_of: '20190823233355'
+  reused_from:
+    set: nzpc-2004
+  other_names:
+  - Family Trees
+- id: p-87d1c7ca
+  aliases:
+  - p-f32824b5
   name: CHEMISTRY 101
+  judges:
+  - judge: baekjoon
+    url: https://www.acmicpc.net/problem/2006
+    id: '2006'
+    as_of: '20190819223511'
+  reused_from:
+    set: nzpc-2006
+  other_names:
+  - Chemistry 101
 - id: p-e0ca8eca
   name: YET ANOTHER AMAZING MAZE PROBLEM
-- id: p-5c72815b
+- id: p-09cd6105
+  aliases:
+  - p-5c72815b
   name: I'M A FRAYED KNOT
-- id: p-f90515b9
+  judges:
+  - judge: baekjoon
+    url: https://www.acmicpc.net/problem/2384
+    id: '2384'
+    as_of: '20190719095629'
+  reused_from:
+    set: nzpc-2005
+  other_names:
+  - I’m a Frayed Knot
+- id: p-bba96eec
+  aliases:
+  - p-f90515b9
   name: ADVENTURE GAME
+  reused_from:
+    set: nzpc-2005
+  other_names:
+  - Adventure Game
 - id: p-dc87b2de
   name: LIST CALCULATOR
 provenance:
@@ -57,3 +144,5 @@ provenance:
 - problem names read from the published statement https://www.cs.auckland.ac.nz/~mjd/prog_contest/problems/NZPC2021.pdf
   (capture archive/nzpc/nzpc-2021/problemset/20230201-wayback-b3a9f012/NZPC2021.pdf; tools/apply_statement_titles.py,
   2026-11-13)
+- problems taken from earlier contests and from UVa found by comparing the statements' text (ruling of
+  2026-12-14; tools/apply_reuse_2026_12_14.py)

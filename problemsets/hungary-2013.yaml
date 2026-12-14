@@ -1,6 +1,6 @@
 # Problem set (DEFINITIONS.md, Problems): holdings, member contests with letter maps, problems.
 id: hungary-2013
-repo: icpc-problem-archive/hungary-2013
+repo: icpc-problem-archive/statement-only
 count: 10
 letters: unknown
 statement: full
@@ -12,16 +12,72 @@ contests:
 problems:
 - id: p-3da31fb3
   name: Eat or not to Eat?
+  judges:
+  - judge: uva
+    url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=1214
+    id: '10273'
+    statement_url: https://onlinejudge.org/external/102/p10273.pdf
+  reused_from:
+    judge: uva
+    id: '10273'
 - id: p-369413f5
   name: Truckin’
+  judges:
+  - judge: uva
+    url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=1570
+    id: '10629'
+    statement_url: https://onlinejudge.org/external/106/p10629.pdf
+  reused_from:
+    judge: uva
+    id: '10629'
 - id: p-84dccee7
   name: Organizing the Organization
 - id: p-9632ae52
   name: Collector's Problem
-- id: p-a8ca3b87
+  judges:
+  - judge: uva
+    url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=1720
+    id: '10779'
+    statement_url: https://onlinejudge.org/external/107/p10779.pdf
+  reused_from:
+    judge: uva
+    id: '10779'
+- id: p-c41da379
+  uuid: 6eddf8ca-fb3c-4120-b4f2-f62c82db80cf
+  aliases:
+  - p-a8ca3b87
   name: Shopaholic
+  short_name: shopaholic
+  judges:
+  - judge: uva
+    url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=2354
+    id: '11369'
+    statement_url: https://onlinejudge.org/external/113/p11369.pdf
+  - judge: kattis
+    url: https://open.kattis.com/problems/shopaholic
+    id: shopaholic
+  - judge: baekjoon
+    url: https://www.acmicpc.net/problem/5059
+    id: '5059'
+    as_of: '20190821233542'
+  - judge: beecrowd
+    url: https://judge.beecrowd.com/en/problems/view/3195
+    id: '3195'
+  - judge: pintia
+    url: https://pintia.cn/problem-sets/91827364500/exam/problems/type/7?problemSetProblemId=91827366381
+    id: '2883'
+  reused_from:
+    set: nordic-2007
 - id: p-17155ae0
   name: Dying Tree
+  judges:
+  - judge: uva
+    url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=2469
+    id: '11474'
+    statement_url: https://onlinejudge.org/external/114/p11474.pdf
+  reused_from:
+    judge: uva
+    id: '11474'
 - id: p-740935bc
   name: Grid Game
   judges:
@@ -29,12 +85,38 @@ problems:
     url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=2548
     id: '11553'
     statement_url: https://onlinejudge.org/external/115/p11553.pdf
-- id: p-9cf7986e
+  reused_from:
+    judge: uva
+    id: '11553'
+- id: p-7ecc1e13
+  aliases:
+  - p-9cf7986e
   name: Alien DNA
+  judges:
+  - judge: uva
+    url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=2630
+    id: '11583'
+    statement_url: https://onlinejudge.org/external/115/p11583.pdf
+  reused_from:
+    set: alberta-2008
 - id: p-8fc0abbc
   name: Game of Blocks
-- id: p-e4be40ba
+- id: p-cea9ec50
+  aliases:
+  - p-e4be40ba
   name: How Many bases?
+  judges:
+  - judge: uva
+    url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=3368
+    id: '12216'
+    statement_url: https://onlinejudge.org/external/122/p12216.pdf
+  - judge: livearchive
+    url: https://icpcarchive.ecs.baylor.edu/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=2503
+    id: '4502'
+    as_of: '20150309155410'
+    statement_url: https://icpcarchive.ecs.baylor.edu/external/45/4502.pdf
+  reused_from:
+    set: dhaka-2009
 provenance:
 - ICPC Problem Archive progress sheet (2026-11-01)
 - problem names read from our copy of https://people.inf.elte.hu/bzsr/acm/acm2013.pdf (tools/names_apply.py,
@@ -43,3 +125,10 @@ provenance:
 - uva links of titles found in several sets, decided by comparing the UVa statement with the held statements
   (tools/apply_uva_links_text_2026_12_12.py)
 - repo and holdings read off icpc-problem-archive/hungary-2013/status.yaml (repo scan 2026-12-08)
+- 'the contest had no problem set of its own: its statements are other contests'' and UVa''s problems,
+  many with their labels and setters (ruling of 2026-12-14)'
+- problems taken from earlier contests and from UVa found by comparing the statements' text (ruling of
+  2026-12-14; tools/apply_reuse_2026_12_14.py)
+- 'held in statement-only again: the statement is back in statement-only (2026-12-14); a compilation of
+  reused problems has no repo of its own; the third-party solutions stay with the original problems'
+reused: true

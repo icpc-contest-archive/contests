@@ -299,7 +299,9 @@ class Coverage:
         web = L["website"]
         w = self.where(c)
         return {"results": [] if res == "scoreboard" else ["any result"] if res == NOTHING else ["a scoreboard"],
-                "problems": [PROBLEM_WANT[L["problems"]["held"]]] if L["problems"]["held"] in PROBLEM_WANT else [],
+                # a set of reused problems only (ruling of 2026-12-14) wants nothing: its problems are other contests'
+                "problems": [] if (self.sets.get(set_id_of(c) or "") or {}).get("reused") else
+                [PROBLEM_WANT[L["problems"]["held"]]] if L["problems"]["held"] in PROBLEM_WANT else [],
                 "website": [] if web["held"] == "website" else ([] if web["held"] == "report" else ["a report"]) if web.get("no_site")
                 else ["a copy of the website"] if r["website"] == "no copy" else ["the website's address"],
                 "data": ([] if c.get("name") else ["the official name"]) + ([] if r["meta"]["date"] == "have" else ["the day"])

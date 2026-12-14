@@ -23,7 +23,7 @@ contests:
     M: p-62588eae
     N: p-ce2ee652
     O: p-cbe9d267
-    P: p-427fb1fc
+    P: p-4d16de44
 problems:
 - id: p-0fe8e192
   name: Password
@@ -109,13 +109,35 @@ problems:
     url: https://www.acmicpc.net/problem/11305
     id: '11305'
     as_of: '20210119084153'
-- id: p-427fb1fc
+- id: p-4d16de44
+  aliases:
+  - p-427fb1fc
+  - p-657a47ec
   name: Mobile
   judges:
+  - judge: baekjoon
+    url: https://www.acmicpc.net/problem/4034
+    id: '4034'
+    as_of: '20201125082044'
+  - judge: codeforces
+    url: https://codeforces.com/gym/100190/problem/H
+    id: 100190/H
+  - judge: livearchive
+    url: https://icpcarchive.ecs.baylor.edu/index.php?option=com_onlinejudge&Itemid=8&category=532&page=show_problem&problem=3798
+    id: '5787'
+    as_of: '20150309140841'
+    statement_url: https://icpcarchive.ecs.baylor.edu/external/57/5787.pdf
+  - judge: eolymp
+    url: https://basecamp.eolymp.com/en/problems/2682
+    id: '2682'
   - judge: baekjoon
     url: https://www.acmicpc.net/problem/11306
     id: '11306'
     as_of: '20210119084153'
+  reused_from:
+    set: ecna-2011
+  other_names:
+  - MOBILE
 - id: p-b50aeb9e
   name: Tallest
 - id: p-d31a4677
@@ -126,3 +148,5 @@ provenance:
 - problem names read from our copy of https://www.cs.auckland.ac.nz/~mjd/prog_contest/problems/NZPC2015.pdf
   (tools/names_apply.py, 2026-11-15)
 - the set's statement is held as icpc-problem-archive/statement-only/nzpc-2015 (repo scan 2026-12-08)
+- problems taken from earlier contests and from UVa found by comparing the statements' text (ruling of
+  2026-12-14; tools/apply_reuse_2026_12_14.py)

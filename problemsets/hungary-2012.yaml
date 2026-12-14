@@ -1,6 +1,6 @@
 # Problem set (DEFINITIONS.md, Problems): holdings, member contests with letter maps, problems.
 id: hungary-2012
-repo: icpc-problem-archive/hungary-2012
+repo: icpc-problem-archive/statement-only
 complete: false
 statement: full
 data: none
@@ -13,6 +13,14 @@ contests:
 problems:
 - id: p-5c7eb887
   name: What's Cryptanalysis?
+  judges:
+  - judge: uva
+    url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=949
+    id: '10008'
+    statement_url: https://onlinejudge.org/external/100/p10008.pdf
+  reused_from:
+    judge: uva
+    id: '10008'
 - id: p-bbfa6aa1
   name: Last Digit
   judges:
@@ -27,14 +35,41 @@ problems:
     url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=1133
     id: '10192'
     statement_url: https://onlinejudge.org/external/101/p10192.pdf
+  reused_from:
+    judge: uva
+    id: '10192'
 - id: p-b0db2b55
   name: Dora Trip
+  judges:
+  - judge: uva
+    url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=1759
+    id: '10818'
+    statement_url: https://onlinejudge.org/external/108/p10818.pdf
+  reused_from:
+    judge: uva
+    id: '10818'
 - id: p-76c637f2
   name: Wedding Shopping
+  judges:
+  - judge: uva
+    url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=2445
+    id: '11450'
+    statement_url: https://onlinejudge.org/external/114/p11450.pdf
+  reused_from:
+    judge: uva
+    id: '11450'
 - id: p-fef6f2bc
   name: Prime Independence
 - id: p-e81a26b9
   name: 'Points in Figures: Rectangles and Circles'
+  judges:
+  - judge: uva
+    url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=418
+    id: '477'
+    statement_url: https://onlinejudge.org/external/4/p477.pdf
+  reused_from:
+    judge: uva
+    id: '477'
 provenance:
 - problem names read from our copy of https://people.inf.elte.hu/bzsr/acm/acm2012.pdf (tools/names_apply.py,
   2026-11-16)
@@ -42,3 +77,10 @@ provenance:
 - uva links of titles found in several sets, decided by comparing the UVa statement with the held statements
   (tools/apply_uva_links_text_2026_12_12.py)
 - repo and holdings read off icpc-problem-archive/hungary-2012/status.yaml (repo scan 2026-12-08)
+- 'the contest had no problem set of its own: its statements are other contests'' and UVa''s problems,
+  many with their labels and setters (ruling of 2026-12-14)'
+- problems taken from earlier contests and from UVa found by comparing the statements' text (ruling of
+  2026-12-14; tools/apply_reuse_2026_12_14.py)
+- 'held in statement-only again: the statement is back in statement-only (2026-12-14); a compilation of
+  reused problems has no repo of its own; the third-party solutions stay with the original problems'
+reused: true

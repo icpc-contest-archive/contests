@@ -654,6 +654,16 @@ differ, two judges must agree. `tools/unify_shared_problems.py` does this (rulin
 problems the first time) and lists what it left alone in `data/shared-problems-2026-11-26.json`;
 `validate.py` refuses rows of one id that disagree.
 
+**Reused problems** (ruling of 2026-12-14). A contest that took a problem from an earlier contest uses that problem:
+its row has the earlier problem's id (the old id becomes an alias) and `reused_from: {set: <earlier set>}`. A problem
+whose earliest known appearance is an online judge keeps its own id and gets `reused_from: {judge, id}`. This is not a
+shared problem: shared problems are sat by several contests of one season (often on one day); a reused one comes back
+years later. A set whose contest had no problems of its own (Hungary's national contests of 2009 to 2016 are
+compilations of other contests' and UVa's problems, often with their original labels and setters) has `reused: true`;
+its rows carry `reused_from` where the origin was found. Reused problems are not new problems: they do not add to what
+the archive wants. The first list came from comparing statement texts (tools/apply_reuse_2026_12_14.py;
+_hunt/reuse-2026-12-14).
+
 **Judge links and sources.** A problem's link to an online judge is a `problem` source of its
 contests when we hold a copy of the page or of the statement file behind it (ruling of 2026-11-23,
 `tools/problem_sources_from_judge_copies.py`). A problem we hold no statement of, and that has no

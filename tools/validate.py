@@ -375,6 +375,15 @@ def main() -> int:
             if missing:
                 err(f"problemsets/{s_}.yaml {i}: other_names lacks {sorted(missing)}, the title in another set")
 
+    # a reused problem (ruling of 2026-12-14): `reused_from: {set}` names a set that has a row of the same id
+    for sid_, doc in sets.items():
+        for p in doc.get("problems") or []:
+            rf = p.get("reused_from") or {}
+            if rf.get("set") and not any(s_ == rf["set"] for s_, _r in pid_rows.get(p["id"], [])):
+                err(f"problemsets/{sid_}.yaml {p['id']}: reused_from {rf['set']}, which has no problem of this id")
+            if rf.get("set") == sid_:
+                err(f"problemsets/{sid_}.yaml {p['id']}: reused_from names its own set")
+
     # ---- locations: locations.yaml tree + contest sites (DEFINITIONS.md, Locations) ----
     loc_path = ROOT / "locations.yaml"
     nodes: dict[str, dict] = {}

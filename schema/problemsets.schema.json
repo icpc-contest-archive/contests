@@ -138,6 +138,20 @@
       "type": "string"
      },
      "description": "other titles the problem goes by: a judge's short title where `name` is the statement's, or the statement's title where `name` is the archive package's"
+    },
+    "reused_from": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "set": {"$ref": "#/$defs/setId"},
+      "judge": {"type": "string"},
+      "id": {"type": "string"}
+     },
+     "oneOf": [
+      {"required": ["set"], "not": {"anyOf": [{"required": ["judge"]}, {"required": ["id"]}]}},
+      {"required": ["judge", "id"], "not": {"required": ["set"]}}
+     ],
+     "description": "the problem was taken from an earlier contest's set (the row then has that problem's id) or, when no earlier contest of it is known, from an online judge (ruling of 2026-12-14)"
     }
    }
   }
@@ -172,6 +186,10 @@
   "complete": {
    "type": "boolean",
    "description": "false = `problems` is known to miss some (then count says how many there are, if known)"
+  },
+  "reused": {
+   "type": "boolean",
+   "description": "true = the contest had no problem set of its own: its problems were taken from earlier contests and online judges; rows carry reused_from where the origin is found (ruling of 2026-12-14)"
   },
   "letters": {
    "enum": [

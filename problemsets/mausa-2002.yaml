@@ -18,7 +18,7 @@ contests:
     F: p-e1b9da95
     G: p-b4fbde16
     H: p-9dd44095
-    P: p-d1e89ca2
+    P: p-46815658
 problems:
 - id: p-41b194df
   name: A Simple Question of Chemistry
@@ -107,16 +107,30 @@ problems:
     id: '2647'
     as_of: '20150309161400'
     statement_url: https://icpcarchive.ecs.baylor.edu/external/26/2647.pdf
-- id: p-d1e89ca2
+- id: p-46815658
+  aliases:
+  - p-d1e89ca2
   name: Financial Management
   judges:
+  - judge: livearchive
+    url: https://icpcarchive.ecs.baylor.edu/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=363
+    id: '2362'
+    as_of: '20150309160149'
+    statement_url: https://icpcarchive.ecs.baylor.edu/external/23/2362.pdf
+  - judge: pintia
+    url: https://pintia.cn/problem-sets/91827364500/exam/problems/type/7?problemSetProblemId=91827364547
+    id: '1048'
   - judge: baekjoon
     url: https://www.acmicpc.net/problem/4774
     id: '4774'
     as_of: '20190718063709'
+  reused_from:
+    set: mausa-2001
 provenance:
 - ICPC Problem Archive progress sheet (2026-11-01)
 - online-judge pages (2026-11-02, tools/mine_judge_links.py)
 - problems A, B, G added from the organisers' problem set held in the problem repo (status.yaml), each
   also filed under this contest by the Live Archive (Live Archive dump, ruling Q4 2026-12-08)
 - repo and holdings read off icpc-problem-archive/mausa-2002/status.yaml (repo scan 2026-12-08)
+- problems taken from earlier contests and from UVa found by comparing the statements' text (ruling of
+  2026-12-14; tools/apply_reuse_2026_12_14.py)
