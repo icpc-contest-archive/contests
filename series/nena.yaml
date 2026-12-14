@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/drop_runs9_12_copies_2026_12_14.py.
+# Maintained in-repo; last bulk edit: tools/apply_published_documents_2026_12_08.py.
 series:
   id: nena
   name: ICPC North America Northeast Regional Contest
@@ -1090,6 +1090,13 @@ contests:
     - statement
     url_state: live
     url_checked: '2026-11-23'
+  - url: http://cs.wsc.ma.edu/~larry/acm/ICPC_NE_NA_Final_2004_Questions.pdf
+    roles:
+    - problemset
+    contains:
+    - statement
+    note: the problem set as published on the regional's site at Westfield State College (PDF made 2004-11-15;
+      the cited RIT copy is a later print); not read yet
   problems:
     set: nena-2004
 - id: nena-2005
@@ -1847,6 +1854,16 @@ contests:
     as_of: '20221005130758'
     url_state: unknown
     url_checked: '2026-11-13'
+  - url: https://www.cs.rit.edu/~icpc/questions/nena-data21.zip
+    roles:
+    - problemset
+    contains:
+    - data
+    - solutions
+    held_in: icpc-problem-archive/nena-2021
+    note: 'the organisers'' data archive of NENA 2021 on the region''s problems archive (cs.rit.edu/~icpc/questions/):
+      test data (sample/secret, with .desc test descriptions), judges'' solutions, short per-problem solution
+      notes and a slide deck for Dorm Room Divide; no statements (fetched 2026-12-06)'
   - url: https://qoj.ac/download.php?type=statement&id=2905
     roles:
     - problem
@@ -2171,6 +2188,34 @@ contests:
     - names
     url_state: live
     url_checked: '2026-11-23'
+  - url: https://github.com/icpc/na-ecna-archive/tree/main/2025-2026
+    roles:
+    - problemset
+    contains:
+    - statement
+    - package
+    held_in: icpc-problem-archive/east-na-ecna-2025
+    note: 'the organisers'' public archive repository of the East Central NA region (icpc/na-ecna-archive),
+      folder 2025-2026: one package zip per problem, the problem set; the repo''s packages match it (repo
+      README)'
+  - url: https://github.com/icpc/na-ecna-archive/blob/main/2025-2026/problemset25_26.pdf
+    roles:
+    - problemset
+    contains:
+    - statement
+    note: the problem set in the organisers' archive repository; not read yet
+  - url: https://east.na.icpc.global/problems/2025/ed-problems/East2025Solutions.zip
+    roles:
+    - problemset
+    contains:
+    - statement
+    - data
+    - solutions
+    held_in: icpc-problem-archive/east-na-ecna-2025
+    note: 'the organisers'' archive of the 2025 East Division set (shared by ECNA, NENA and the East division):
+      ProblemSet.pdf, the per-problem PDFs, sample and secret test data and the judges'' solutions of
+      A-L (listed 2026-12-14, 777 entries); the repo keeps the files that differ from the icpc/na-east-central
+      packages'
   - url: https://open.kattis.com/problems/alittleleftoverpizza
     roles:
     - problem
@@ -2280,6 +2325,102 @@ contests:
     - statement
     url_state: live
     url_checked: '2026-11-23'
+  - url: https://github.com/icpc/na-ecna-archive/blob/main/2025-2026/alittleleftoverpizza.zip
+    roles:
+    - problem
+    problem: A
+    contains:
+    - package
+    held_in: icpc-problem-archive/east-na-ecna-2025
+    note: the organisers' package of problem A (alittleleftoverpizza) in the region's archive repository
+  - url: https://github.com/icpc/na-ecna-archive/blob/main/2025-2026/andor.zip
+    roles:
+    - problem
+    problem: B
+    contains:
+    - package
+    held_in: icpc-problem-archive/east-na-ecna-2025
+    note: the organisers' package of problem B (andor) in the region's archive repository
+  - url: https://github.com/icpc/na-ecna-archive/blob/main/2025-2026/arod.zip
+    roles:
+    - problem
+    problem: C
+    contains:
+    - package
+    held_in: icpc-problem-archive/east-na-ecna-2025
+    note: the organisers' package of problem C (arod) in the region's archive repository
+  - url: https://github.com/icpc/na-ecna-archive/blob/main/2025-2026/butiwanttowin-original.zip
+    roles:
+    - problem
+    problem: D
+    contains:
+    - package
+    held_in: icpc-problem-archive/east-na-ecna-2025
+    note: the organisers' package of problem D (butiwanttowin-original) in the region's archive repository
+  - url: https://github.com/icpc/na-ecna-archive/blob/main/2025-2026/chesssolitaire.zip
+    roles:
+    - problem
+    problem: E
+    contains:
+    - package
+    held_in: icpc-problem-archive/east-na-ecna-2025
+    note: the organisers' package of problem E (chesssolitaire) in the region's archive repository
+  - url: https://github.com/icpc/na-ecna-archive/blob/main/2025-2026/fractionalsequence.zip
+    roles:
+    - problem
+    problem: F
+    contains:
+    - package
+    held_in: icpc-problem-archive/east-na-ecna-2025
+    note: the organisers' package of problem F (fractionalsequence) in the region's archive repository
+  - url: https://github.com/icpc/na-ecna-archive/blob/main/2025-2026/howmanyballs.zip
+    roles:
+    - problem
+    problem: G
+    contains:
+    - package
+    held_in: icpc-problem-archive/east-na-ecna-2025
+    note: the organisers' package of problem G (howmanyballs) in the region's archive repository
+  - url: https://github.com/icpc/na-ecna-archive/blob/main/2025-2026/moveitslowpoke.zip
+    roles:
+    - problem
+    problem: H
+    contains:
+    - package
+    held_in: icpc-problem-archive/east-na-ecna-2025
+    note: the organisers' package of problem H (moveitslowpoke) in the region's archive repository
+  - url: https://github.com/icpc/na-ecna-archive/blob/main/2025-2026/numberpyramid.zip
+    roles:
+    - problem
+    problem: I
+    contains:
+    - package
+    held_in: icpc-problem-archive/east-na-ecna-2025
+    note: the organisers' package of problem I (numberpyramid) in the region's archive repository
+  - url: https://github.com/icpc/na-ecna-archive/blob/main/2025-2026/polyominotiling.zip
+    roles:
+    - problem
+    problem: J
+    contains:
+    - package
+    held_in: icpc-problem-archive/east-na-ecna-2025
+    note: the organisers' package of problem J (polyominotiling) in the region's archive repository
+  - url: https://github.com/icpc/na-ecna-archive/blob/main/2025-2026/triptych.zip
+    roles:
+    - problem
+    problem: K
+    contains:
+    - package
+    held_in: icpc-problem-archive/east-na-ecna-2025
+    note: the organisers' package of problem K (triptych) in the region's archive repository
+  - url: https://github.com/icpc/na-ecna-archive/blob/main/2025-2026/valleygulls.zip
+    roles:
+    - problem
+    problem: L
+    contains:
+    - package
+    held_in: icpc-problem-archive/east-na-ecna-2025
+    note: the organisers' package of problem L (valleygulls) in the region's archive repository
   problems:
     set: east-na-ecna-2025
 - id: nena-2026

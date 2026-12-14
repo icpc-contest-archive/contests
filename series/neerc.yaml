@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/drop_administrative_sites_2026_12_12.py.
+# Maintained in-repo; last bulk edit: tools/drop_statement_held_in_2026_12_14.py.
 series:
   id: neerc
   name: Northeastern Europe Regional Contest
@@ -19,6 +19,11 @@ contests:
   - url: https://neerc.ifmo.ru/archive/1996/
     roles:
     - web
+  - url: https://neerc.ifmo.ru/archive/1996.html
+    roles:
+    - web
+    note: 'the organisers'' archive page of the 1996-1997 NERC season (neerc.ifmo.ru, the NEERC/NERC jury''s
+      site): it links this contest''s standings and materials; not read yet'
   - url: https://nerc.itmo.ru/archive/1996/standings.html
     roles:
     - scoreboard
@@ -64,6 +69,27 @@ contests:
     as_of: '20211018181139'
     url_state: dead
     url_checked: '2026-11-23'
+  - url: https://neerc.ifmo.ru/archive/1996/tests.zip
+    roles:
+    - problemset
+    contains:
+    - data
+    held_in: icpc-problem-archive/neerc-1996
+    note: the published tests ('Sample tests', TST_/ANS_ files; the only tests published)
+  - url: https://neerc.ifmo.ru/archive/1996/solution.zip
+    roles:
+    - problemset
+    contains:
+    - solutions
+    held_in: icpc-problem-archive/neerc-1996
+    note: the jury's solutions (A.PAS-G.PAS)
+  - url: https://neerc.ifmo.ru/archive/1996/turing.zip
+    roles:
+    - problem
+    problem: C
+    held_in: icpc-problem-archive/neerc-1996
+    note: the jury's Turing machine emulator (TURING.PAS) used to run contestants' programs for problem
+      C, Turing calculator
   problems:
     set: neerc-1996
 - id: neerc-1997
@@ -76,6 +102,11 @@ contests:
   - url: https://neerc.ifmo.ru/archive/1997/
     roles:
     - web
+  - url: https://neerc.ifmo.ru/archive/1997.html
+    roles:
+    - web
+    note: 'the organisers'' archive page of the 1997-1998 NERC season (neerc.ifmo.ru, the NEERC/NERC jury''s
+      site): it links this contest''s standings and materials; not read yet'
   - url: https://nerc.itmo.ru/archive/1997/standings.html
     roles:
     - scoreboard
@@ -111,6 +142,13 @@ contests:
     as_of: '20211016115039'
     url_state: dead
     url_checked: '2026-11-23'
+  - url: https://neerc.ifmo.ru/archive/1997/tests.zip
+    roles:
+    - problemset
+    contains:
+    - data
+    held_in: icpc-problem-archive/neerc-1997
+    note: the published tests ('Sample tests'; the only tests published)
   problems:
     set: neerc-1997
   provenance:
@@ -128,6 +166,11 @@ contests:
   - url: http://www.ifmo.ru/neerc/
     roles:
     - web
+  - url: https://neerc.ifmo.ru/archive/1998.html
+    roles:
+    - web
+    note: 'the organisers'' archive page of the 1998-1999 NERC season (neerc.ifmo.ru, the NEERC/NERC jury''s
+      site): it links this contest''s standings and materials; not read yet'
   - url: https://nerc.itmo.ru/archive/1998/standings.html
     roles:
     - scoreboard
@@ -211,6 +254,21 @@ contests:
     as_of: '20201024092655'
     url_state: live
     url_checked: '2026-11-23'
+  - url: https://neerc.ifmo.ru/archive/1998/tests.zip
+    roles:
+    - problemset
+    contains:
+    - data
+    held_in: icpc-problem-archive/neerc-1998
+    note: the published tests ('Sample tests', with checkers and test scripts; they look like the judges'
+      full tests)
+  - url: https://neerc.ifmo.ru/archive/1998/solution.zip
+    roles:
+    - problemset
+    contains:
+    - solutions
+    held_in: icpc-problem-archive/neerc-1998
+    note: the jury's solutions ('Sample solutions')
   - url: http://icpc.baylor.edu/past/icpc99/Regionals/NEERC98/a.pdf
     roles:
     - problem
@@ -339,6 +397,11 @@ contests:
   parent: wf-2000
   next: neerc-2000
   sources:
+  - url: https://neerc.ifmo.ru/archive/1999.html
+    roles:
+    - web
+    note: 'the organisers'' archive page of the 1999-2000 NERC season (neerc.ifmo.ru, the NEERC/NERC jury''s
+      site): it links this contest''s standings and materials; not read yet'
   - url: https://nerc.itmo.ru/archive/1999/standings.html
     roles:
     - scoreboard
@@ -421,6 +484,18 @@ contests:
     held_in: icpc-problem-archive/neerc-1999
     note: published on the contest's site, linked from http://icpc.baylor.edu/past/icpc2000/regionals/NEERC99/Problems.html
       (added 2026-12-08)
+  - url: https://neerc.ifmo.ru/archive/1999/tests.rar
+    roles:
+    - problemset
+    contains:
+    - data
+    held_in: icpc-problem-archive/neerc-1999
+    note: the published tests ('Sample tests'); the repo's tests (from the ETH copy) are byte-identical
+  - url: https://neerc.ifmo.ru/archive/1999/check.rar
+    roles:
+    - problemset
+    held_in: icpc-problem-archive/neerc-1999
+    note: the jury's checker programs (no statements, tests or solutions); the repo's checkers are byte-identical
   - url: http://icpc.baylor.edu/past/icpc2000/regionals/NEERC99/tests/div.zip
     roles:
     - problem
@@ -503,6 +578,16 @@ contests:
     held_in: icpc-problem-archive/neerc-1999
     note: published on the contest's site, linked from http://icpc.baylor.edu/past/icpc2000/regionals/NEERC99/Problems.html
       (added 2026-12-08)
+  - url: http://icpc.baylor.edu/past/icpc2000/regionals/NEERC99/z.htm
+    roles:
+    - problem
+    scope: practice session
+    contains:
+    - statement
+    note: the statement page of practice problem Z 'Sum' (the preliminary round), on the ICPC site's copy
+      of the NEERC 1999 pages (the catalogue already cites that copy's Problems.html and files as the
+      contest's site); the set has no letters in the catalogue, so no problem letter is given; held as
+      statements/sum/z.htm; not read yet
   - url: http://icpc.baylor.edu/past/icpc2000/regionals/NEERC99/result3.txt
     roles:
     - report
@@ -657,6 +742,13 @@ contests:
     url_state: live
     url_checked: '2026-11-23'
     as_of: '20090221185752'
+  - url: https://neerc.ifmo.ru/archive/2000/tests.rar
+    roles:
+    - problemset
+    contains:
+    - data
+    held_in: icpc-problem-archive/neerc-2000
+    note: the published tests ('Sample tests') with the checkers and judge tools
   problems:
     set: neerc-2000
   provenance:
@@ -713,6 +805,11 @@ contests:
     roles:
     - web
     note: moved from central-russia-2001 by the content check
+  - url: https://neerc.ifmo.ru/archive/2001.html
+    roles:
+    - web
+    note: 'the organisers'' archive page of the 2001-2002 NERC season (neerc.ifmo.ru, the NEERC/NERC jury''s
+      site): it links this contest''s standings and materials; not read yet'
   - url: https://nerc.itmo.ru/archive/2001/standings.html
     roles:
     - scoreboard
@@ -817,7 +914,6 @@ contests:
     - problemset
     contains:
     - statement
-    held_in: icpc-problem-archive/neerc-2001
     note: published on the contest's site, linked from http://icpc.baylor.edu/past/icpc2002/Regionals/NEERC01/problems.html
       (added 2026-12-08)
   - url: http://icpc.baylor.edu/past/icpc2002/Regionals/NEERC01/problems/all.pdf.zip
@@ -825,7 +921,6 @@ contests:
     - problemset
     contains:
     - statement
-    held_in: icpc-problem-archive/neerc-2001
     note: published on the contest's site, linked from http://icpc.baylor.edu/past/icpc2002/Regionals/NEERC01/problems.html
       (added 2026-12-08)
   - url: http://icpc.baylor.edu/past/icpc2002/Regionals/NEERC01/problems/all.doc.zip
@@ -833,7 +928,6 @@ contests:
     - problemset
     contains:
     - statement
-    held_in: icpc-problem-archive/neerc-2001
     note: published on the contest's site, linked from http://icpc.baylor.edu/past/icpc2002/Regionals/NEERC01/problems.html
       (added 2026-12-08)
   - url: http://icpc.baylor.edu/past/icpc2002/Regionals/NEERC01/problems/all.rtf.zip
@@ -841,7 +935,6 @@ contests:
     - problemset
     contains:
     - statement
-    held_in: icpc-problem-archive/neerc-2001
     note: published on the contest's site, linked from http://icpc.baylor.edu/past/icpc2002/Regionals/NEERC01/problems.html
       (added 2026-12-08)
   - url: http://neerc.ifmo.ru/Regional/problems/all.htm.zip
@@ -849,7 +942,6 @@ contests:
     - problemset
     contains:
     - statement
-    held_in: icpc-problem-archive/neerc-2001
     note: published on the contest's site, linked from http://neerc.ifmo.ru/Regional/problems/index.html
       (added 2026-12-08)
   - url: http://neerc.ifmo.ru/Regional/problems/all.pdf.zip
@@ -857,7 +949,6 @@ contests:
     - problemset
     contains:
     - statement
-    held_in: icpc-problem-archive/neerc-2001
     note: published on the contest's site, linked from http://neerc.ifmo.ru/Regional/problems/index.html
       (added 2026-12-08)
   - url: http://neerc.ifmo.ru/Regional/problems/all.doc.zip
@@ -865,7 +956,6 @@ contests:
     - problemset
     contains:
     - statement
-    held_in: icpc-problem-archive/neerc-2001
     note: published on the contest's site, linked from http://neerc.ifmo.ru/Regional/problems/index.html
       (added 2026-12-08)
   - url: http://neerc.ifmo.ru/Regional/problems/all.rtf.zip
@@ -873,7 +963,6 @@ contests:
     - problemset
     contains:
     - statement
-    held_in: icpc-problem-archive/neerc-2001
     note: published on the contest's site, linked from http://neerc.ifmo.ru/Regional/problems/index.html
       (added 2026-12-08)
   - url: http://neerc.ifmo.ru/Regional/problems/samples.zip
@@ -884,6 +973,18 @@ contests:
     held_in: icpc-problem-archive/neerc-2001
     note: published on the contest's site, linked from http://neerc.ifmo.ru/Regional/problems/index.html
       (added 2026-12-08)
+  - url: https://neerc.ifmo.ru/archive/2001/tests.rar
+    roles:
+    - problemset
+    contains:
+    - data
+    held_in: icpc-problem-archive/neerc-2001
+    note: the published tests ('Sample tests')
+  - url: https://neerc.ifmo.ru/archive/2001/checkers.rar
+    roles:
+    - problemset
+    held_in: icpc-problem-archive/neerc-2001
+    note: the jury's checker programs (no statements, tests or solutions)
   - url: http://icpc.baylor.edu/past/icpc2002/Regionals/NEERC01/problems/a-teams.pdf
     roles:
     - problem
@@ -1440,6 +1541,11 @@ contests:
   - url: http://neerc.ifmo.ru/
     roles:
     - web
+  - url: https://neerc.ifmo.ru/archive/2002.html
+    roles:
+    - web
+    note: 'the organisers'' archive page of the 2002-2003 NERC season (neerc.ifmo.ru, the NEERC/NERC jury''s
+      site): it links this contest''s standings and materials; not read yet'
   - url: https://nerc.itmo.ru/archive/2002/standings.html
     roles:
     - scoreboard
@@ -1505,6 +1611,20 @@ contests:
     note: 'NEERC 2002 (judge hunt 2026-11-03: 9 problems in the Timus main problem set carry Source ''NEERC
       2002'' (no contest space exists; filter the listing by the Source column); 9/9 catalogue problem
       titles match)'
+  - url: https://neerc.ifmo.ru/archive/2002/tests.rar
+    roles:
+    - problemset
+    contains:
+    - data
+    held_in: icpc-problem-archive/neerc-2002
+    note: the published tests with the verification programs
+  - url: https://neerc.ifmo.ru/archive/2002/solutions.zip
+    roles:
+    - problemset
+    contains:
+    - solutions
+    held_in: icpc-problem-archive/neerc-2002
+    note: the jury's public solutions
   problems:
     set: neerc-2002
   provenance:
@@ -1567,15 +1687,6 @@ contests:
     - neerc/neerc-2003/scoreboard/20260904-live-5d296e48/standings.html
     url_state: live
     url_checked: '2026-11-16'
-  - url: http://icpc.baylor.edu/past/icpc2004/RegReport/icpc.baylor.edu/regionals/ViewRegionalStandings30de.html?ContestID=659
-    roles:
-    - standings
-    as_of: '20060901141834'
-    archived:
-    - neerc/neerc-2003/standings/20060901-wayback-b74daa75/ViewRegionalStandings30de.html
-    url_state: dead
-    url_checked: '2026-11-01'
-    note: added by url-hunt 2026-09-01 (cdx-viewstandings)
   - url: http://neerc.ifmo.ru/regional/standings.html
     roles:
     - scoreboard
@@ -1587,6 +1698,15 @@ contests:
     url_state: dead
     url_checked: '2026-11-16'
     note: added by url-hunt 2026-09-01 (cms-api)
+  - url: http://icpc.baylor.edu/past/icpc2004/RegReport/icpc.baylor.edu/regionals/ViewRegionalStandings30de.html?ContestID=659
+    roles:
+    - standings
+    as_of: '20060901141834'
+    archived:
+    - neerc/neerc-2003/standings/20060901-wayback-b74daa75/ViewRegionalStandings30de.html
+    url_state: dead
+    url_checked: '2026-11-01'
+    note: added by url-hunt 2026-09-01 (cdx-viewstandings)
   - url: https://neerc.ifmo.ru/archive/2003/problems.pdf
     roles:
     - problemset
@@ -1632,6 +1752,14 @@ contests:
     note: '2003-2004 ACM-ICPC Northeastern European Regional Contest (NEERC 03) (judge hunt 2026-11-03:
       name+year: ''2003-2004 ACM-ICPC Northeastern European Regional Contest (NEERC 03)'' -> season start
       2003)'
+  - url: https://neerc.ifmo.ru/archive/2003/archive.rar
+    roles:
+    - problemset
+    contains:
+    - package
+    held_in: icpc-problem-archive/neerc-2003
+    note: 'the jury archive: LaTeX statement sources, tests and test generators, jury solutions, checkers
+      and contest tools'
   problems:
     set: neerc-2003
   provenance:
@@ -1732,6 +1860,14 @@ contests:
     note: '2004-2005 ACM-ICPC Northeastern European Regional Contest (NEERC 04) (judge hunt 2026-11-03:
       name+year: ''2004-2005 ACM-ICPC Northeastern European Regional Contest (NEERC 04)'' -> season start
       2004)'
+  - url: https://neerc.ifmo.ru/archive/2004/problems/archive.rar
+    roles:
+    - problemset
+    contains:
+    - package
+    held_in: icpc-problem-archive/neerc-2004
+    note: 'the jury archive (''Jury archive''): LaTeX statement sources, tests and generators, jury solutions,
+      checkers'
   problems:
     set: neerc-2004
   provenance:
@@ -1836,6 +1972,14 @@ contests:
     note: '2005-2006 ACM-ICPC Northeastern European Regional Contest (NEERC 05) (judge hunt 2026-11-03:
       name+year: ''2005-2006 ACM-ICPC Northeastern European Regional Contest (NEERC 05)'' -> season start
       2005)'
+  - url: https://neerc.ifmo.ru/archive/2005/problems.rar
+    roles:
+    - problemset
+    contains:
+    - data
+    - solutions
+    held_in: icpc-problem-archive/neerc-2005
+    note: '''Tests and Jury Solutions'': full tests, jury solutions and checkers'
   problems:
     set: neerc-2005
 - id: neerc-2006
@@ -1943,6 +2087,14 @@ contests:
     note: '2006-2007 ACM-ICPC Northeastern European Regional Contest (NEERC 06) (judge hunt 2026-11-03:
       name+year: ''2006-2007 ACM-ICPC Northeastern European Regional Contest (NEERC 06)'' -> season start
       2006)'
+  - url: https://neerc.ifmo.ru/archive/2006/tests.rar
+    roles:
+    - problemset
+    contains:
+    - data
+    - solutions
+    held_in: icpc-problem-archive/neerc-2006
+    note: '''Tests and Jury Solutions'': full tests, jury solutions and checkers'
   problems:
     set: neerc-2006
   provenance:
@@ -2042,6 +2194,14 @@ contests:
     note: '2007-2008 ACM-ICPC Northeastern European Regional Contest (NEERC 07) (judge hunt 2026-11-03:
       name+year: ''2007-2008 ACM-ICPC Northeastern European Regional Contest (NEERC 07)'' -> season start
       2007)'
+  - url: https://neerc.ifmo.ru/archive/2007/archive-neerc-2007.rar
+    roles:
+    - problemset
+    contains:
+    - data
+    - solutions
+    held_in: icpc-problem-archive/neerc-2007
+    note: '''Tests and Jury Solutions'': full tests, jury solutions and checkers'
   problems:
     set: neerc-2007
 - id: neerc-2008
@@ -2116,6 +2276,26 @@ contests:
     note: '2008-2009 ACM-ICPC Northeastern European Regional Contest (NEERC 08) (judge hunt 2026-11-03:
       name+year: ''2008-2009 ACM-ICPC Northeastern European Regional Contest (NEERC 08)'' -> season start
       2008)'
+  - url: https://neerc.ifmo.ru/archive/2008/archive-neerc-2008.rar
+    roles:
+    - problemset
+    contains:
+    - data
+    - solutions
+    held_in: icpc-problem-archive/neerc-2008
+    note: '''Tests and Jury Solutions'': full tests, jury solutions and checkers'
+  - url: https://neerc.ifmo.ru/archive/2008/statements.rar
+    roles:
+    - problemset
+    contains:
+    - statement
+    note: '''Statements sources'': the LaTeX sources of the whole set; not read yet'
+  - url: https://neerc.ifmo.ru/archive/2008/problems.ps
+    roles:
+    - problemset
+    contains:
+    - statement
+    note: the problem set in PostScript (the PDF is cited); not read yet
   problems:
     set: neerc-2008
 - id: neerc-2009
@@ -2199,6 +2379,26 @@ contests:
     note: '2009-2010 ACM-ICPC Northeastern European Regional Contest (NEERC 09) (judge hunt 2026-11-03:
       name+year: ''2009-2010 ACM-ICPC Northeastern European Regional Contest (NEERC 09)'' -> season start
       2009)'
+  - url: https://neerc.ifmo.ru/archive/2009/neerc-2009-archive.rar
+    roles:
+    - problemset
+    contains:
+    - data
+    - solutions
+    held_in: icpc-problem-archive/neerc-2009
+    note: '''Tests and Jury Solutions'': full tests, jury solutions and checkers'
+  - url: https://neerc.ifmo.ru/archive/2009/neerc-2009-statements.rar
+    roles:
+    - problemset
+    contains:
+    - statement
+    note: '''Statements sources'': the LaTeX sources of the whole set; not read yet'
+  - url: https://neerc.ifmo.ru/archive/2009/problems.ps
+    roles:
+    - problemset
+    contains:
+    - statement
+    note: the problem set in PostScript (the PDF is cited); not read yet
   problems:
     set: neerc-2009
 - id: neerc-2010
@@ -2275,6 +2475,31 @@ contests:
     url_checked: '2026-11-23'
     note: 'ICPC NEERC 2010 (judge hunt 2026-11-03: DMOJ problems named ''ICPC NEERC 2010 <letter> - <title>''
       in group ICPC: 8 problems, 5/7 catalogue titles match (partial set only))'
+  - url: https://neerc.ifmo.ru/archive/2010/neerc-2010-tests.rar
+    roles:
+    - problemset
+    contains:
+    - data
+    held_in: icpc-problem-archive/neerc-2010
+    note: '''Official tests'' (the repo''s copy came from the older address https://neerc.ifmo.ru/past/2010/neerc-2010-tests.rar)'
+  - url: https://neerc.ifmo.ru/archive/2010/neerc-2010-archive.rar
+    roles:
+    - problemset
+    contains:
+    - data
+    - solutions
+    held_in: icpc-problem-archive/neerc-2010
+    note: '''Test generators and Jury Solutions'': test generators, jury solutions, checkers'
+  - url: https://neerc.ifmo.ru/archive/2010/neerc-2010-statements-source.rar
+    roles:
+    - problemset
+    contains:
+    - statement
+    note: '''Statements sources'': the LaTeX sources of the whole set; not read yet'
+  - url: https://neerc.ifmo.ru/archive/2010/neerc-2010-review.pdf
+    roles:
+    - editorial
+    note: the jury's problems review; not read yet
   problems:
     set: neerc-2010
   provenance:
@@ -2360,6 +2585,31 @@ contests:
     note: '2011-2012 ACM-ICPC Northeastern European Regional Contest (NEERC 11) (judge hunt 2026-11-03:
       name+year: ''2011-2012 ACM-ICPC Northeastern European Regional Contest (NEERC 11)'' -> season start
       2011)'
+  - url: https://neerc.ifmo.ru/archive/2011/neerc-2011-problems.rar
+    roles:
+    - problemset
+    contains:
+    - data
+    held_in: icpc-problem-archive/neerc-2011
+    note: '''Official tests'' (the repo''s copy came from the older address https://neerc.ifmo.ru/past/2011/neerc-2011-problems.rar)'
+  - url: https://neerc.ifmo.ru/archive/2011/neerc-2011-jury-archive.rar
+    roles:
+    - problemset
+    contains:
+    - data
+    - solutions
+    held_in: icpc-problem-archive/neerc-2011
+    note: '''Test generators and Jury Solutions'': test generators, jury solutions, checkers'
+  - url: https://neerc.ifmo.ru/archive/2011/neerc-2011-statements.rar
+    roles:
+    - problemset
+    contains:
+    - statement
+    note: '''Statements sources'': the LaTeX sources of the whole set; not read yet'
+  - url: https://neerc.ifmo.ru/archive/2011/neerc-2011-analysis.pdf
+    roles:
+    - editorial
+    note: the jury's analysis presentation; not read yet
   problems:
     set: neerc-2011
   provenance:
@@ -2437,6 +2687,21 @@ contests:
     note: '2012-2013 ACM-ICPC Northeastern European Regional Contest (NEERC 12) (judge hunt 2026-11-03:
       name+year: ''2012-2013 ACM-ICPC Northeastern European Regional Contest (NEERC 12)'' -> season start
       2012)'
+  - url: https://neerc.ifmo.ru/archive/2012/neerc-2012-tests.7z
+    roles:
+    - problemset
+    contains:
+    - data
+    held_in: icpc-problem-archive/neerc-2012
+    note: '''Official tests'' (the repo''s copy came from the older address https://neerc.ifmo.ru/past/2012/neerc-2012-tests.7z)'
+  - url: https://neerc.ifmo.ru/archive/2012/neerc-2012-problems.7z
+    roles:
+    - problemset
+    contains:
+    - data
+    - solutions
+    held_in: icpc-problem-archive/neerc-2012
+    note: '''Test generators and Jury Solutions'': test generators, jury solutions, checkers'
   - url: http://nerc.itmo.ru/archive/2012/neerc-2012-review.pdf
     roles:
     - editorial
@@ -2521,6 +2786,13 @@ contests:
     url_state: live
     url_checked: '2026-11-23'
     note: QOJ / Universal Cup (QOJ ICPC category tree 2026-11-12)
+  - url: https://neerc.ifmo.ru/archive/2013/neerc-2013-tests.rar
+    roles:
+    - problemset
+    contains:
+    - data
+    held_in: icpc-problem-archive/neerc-2013
+    note: '''Official tests'' (the repo''s copy came from the older address https://neerc.ifmo.ru/past/2013/neerc-2013-tests.rar)'
   - url: https://icpcarchive.github.io/Northern-Eurasia/ICPC-Northern-Eurasia-Finals/The-2013-Northeastern-Europe-Regional-Contest/tutorials_en.pdf
     roles:
     - editorial
@@ -2609,6 +2881,27 @@ contests:
     url_state: live
     url_checked: '2026-11-23'
     note: QOJ / Universal Cup (QOJ ICPC category tree 2026-11-12)
+  - url: https://neerc.ifmo.ru/archive/2014/neerc-2014-tests.7z
+    roles:
+    - problemset
+    contains:
+    - data
+    held_in: icpc-problem-archive/neerc-2014
+    note: '''Official tests'' (the repo''s copy came from the Wayback copy of the then-current page http://neerc.ifmo.ru/regional/)'
+  - url: https://neerc.ifmo.ru/archive/2014/neerc-2014-problems.7z
+    roles:
+    - problemset
+    contains:
+    - data
+    - solutions
+    held_in: icpc-problem-archive/neerc-2014
+    note: '''Generators and jury solutions'': test generators, jury solutions, checkers'
+  - url: https://neerc.ifmo.ru/archive/2014/neerc-2014-statements-source.7z
+    roles:
+    - problemset
+    contains:
+    - statement
+    note: '''Statements sources'': the LaTeX sources of the whole set; not read yet'
   - url: https://icpcarchive.github.io/Northern-Eurasia/ICPC-Northern-Eurasia-Finals/The-2014-Northeastern-Europe-Regional-Contest/tutorials_en.pdf
     roles:
     - editorial
@@ -2703,6 +2996,20 @@ contests:
     url_state: live
     url_checked: '2026-11-23'
     note: QOJ / Universal Cup (QOJ ICPC category tree 2026-11-12)
+  - url: https://neerc.ifmo.ru/archive/2015/neerc-2015-tests.zip
+    roles:
+    - problemset
+    contains:
+    - data
+    held_in: icpc-problem-archive/neerc-2015
+    note: '''Official tests'' (the repo''s copy came from the older address https://neerc.ifmo.ru/past/2015/neerc-2015-tests.zip)'
+  - url: https://neerc.ifmo.ru/archive/2015/neerc-2015-archive.zip
+    roles:
+    - problemset
+    contains:
+    - package
+    held_in: icpc-problem-archive/neerc-2015
+    note: 'the jury archive: LaTeX statement sources, test generators, jury solutions, checkers'
   - url: https://icpcarchive.github.io/Northern-Eurasia/ICPC-Northern-Eurasia-Finals/The-2015-Northeastern-Europe-Regional-Contest/tutorials_en.pdf
     roles:
     - editorial

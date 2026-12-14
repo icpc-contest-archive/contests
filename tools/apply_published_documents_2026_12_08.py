@@ -35,10 +35,14 @@ def main() -> int:
             (ROOT / "problemsets" / f"{r['set']}.yaml").write_text(mp.dump_set(d))
     where = {c["id"]: sid for sid, d in series.items() for c in d["contests"]}
     byid = {c["id"]: c for d in series.values() for c in d["contests"]}
+    # sources a later ruling or round took off a contest (data/removed-sources.json) are not brought back
+    rp = ROOT / "data" / "removed-sources.json"
+    removed = {cid: {u.rstrip("/") for u in urls} for cid, urls in (json.loads(rp.read_text()) if rp.exists() else {}).items()
+               if not cid.startswith("_")}
     touched, n = set(), 0
     for r in rows:
         c = byid[r["contest"]]
-        if cat.find_source(c, r["url"]):
+        if cat.find_source(c, r["url"]) or r["url"].rstrip("/") in removed.get(r["contest"], ()):
             continue
         held = r.get("held_in")
         note = (r.get("note") or f"published on the contest's site, linked from {r['from']} (added 2026-12-08)") + ("" if held else "; not read yet")

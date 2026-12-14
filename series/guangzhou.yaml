@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/drop_administrative_sites_2026_12_12.py.
+# Maintained in-repo; last bulk edit: tools/apply_published_documents_2026_12_08.py.
 series:
   id: guangzhou
   name: ACM-ICPC Asia Guangzhou Regional Contest
@@ -25,6 +25,14 @@ contests:
   - url: http://acm.zsu.edu.cn/
     roles:
     - web
+  - url: http://acm.zsu.edu.cn/jstm.htm
+    roles:
+    - web
+    as_of: '20031029145149'
+    url_state: dead
+    url_checked: '2026-11-23'
+    note: 'left-over problem sets 2026-12-08: a page that links to the problem files, not the problems:
+      `web`'
   - url: http://icpc.baylor.edu/icpc/regionals/ViewRegionalStandings.asp?ContestID=652
     roles:
     - standings
@@ -52,14 +60,6 @@ contests:
     url_state: dead
     url_checked: '2026-11-16'
     note: added by url-hunt 2026-09-01 (cms-api)
-  - url: http://acm.zsu.edu.cn/jstm.htm
-    roles:
-    - web
-    as_of: '20031029145149'
-    url_state: dead
-    url_checked: '2026-11-23'
-    note: 'left-over problem sets 2026-12-08: a page that links to the problem files, not the problems:
-      `web`'
   - url: https://qoj.ac/contest/1282
     roles:
     - problemset
@@ -78,6 +78,15 @@ contests:
     note: found inside http://acm.zsu.edu.cn/ by the content check
     contains:
     - statement
+  - url: http://acm.zsu.edu.cn/testdata.rar
+    roles:
+    - problemset
+    contains:
+    - data
+    held_in: icpc-problem-archive/guangzhou-2003
+    note: 'the organisers'' test data of the 2003 Guangzhou regional (host Sun Yat-sen University, acm.zsu.edu.cn):
+      inputs and the judges'' expected outputs (.std) for the eight problems, matched by the input file
+      names in the statement, and two output checkers; task.in fails its CRC in the held copy'
   - url: https://icpcarchive.ecs.baylor.edu/external/29/2948.pdf
     roles:
     - problem
