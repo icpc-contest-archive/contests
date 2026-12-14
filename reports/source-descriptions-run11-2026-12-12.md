@@ -4,29 +4,29 @@ Run of 2026-12-14, rubric 1 (`tools/describe_rubric.md`). Applied.
 
 | | |
 | --- | --- |
-| contests read | 276 |
-| sources | 1,095 |
-| read | 1,095 |
-| first readings | 839 |
-| described | 1,063 |
-| verdict confirm | 1,034 |
-| verdict correct | 29 |
-| verdict not-the-document | 26 |
-| verdict wrong-contest | 4 |
+| contests read | 321 |
+| sources | 1,221 |
+| read | 1,221 |
+| first readings | 934 |
+| described | 1,186 |
+| verdict confirm | 1,153 |
+| verdict correct | 33 |
+| verdict not-the-document | 28 |
+| verdict wrong-contest | 5 |
 | verdict cannot-tell | 2 |
-| disagrees with the earlier reader | 46 |
-| blank date that a document fills (not written: --fill-blanks) | 3 |
+| disagrees with the earlier reader | 58 |
+| blank date that a document fills (not written: --fill-blanks) | 4 |
 | blank location that a document fills (not written: --fill-blanks) | 2 |
-| contest facts fills-blank | 5 |
-| contest facts conflict | 28 |
-| contest facts listed | 101 |
-| words per description | 86 |
+| contest facts fills-blank | 6 |
+| contest facts conflict | 30 |
+| contest facts listed | 134 |
+| words per description | 87 |
 
-Not finished: 45 contests: nanjing-2024, nanjing-2025, nanjing-2026, naq-2014, naq-2016, naq-2022, naq-2023, naq-2024, ncna-2002, ncna-2003, ncna-2004, ncna-2006, ncna-2007, ncna-2008, ncna-2009, ncna-2010, ncna-2020, ncna-2021, ncna-2026, neerc-2000, neerc-2001, neerc-2002, nena-1995, nena-2001, nena-2003, nena-2009, nena-2019, nena-2021, nena-2025, nena-atlantic-1998, nena-atlantic-1999, nena-atlantic-2000, nena-atlantic-2001, nena-atlantic-2002, nena-atlantic-2003, nena-atlantic-2004, nena-atlantic-2005, nena-atlantic-2006, nena-atlantic-2007, nena-atlantic-2008.
+Not finished: 0 contests.
 Results that do not check: 0.
 
 
-## Second reading: 94 sources to look at
+## Second reading: 110 sources to look at
 
 The reader did not confirm the catalogue, or disagrees with the content check of 2026-11-14. Nothing here was applied.
 
@@ -124,10 +124,26 @@ The reader did not confirm the catalogue, or disagrees with the content check of
 | mcpc-2021 | https://na.icpc.global/home/regionals/mid-central/ | web | not-the-document (high) | confirm | The earlier reader confirmed the copy then held as the web source (with a 2022 Mid-Central problem set post); the copy now held is the North America front page and other umbrella pages with nothing of the Mid-Central reg |
 | morocco-2021 | https://github.com/CODE-BR3AKER/MCPC2021/blob/HEAD/problems/MCPC'21%20 | problemset | confirm (high) | not-the-document | The earlier reader's copy was GitHub's file-viewer shell without the PDF; our copy is now the PDF itself, the twelve-problem set of the contest. |
 | moscow-2026 | https://moscow.nerc.icpc.global | web | wrong-contest (high) | none | The held pages, saved from snapshots of March 2025 to June 2026, are the site for the 2024 and 2025 editions ('THE 2024 ICPC MOSCOW REGIONAL CONTEST', 'THE 2025 ICPC MOSCOW REGIONAL CONTEST', 'Результаты квалификационног |
+| nanjing-2026 | https://board.xcpcio.com/icpc/51st/nanjing | scoreboard | not-the-document (high) | none | The copy is the XCPCIO board's app shell: only the title 'The "Huawei Cup" 51st ICPC Asia Nanjing Regional Contest - XCPCIO' and meta tags, with no scoreboard data. |
+| naq-2016 | https://naq16.kattis.com/standings | scoreboard | confirm (medium) | not-the-document | The earlier reader saw a page with no teams registered; our copy has since been replaced by a 2019 capture showing the real standings page, but filtered to one university's two teams. |
+| naq-2023 | https://naq23.kattis.com/contests/naq23-fall/problems | problemset | confirm (medium) | not-the-document | The earlier reader saw a page reading 'No problems available'; our copy has since been replaced by a capture that lists the twelve problems A to L, by letter only, with their statistics. |
 | ncna-2000 | http://cs.unomaha.edu/acmregn/index.html | web | confirm (high) | wrong-contest | The earlier reader's copy was a 2009 capture of the site announcing the 2009 contest; our copy is now the October 2000 snapshot of the home page, which announces the contest of November 11, 2000. |
 | ncna-2000 | http://cs.unomaha.edu/~acmregn/rankorder.html | scoreboard | wrong-contest (medium) | not-the-document | The earlier reader's copy was the University of Nebraska at Omaha department home page; our copy is now a results page, but of the contest the site ran in 2009, not of 2000. |
+| ncna-2002 | http://csalpha.ist.unomaha.edu/acmregn/index.html | web | confirm (high) | wrong-contest | The earlier reader's copy was an April 2001 capture announcing the 2001 contest; our copy, from December 2002, is the home page of the contest of November 9, 2002. |
+| ncna-2003 | http://cs.unomaha.edu/~acmregn/rankorder.html | scoreboard | wrong-contest (high) | not-the-document | The earlier reader's copy was the University of Nebraska at Omaha department home page; our copy is now a real results page, but of the 2004 contest, not of 2003. |
+| ncna-2004 | http://cs.unomaha.edu/~acmregn/rankorder.html | scoreboard | confirm (high) | not-the-document | The earlier reader's copy was the University of Nebraska at Omaha department home page; our copy, from August 2005, is the region's results page with a per-problem table. |
+| ncna-2007 | http://cs.unomaha.edu/~acmregn/rankorder.html | scoreboard | confirm (high) | not-the-document | The earlier reader's copy was the University of Nebraska at Omaha department home page; our copy, from January 2008, is the region's unofficial results table of the 2007 contest. |
+| ncna-2007 | http://cs.unomaha.edu/acmregn/standings2007.html | standings | correct → scoreboard (high) | not-the-document | The earlier reader's copy was the University of Nebraska at Omaha department home page; our copy, from July 2008, is the official results table of this contest. |
+| ncna-2008 | http://cs.unomaha.edu/~acmregn/reports/20081115/Standings.html | scoreboard+standings | correct → scoreboard (high) | not-the-document | The earlier reader's copy was the University of Nebraska at Omaha department home page; our copy, from January 2009, is the certified per-problem results of this contest. |
+| ncna-2008 | http://cs.unomaha.edu/~acmregn/rankorder.html | scoreboard | confirm (high) | not-the-document | The earlier reader's copy was the University of Nebraska at Omaha department home page; our copy, from January 2009, is the region's unofficial results table of the 2008 contest. |
+| ncna-2009 | http://cs.unomaha.edu/~acmregn/rankorder.html | scoreboard | confirm (medium) | not-the-document | The earlier reader found the department's homepage in place of the results; our copy has since been replaced and is now the NCNA unofficial results page itself. |
+| ncna-2010 | http://cs.unomaha.edu/~acmregn/rankorder.html | scoreboard+standings | confirm (medium) | not-the-document | The earlier reader found the department's homepage in place of the results; our copy has since been replaced and is now the NCNA official results page. |
+| ncna-2010 | http://cs.unomaha.edu/acmregn/problems10/problems.html | problemset | confirm (high) | not-the-document | The earlier reader found the department's homepage (the same file as source 2); our copy has since been replaced and is now the 2010 problem page. |
+| nena-atlantic-2003 | https://scienceatlantic.ca/wp/site/wp-content/uploads/2014/07/results0 | standings | correct → scoreboard (medium) | none | One-page PDF table 'Rank Solved Done Team/School Time Team Members' of nine teams whose 'Done' column gives the letters of the problems each solved (e.g. DABE), a per-problem solved record without times. |
+| nena-atlantic-2005 | https://scienceatlantic.ca/wp/site/wp-content/uploads/2014/07/Problems | problemset | not-the-document (high) | none | The 1399-byte file is an HTML page titled 'One moment, please...' with 'Please wait while...', a bot-check interstitial, not a PDF. |
+| nena-atlantic-2009 | https://scienceatlantic.ca/wp/site/wp-content/uploads/2014/07/Results0 | standings | correct → winners (high) | none | One-page PDF listing places 1 to 6 only ('1. #4 smu_huskies 4 problems 456 minutes' to '6. #16 acadia_red, 2 problems, 339 minutes'), with team numbers up to #20. |
 
-## Contest facts: 33 that fill a blank or differ
+## Contest facts: 36 that fill a blank or differ
 
 | contest | fact | document says | catalogue | confidence | applied | where it is stated |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -159,8 +175,11 @@ The reader did not confirm the catalogue, or disagrees with the content check of
 | lebanon-2024 | date | 2024-10-04 | 2024-11-09 | low | no | The event page gives 'Start: October 4, 2024 @ 12:00 am, End: October 5, 2024 @ 12:00 am' for LCPC2024; it is a calendar entry and may be a planned date. |
 | mcpc-2020 | location | Online | Fort Smith, Arkansas; Louisville, KY; Bolivar, MO; | high | no | The home page says 'This will be an online contest', with teams assigned to six sites for contact via Zoom and Discord. |
 | morocco-2013 | location | National Superior School of Computer Science and System Anal | Rabat; Administrative Site Location | high | no | the home page says MCPC 2013 'will be hosted by National Superior School of Computer Science and System Analysis (ENSIAS), Rabat, Morocco in 5, 6 October 2013'. |
+| nena-2019 | location | Rochester Institute of Technology, Rochester, NY, USA; satel | Administrative Site Location; Rochester Institute  | high | no | The page heading reads 'Rochester Institute of Technology, Rochester, NY, USA (Satellite contest at Mount Allison University, Sackville, New Brunswick, Canada)' |
+| nena-atlantic-1999 | location | Memorial University, St John's, Newfoundland | Memorial University of Newfoundland | high | no | Page 1 names Memorial University in St John's NF as the place of the contest. |
 | hungary-2024 | date | 2024-10-19 | — | high | no | the post 'ICPC 2024' says 'The Hungarian qualification contest will be held on October 19 ... between 10:00 and 15:00'. |
 | hungary-2024 | location | ELTE Faculty of Informatics, computer laboratory "Lovarda" | — | high | no | the post says the contest is held 'in the main computer laboratory “Lovarda” of the ELTE Faculty of Informatics'. |
 | hungary-2025 | date | 2025-10-11 | — | high | no | the post 'ICPC 2025' says 'The Hungarian qualification contest will be held on October 11 ... between 10:00 and 15:00'. |
 | hungary-2025 | location | ELTE Faculty of Informatics, computer laboratory "Lovarda" | — | high | no | the post says the contest is held 'in the main computer laboratory „Lovarda” of the ELTE Faculty of Informatics'. |
 | kazakhstan-2004 | date | 2004-10-31 | — | high | no | The Contest section reads 'Kazakhstan subregional contest took place in Almaty on October 31, 2004.' |
+| nena-atlantic-1999 | date | 1999-10-22 | — | high | no | Page 1: 'The 1999 Atlantic Canada programming Contest was held at Memorial University in St John's NF Friday Oct 22 1999.' |
