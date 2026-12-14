@@ -90,8 +90,11 @@ class Stored(unittest.TestCase):
                 self.assertFalse(set(e) - set(S.FIELDS), f"{f}: unknown field")
                 for k in ("url", "read", "rubric", "copy", "description"):
                     self.assertIn(k, e, f)
-                self.assertNotIn(e["url"], seen, f)
-                seen.add(e["url"])
+                # one entry per source: an address a contest cites at two times has an entry per time
+                # (ruling of 2026-12-05; describe_apply.py keys entries the same way)
+                key = (e["url"], str(e.get("as_of") or ""))
+                self.assertNotIn(key, seen, f)
+                seen.add(key)
                 self.assertEqual(D.check_description(e["description"]), [], f"{f}: {e['url']}")
 
     def test_block_renders(self):
