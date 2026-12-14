@@ -59,10 +59,11 @@ def main() -> int:
     for sid, doc in B.SETS.items():
         members = [m["contest"] for m in doc.get("contests") or [] if m["contest"] in where]
         letter_of = {cid: {pid: L for L, pid in set_letters(doc, cid).items()} for cid in members}
-        pages = Counter(j["url"] for p in doc.get("problems") or [] for j in p.get("judges") or []
-                        if j.get("url") and not j.get("statement_url"))
-        files = Counter(j["statement_url"] for p in doc.get("problems") or [] for j in p.get("judges") or []
-                        if j.get("statement_url"))
+        # counted in problems, not links: one problem may link one Live Archive problem through two listings
+        pages = Counter(u for p in doc.get("problems") or []
+                        for u in {j["url"] for j in p.get("judges") or [] if j.get("url") and not j.get("statement_url")})
+        files = Counter(u for p in doc.get("problems") or []
+                        for u in {j["statement_url"] for j in p.get("judges") or [] if j.get("statement_url")})
         for p in doc.get("problems") or []:
             for j in p.get("judges") or []:
                 addr = j.get("statement_url") or j.get("url")
