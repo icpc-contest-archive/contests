@@ -7,6 +7,16 @@ keeps the statement apart from the page, else the page) becomes a `problem` sour
 that used the set:  roles [problem], judge, problem: <the letter it had there, when the set records
 it>, contains [statement], and `as_of` when our copy comes from the Wayback Machine.
 
+An address that several problems of the set share is not one problem's (2026-12-14):
+  - a page several problems name as theirs is the contest's page on the judge (CodeMarshal links every
+    problem to the contest, having kept no page per problem): it holds the names, not a statement, and
+    is left to the contest's `problemset` source;
+  - a statement file several problems share is the set's file (the rule of 2026-11-27 in
+    tools/problem_sources_for_missing_statements.py): it becomes a `problemset` source when the contest
+    has none at that address, and an existing source is left as it is.
+Before, both were given the role `problem` and the first problem's letter, which put back what a role
+correction or the refiling of a whole-set file had taken away.
+
 Only held copies (option 1 of the ruling). A judge link we hold no copy of stays a link - whether
 every judge link should be a source is an open question (reports/open-questions.md in the project).
 Safe to run again: it adds what is missing and changes nothing else.
@@ -49,6 +59,10 @@ def main() -> int:
     for sid, doc in B.SETS.items():
         members = [m["contest"] for m in doc.get("contests") or [] if m["contest"] in where]
         letter_of = {cid: {pid: L for L, pid in set_letters(doc, cid).items()} for cid in members}
+        pages = Counter(j["url"] for p in doc.get("problems") or [] for j in p.get("judges") or []
+                        if j.get("url") and not j.get("statement_url"))
+        files = Counter(j["statement_url"] for p in doc.get("problems") or [] for j in p.get("judges") or []
+                        if j.get("statement_url"))
         for p in doc.get("problems") or []:
             for j in p.get("judges") or []:
                 addr = j.get("statement_url") or j.get("url")
@@ -56,6 +70,20 @@ def main() -> int:
                     continue
                 held, as_of = good_copy(addr)
                 if not held:
+                    continue
+                if not j.get("statement_url") and pages[addr] > 1:
+                    stats["held, but the contest's page on the judge (several problems name it): not a problem's statement"] += 1
+                    continue
+                if j.get("statement_url") and files[addr] > 1:
+                    # the set's statement file: a `problemset` source where the contest has none at the address
+                    for cid in members:
+                        ser, c = where[cid]
+                        if find_source(c, addr) is not None:
+                            stats["the set's statement file: already a source"] += 1
+                            continue
+                        add_source(c, addr, "problemset", judge=j["judge"], contains=["statement"], as_of=as_of)
+                        stats[f"source added (the set's statement file): {j['judge']}"] += 1
+                        touched.add(ser)
                     continue
                 stats["held copies of a problem's statement"] += 1
                 for cid in members:
