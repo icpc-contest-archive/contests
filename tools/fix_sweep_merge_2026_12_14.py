@@ -9,7 +9,9 @@
 - colombia-maraton: `prev` dropped (the series links with `next`);
 - nzpc-1991: two divisions (A-I and P-Z, as in 1993) with E/X and F/W in both, instead of two letters on one problem;
 - ctu-fee-local-2004: its problems were taken from earlier regionals (reuse ruling of 2026-12-14): `reused_from` on
-  each, `reused: true` when none is its own, and each row lists the other set's title under `other_names`.
+  each, `reused: true` when none is its own, and each row lists the other set's title under `other_names`;
+- nena-central-2003 loses WNECProblems.pdf (the only snapshot holds the 2004 Eastern preliminary's set, which
+  nena-central-2004 now cites), per the 2026-12-12 ruling on sources that are another contest's.
 Idempotent.
 
 Usage: python3 tools/fix_sweep_merge_2026_12_14.py [--write]
@@ -95,6 +97,17 @@ def main() -> int:
             c.pop("prev"); print("contest", c["id"], "- prev")
             if WRITE:
                 dump_series("colombia-maraton", series["colombia-maraton"], TOOL)
+    c = next(c for c in series["nena-central"]["contests"] if c["id"] == "nena-central-2003")
+    w = [s for s in c["sources"] if s["url"] == "http://cs.wsc.ma.edu/~larry/acm/WNECProblems.pdf"]
+    if w:
+        c["sources"].remove(w[0])
+        c.setdefault("provenance", []).append(
+            "the source http://cs.wsc.ma.edu/~larry/acm/WNECProblems.pdf (Wayback 20050501151036) was dropped: it is the "
+            "2004 Eastern preliminary's set (headed 'October 30, 2004'), cited by nena-central-2004; the 2003 file at that "
+            "address was not captured (2026-12-14)")
+        print("contest nena-central-2003 - WNECProblems.pdf")
+        if WRITE:
+            dump_series("nena-central", series["nena-central"], TOOL)
     for sid, cid, key in (("caribbean-local", "caribbean-local-2019", "held_in"),):
         c = next(c for c in series[sid]["contests"] if c["id"] == cid)
         if key in c:
