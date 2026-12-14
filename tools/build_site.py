@@ -659,6 +659,26 @@ def lad(c: dict, key: str) -> dict:
     return rec(c)["ladder"][key]
 
 
+NO_SITE_TOP = "report (the contest had no website)"
+
+
+NO_MORE = '<span class="muted">nothing more to get</span>'
+
+
+def at_top(c: dict, key: str) -> bool:
+    """Is the contest at the top level of this ladder?"""
+    return lad(c, key)["held"] == CV.level_keys(key)[0]
+
+
+def held_words(c: dict, key: str) -> str:
+    """A contest's level on one ladder in words. A contest that had no website and whose report we hold is at the
+    report level, and the words say that there was no website to have."""
+    L = lad(c, key)
+    if key == "website" and L.get("no_site") and L["held"] == "report":
+        return NO_SITE_TOP
+    return CV.level_label(key, L["held"])
+
+
 def progress_value(c: dict) -> str:
     """A contest's place on the four ladders as filter values: its level on each (`results: standings`), every
     lower level it thereby passes (`results: rankings or better`), `can move up` (a copy of a better level is known,
@@ -2036,7 +2056,9 @@ def contest_page(cid: str, c: dict, rel: str) -> str:
     if webs:
         b.append(source_table(cid, webs, rel, "web"))
     elif rec(c)["website"] == "none":
-        b.append('<p class="empty">' + R.U("none", "This contest had no website of its own — looked for and confirmed.", "none", "website") + "</p>")
+        b.append('<p class="empty">' + R.U("none", "This contest had no website of its own — looked for and confirmed." if "web" in (c.get("none") or [])
+                                           else f"No website is expected: the contest is from before the {CV.WEB_FROM - 1}–{CV.WEB_FROM} season, when contests began to have websites. "
+                                           "That is a rule of thumb by year; nobody has looked for one.", "none", "website") + "</p>")
     else:
         b.append('<p class="empty">' + R.U("none", "No website known. Nobody has found an address yet; that is not the same as there being none.", "", "website") + "</p>")
     b.append(R.slot("source", "add a website", "website", tag="p"))
@@ -3243,13 +3265,13 @@ def score(c: dict) -> int:
 def squares(c: dict) -> str:
     """A contest as four squares, one per ladder, each in the colour of its level."""
     return '<span class="sq4">' + "".join(
-        f'<i class="lv-{lv_q(c, key)}" title="{esc(lab)}: {esc(CV.level_label(key, lad(c, key)["held"]))}"></i>' for key, lab, _lv in CV.LADDERS) + "</span>"
+        f'<i class="lv-{lv_q(c, key)}" title="{esc(lab)}: {esc(held_words(c, key))}"></i>' for key, lab, _lv in CV.LADDERS) + "</span>"
 
 
 def wanted_words(c: dict) -> str:
     """What is wanted of a contest, in words, the ladders in order."""
     w = [x for ws in rec(c)["want"].values() for x in ws]
-    return esc(", ".join(w)) if w else '<span class="muted">complete</span>'
+    return esc(", ".join(w)) if w else '<span class="muted">complete</span>' if all(at_top(c, k) for k, *_ in CV.LADDERS) else NO_MORE
 
 
 def _ring_pt(t: float, r: float) -> str:
@@ -3284,7 +3306,7 @@ def _sort_key(p: list[int], i: int = 0) -> int:
 LADDER_NOTE = {
     "results": "A complete frozen scoreboard with nothing else counts as a team list.",
     "problems": "A level is held when we hold it for every problem of the contest. Statements and solutions without test data count as statement.",
-    "website": "A contest that had no website counts by its report alone: with the report held it is complete.",
+    "website": "A contest that had no website can reach the report level at most: its report is all there is to hold.",
     "data": "What, when, where: the official name, the day, and the place. Complete is all three with every site at its venue, or online.",
 }
 
@@ -3416,7 +3438,7 @@ def contest_progress(c: dict) -> str:
     for key, lab, levels in CV.LADDERS:
         L = lad(c, key)
         if key == "website" and L.get("no_site"):
-            levels = (("website", "report (the contest had no website)", "a"),)
+            levels = (("website", "website (the contest had none)", "a"), ("report", NO_SITE_TOP, "d"))
         ks = [k for k, *_ in levels]
         hi = ks.index(L["held"]) if L["held"] in ks else len(ks)
         kn = ks.index(L["known"]) if L["known"] in ks else len(ks)
@@ -3425,7 +3447,7 @@ def contest_progress(c: dict) -> str:
                         else f'<i class="st-k" title="{esc(levels[j][1])}: {LINK_ONLY}"></i>' if j >= kn
                         else f'<i class="st-0" title="{esc(levels[j][1])}: not held"></i>' for j in reversed(range(len(levels))))
         w = r["want"][key]
-        want = ("wanted: <b>" + esc(", ".join(w)) + "</b>" if w else '<span class="muted">complete</span>') \
+        want = ("wanted: <b>" + esc(", ".join(w)) + "</b>" if w else '<span class="muted">complete</span>' if at_top(c, key) else NO_MORE) \
             + (' <span class="st-u">— a copy is known, to fetch</span>' if kn < hi else "") \
             + (' <span class="muted">— a part of more is held</span>' if L["partly"] else "")
         rows.append(f'<div class="prow" title="{esc(LADDER_NOTE[key])}"><b>{esc(lab.capitalize())}</b><span class="st">{steps}</span>'
@@ -3472,9 +3494,9 @@ def ladder_matrix(cs: list[dict], rel: str) -> str:
                 cells.append('<td><i class="mc mu" title="upcoming"></i></td>')
                 continue
             w = rec(c)["want"][key]
-            below += bool(w)
+            below += not at_top(c, key)
             cells.append(f'<td><a class="mc lv-{lv_q(c, key)}" href="{rel}contest/{esc(c["id"])}.html#progress" title="{esc(c["id"])} — {esc(lab)}: '
-                         f'{esc(CV.level_label(key, lad(c, key)["held"]))}' + (f'; wanted: {esc(", ".join(w))}' if w else "") + '"></a></td>')
+                         f'{esc(held_words(c, key))}' + (f'; wanted: {esc(", ".join(w))}' if w else "") + '"></a></td>')
         body.append(f'<tr><td class="ml">{esc(lab)}</td>' + "".join(cells) + '<td class="mn">'
                     + (f"{below} below the top" if below else '<span class="muted">complete</span>') + "</td></tr>")
     return f'<div class="tw"><table class="mx nosort"><thead>{head}</thead><tbody>' + "".join(body) + "</tbody></table></div>"

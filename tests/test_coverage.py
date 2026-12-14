@@ -196,7 +196,7 @@ class LadderTests(unittest.TestCase):
         self.assertEqual(w({"id": "s-2001", "sources": [src("a", ["web"], True), src("b", ["report"], True)]}), "website")
         self.assertEqual(w({"id": "s-2001", "sources": [src("b", ["report"], True)]}), "report")
         self.assertEqual(w({"id": "s-2001", "sources": [src("a", ["web"])]}), CV.NOTHING)
-        self.assertEqual(w({"id": "s-1985", "sources": [src("b", ["report"], True)]}), "website")   # no website to have: the report is the whole of it
+        self.assertEqual(w({"id": "s-1985", "sources": [src("b", ["report"], True)]}), "report")   # no website to have, but a report is a report, not complete
         self.assertEqual(w({"id": "s-1985", "sources": []}), CV.NOTHING)
         c = {"id": "s-1985", "sources": []}
         self.assertEqual(cov([c]).record(c)["website"], "none")
@@ -223,6 +223,8 @@ class LadderTests(unittest.TestCase):
         self.assertEqual((w["results"], w["problems"], w["website"]), (["a scoreboard"], ["test data"], ["a copy of the website"]))
         c2 = {"id": "s-1985"}
         self.assertEqual(cov([c2]).record(c2)["want"]["website"], ["a report"])               # it had no website
+        c3 = {"id": "s-1985", "sources": [src("b", ["report"], True)]}
+        self.assertEqual(cov([c3]).record(c3)["want"]["website"], [])                         # nothing more to get
 
 
 if __name__ == "__main__":

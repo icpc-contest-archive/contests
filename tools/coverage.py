@@ -66,7 +66,8 @@ WEB_FROM = 1996
 # results   the results ladder as it is; a complete frozen scoreboard with nothing else counts as a team list
 # problems  package > statement, data, solutions > statement, data > statement > names > count only
 #           (a simplification: statement and solutions without data counts as statement)
-# website   website > report; for a contest that had no website, its report is the top
+# website   website > report; a contest that had no website stops at report: there is nothing more to get,
+#           but it is not at the top (ruling of 2026-12-14)
 # data      what, when, where — the official name, the day, the place:
 #             name, day, venue    all three, every site placed at its venue (an institution) or the contest ran online
 #             day and city        the day, and every site placed at least to its city (the name does not matter here)
@@ -299,7 +300,7 @@ class Coverage:
         w = self.where(c)
         return {"results": [] if res == "scoreboard" else ["any result"] if res == NOTHING else ["a scoreboard"],
                 "problems": [PROBLEM_WANT[L["problems"]["held"]]] if L["problems"]["held"] in PROBLEM_WANT else [],
-                "website": [] if web["held"] == "website" else ["a report"] if web.get("no_site")
+                "website": [] if web["held"] == "website" else ([] if web["held"] == "report" else ["a report"]) if web.get("no_site")
                 else ["a copy of the website"] if r["website"] == "no copy" else ["the website's address"],
                 "data": ([] if c.get("name") else ["the official name"]) + ([] if r["meta"]["date"] == "have" else ["the day"])
                 + ([PLACE_WANT[w]] if w < 3 else [])}
@@ -367,12 +368,13 @@ class Coverage:
         known = self._problem_level(would, pm["names"], listed)
         partly = any(st[k] == "some" for k in ("statement", "data", "solutions", "package")) or (held in ("count", NOTHING) and pm["names"] == "some")
         out["problems"] = {"held": held, "known": known, "partly": partly}
-        # website: website > report; where the contest had no website, its report is the whole of it
+        # website: website > report; where the contest had no website, a report is all there is to hold, and it counts
+        # as a report, not as complete (ruling of 2026-12-14)
         no_site = r["website"] == "none"
         reports = by_role(c, "report")
         rep_held = any(self.held(c, s) for s in reports)
         rep_known = rep_held or any(not self.lost(c, s) for s in reports)
-        top = lambda has: "website" if has and no_site else "report" if has else NOTHING
+        top = lambda has: "report" if has else NOTHING
         held = "website" if r["website"] == "held" else top(rep_held)
         web_known = r["website"] == "held" or any(not self.lost(c, s) for s in by_role(c, "web"))
         out["website"] = {"held": held, "known": "website" if web_known else top(rep_known), "partly": False, "no_site": no_site}
