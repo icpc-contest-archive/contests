@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/drop_administrative_sites_2026_12_12.py.
+# Maintained in-repo; last bulk edit: tools/apply_roles_runs9_12_2026_12_14.py.
 series:
   id: brazil-first-phase
   name: ICPC Brazil Sub-Regional (Primeira Fase)
@@ -673,7 +673,7 @@ contests:
       (brazil-YYYY / brazil-first-phase-2008+))
   - url: https://maratona.sbc.org.br/hist/2007/primeira-fase/res/cefetrn/cefetrn-res.ps
     roles:
-    - scoreboard
+    - standings
     scope: cefetrn
     note: published on the contest's site, linked from https://maratona.sbc.org.br/hist/2007/primeira-fase/res/cefetrn
       (added 2026-12-08); a scan, a browser print or a Word file whose text could not be extracted; not
@@ -715,7 +715,7 @@ contests:
     - brazil-first-phase/brazil-first-phase-2007/scoreboard/20261209-live-c1f84052/resultado_sede_caraguatatuba.pdf
   - url: https://maratona.sbc.org.br/hist/2007/primeira-fase/res/unb/unb.txt
     roles:
-    - scoreboard
+    - standings
     scope: unb
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2007/primeira-fase/res/unb
       (added 2026-12-08); checked 2026-12-09: a BOCA final scoreboard'
@@ -954,6 +954,14 @@ contests:
   - 'source removed: https://maratona.sbc.org.br/hist/2007/primeira-fase/res/ftec/bocadb.rar: the BOCA
     database of the contest, with the teams'' submissions; contest-system archives with submissions are
     not sources (Fredrik 2026-12-12)'
+  - 'https://maratona.sbc.org.br/hist/2007/primeira-fase/res/cefetrn/cefetrn-res.ps is now standings (was
+    scoreboard): PostScript print of the BOCA report page ''Final Scoreboard'' (Maratona de Programacao
+    da SBC - 1a Fase - 2007) with only the columns #, User, Name and Total for nine teams (description
+    round run10-2026-12-12, second reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2007/primeira-fase/res/unb/unb.txt is now standings (was scoreboard):
+    Text copy of the BOCA ''Final Scoreboard'' (Maratona de Programacao da SBC - 1a Fase - 2007) with
+    only #, User, Name and Total for eight teams (description round run10-2026-12-12, second reading;
+    applied 2026-12-14)'
 - id: brazil-first-phase-2008
   season: 2009
   name: 2008 South America/Brazil First Phase
@@ -1192,7 +1200,7 @@ contests:
     - brazil-first-phase/brazil-first-phase-2008/scoreboard/20261023-live-0b7d1c15/page.pdf
   - url: https://maratona.sbc.org.br/hist/2008/primeira-fase/resultados/pauloafonso/scorePauloAfonso.pdf
     roles:
-    - scoreboard
+    - standings
     scope: pauloafonso
     note: 'linked from https://maratona.sbc.org.br/hist/2008/primeira-fase as ''Resultados''; read 2026-12-08:
       the results it was added as'
@@ -1224,7 +1232,7 @@ contests:
     url_checked: '2026-12-12'
   - url: https://maratona.sbc.org.br/hist/2008/primeira-fase/resultados/manaus/manaus.php.htm
     roles:
-    - scoreboard
+    - standings
     scope: manaus
     note: 'linked from https://maratona.sbc.org.br/hist/2008/primeira-fase as ''Resultados''; read 2026-12-08:
       the results it was added as'
@@ -1265,6 +1273,7 @@ contests:
   - url: https://maratona.sbc.org.br/hist/2008/primeira-fase/resultados/belohorizonte/PAGE/index_maratona.html
     roles:
     - report
+    - teams
     scope: belohorizonte
     note: 'linked from https://maratona.sbc.org.br/hist/2008/primeira-fase as ''Fotos''; read 2026-12-08:
       a short report of the site''s contest, no scoreboard'
@@ -1296,7 +1305,7 @@ contests:
     - brazil-first-phase/brazil-first-phase-2008/scoreboard/20261023-live-c59ff6fb/page.html
   - url: https://maratona.sbc.org.br/hist/2008/primeira-fase/resultados/pocosdecaldas/PUCMinasPocosDeCaldasFinalScore.htm
     roles:
-    - scoreboard
+    - standings
     scope: pocosdecaldas
     note: 'linked from https://maratona.sbc.org.br/hist/2008/primeira-fase as ''Resultados''; read 2026-12-08:
       the results it was added as'
@@ -1446,6 +1455,22 @@ contests:
     was scoreboard, now report: a short report of the site''s contest, no scoreboard (read 2026-12-08)'
   - 'https://maratona.sbc.org.br/hist/2008/primeira-fase/resultados/ribeiraopreto/final.txt was scoreboard,
     now rankings: one line: one team''s result (read 2026-12-08)'
+  - 'https://maratona.sbc.org.br/hist/2008/primeira-fase/resultados/pauloafonso/scorePauloAfonso.pdf is
+    now standings (was scoreboard): BOCA final scoreboard of the pauloafonso site with columns #, User,
+    Name, Total only: rank, problems solved and time, no per-problem cells (description round run10-2026-12-12,
+    second reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2008/primeira-fase/resultados/manaus/manaus.php.htm is now standings
+    (was scoreboard): BOCA final scoreboard of the manaus site with columns #, User, Name, Total only:
+    rank, problems solved and time, no per-problem cells (description round run10-2026-12-12, second reading;
+    applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2008/primeira-fase/resultados/belohorizonte/PAGE/index_maratona.html
+    is now report/teams (was report): Page ''Maratona de Programação'' of the Faculdade Metropolitana
+    reporting the Belo Horizonte site''s contest of Saturday 20 September and listing its three teams
+    with members; no results (description round run10-2026-12-12, second reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2008/primeira-fase/resultados/pocosdecaldas/PUCMinasPocosDeCaldasFinalScore.htm
+    is now standings (was scoreboard): BOCA final scoreboard of the pocosdecaldas site with columns #,
+    User, Name, Total only: rank, problems solved and time, no per-problem cells (description round run10-2026-12-12,
+    second reading; applied 2026-12-14)'
   notes: 361 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)
 - id: brazil-first-phase-2009
   season: 2010
@@ -1591,7 +1616,7 @@ contests:
     - brazil-first-phase/brazil-first-phase-2009/scoreboard/20261209-live-424d18c1/page.pdf
   - url: https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/araras/score(2).pdf
     roles:
-    - scoreboard
+    - standings
     scope: araras
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/araras/
       (added 2026-12-08); checked 2026-12-09: a BOCA final scoreboard'
@@ -1630,7 +1655,7 @@ contests:
     - brazil-first-phase/brazil-first-phase-2009/scoreboard/20261209-live-00b8c0f2/page.pdf
   - url: https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/erechim/scoreboard(2).pdf
     roles:
-    - scoreboard
+    - standings
     scope: erechim
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/erechim/
       (added 2026-12-08); checked 2026-12-09: a BOCA final scoreboard'
@@ -1640,7 +1665,7 @@ contests:
     - brazil-first-phase/brazil-first-phase-2009/scoreboard/20261209-live-bf930da9/page.pdf
   - url: https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/goiania/scoreboard.pdf
     roles:
-    - scoreboard
+    - standings
     scope: goiania
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/goiania/
       (added 2026-12-08); checked 2026-12-09: a BOCA final scoreboard'
@@ -1671,7 +1696,7 @@ contests:
     - brazil-first-phase/brazil-first-phase-2009/scoreboard/20261209-live-e1445177/PlacarFinal.pdf
   - url: https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/portovelho/Rank.doc
     roles:
-    - scoreboard
+    - standings
     scope: portovelho
     note: published on the contest's site, linked from https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/portovelho/
       (added 2026-12-08); a scan, a browser print or a Word file whose text could not be extracted; not
@@ -1760,6 +1785,7 @@ contests:
     scope: practice session
   - url: https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/campinagrande/placar-final-campina-grande.rar
     roles:
+    - scoreboard
     - report
     scope: campinagrande
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/campinagrande/
@@ -1769,7 +1795,7 @@ contests:
     url_checked: '2026-12-09'
   - url: https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/cascavel/PlacarCascavel2009.rar
     roles:
-    - report
+    - scoreboard
     scope: cascavel
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/cascavel/
       (added 2026-12-08); checked 2026-12-09: listed, not unpacked: saved judge pages of the site (scoreboard)'
@@ -1777,6 +1803,7 @@ contests:
     url_checked: '2026-12-09'
   - url: https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/curitiba/resultadosCuritiba.zip
     roles:
+    - scoreboard
     - report
     scope: curitiba
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/curitiba/
@@ -1867,6 +1894,7 @@ contests:
     url_checked: '2026-12-09'
   - url: https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/novaiguacu/relatorio.rar
     roles:
+    - scoreboard
     - report
     scope: novaiguacu
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/novaiguacu/
@@ -1876,6 +1904,7 @@ contests:
     url_checked: '2026-12-09'
   - url: https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/paracatu/finalMaratona.rar
     roles:
+    - scoreboard
     - report
     scope: paracatu
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/paracatu/
@@ -1917,6 +1946,43 @@ contests:
     hunt 2026-10-22]'
   - https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/saopaulo/Report%20Page.pdf was
     filed as report from its name; its copy is a BOCA final scoreboard (scoreboard; read 2026-12-09)
+  - 'https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/araras/score(2).pdf is now standings
+    (was scoreboard): One-page BOCA ''Final Scoreboard'' with columns #, User, Name, Total only for 3
+    teams: no per-problem cells, so standings (description round run10-2026-12-12, second reading; applied
+    2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/erechim/scoreboard(2).pdf is now
+    standings (was scoreboard): BOCA ''Contest - Site Erechim'' Final Scoreboard with only #, User, Name,
+    Total for 19 rows: no per-problem cells, so standings (description round run10-2026-12-12, second
+    reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/goiania/scoreboard.pdf is now
+    standings (was scoreboard): BOCA ''XIV Maratona de Programacao - Sede Goiania - Site'' Final Scoreboard
+    with only #, User, Name, Total for 11 teams: standings (description round run10-2026-12-12, second
+    reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/portovelho/Rank.doc is now standings
+    (was scoreboard): Word file with a PC^2 9.1.2 table Rank, Name, Solved, Time for 13 teams: no per-problem
+    detail, so standings (description round run10-2026-12-12, second reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/campinagrande/placar-final-campina-grande.rar
+    is now scoreboard/report (was report): The RAR holds saved BOCA ''Maratona UFCG - Site'' pages: a
+    detailed Final Scoreboard of 10 teams on A-H with tries/time, the short scoreboard, a run list of
+    149 runs, 78 tasks and 3 clarifications (description round run10-2026-12-12, second reading; applied
+    2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/cascavel/PlacarCascavel2009.rar
+    is now scoreboard (was report): The RAR holds one saved page ''Mooshak: Maratona_2009 ranking'' ranking
+    4 teams on problems A-H with acceptance times and rejected tries, UEM Cappuccino first with 4 (description
+    round run10-2026-12-12, second reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/curitiba/resultadosCuritiba.zip
+    is now scoreboard/report (was report): The ZIP holds saved BOCA ''Brazilian First Phase - Site'' pages
+    including the detailed Final Scoreboard of 12 teams on Problema A-H with tries/time, plus run, clarification
+    and task lists (description round run10-2026-12-12, second reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/novaiguacu/relatorio.rar is now
+    scoreboard/report (was report): The RAR holds eight saved BOCA ''Maratona de Programacao - UNIG''
+    pages, among them the Final Scoreboard of 3 teams on A-H with tries/time, a run list of 43 runs and
+    a start/stop log of 19/Sep/2009 (description round run10-2026-12-12, second reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2009/primeira-fase/primeirafase09/paracatu/finalMaratona.rar is
+    now scoreboard/report (was report): The RAR holds saved BOCA ''Contest - Site'' pages, among them
+    a Final Scoreboard of 5 teams and a score account on problems ataque to laser with tries/time, 32
+    runs, 12 clarifications and a start/stop log of 19/Sep/2009 (description round run10-2026-12-12, second
+    reading; applied 2026-12-14)'
   notes: 412 teams; from icpc-history master_contests (family ruling 2026-09-04)
 - id: brazil-first-phase-2010
   season: 2011
@@ -2130,7 +2196,7 @@ contests:
     - brazil-first-phase/brazil-first-phase-2010/scoreboard/20261209-live-9e086714/page.html
   - url: https://maratona.sbc.org.br/hist/2010/primeira-fase/saopaulo/Maratona_final_IFSP_2010-1.pdf
     roles:
-    - scoreboard
+    - standings
     scope: saopaulo
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2010/primeira-fase/saopaulo
       (added 2026-12-08); checked 2026-12-09: a BOCA final scoreboard'
@@ -2259,6 +2325,10 @@ contests:
   - https://maratona.sbc.org.br/hist/2010/primeira-fase/portovelho/Resultado%20Sede%20Porto%20Velho%20-%20RO.odt
     was filed as scoreboard from its name; its copy is the site's results (totals only) (standings; read
     2026-12-09)
+  - 'https://maratona.sbc.org.br/hist/2010/primeira-fase/saopaulo/Maratona_final_IFSP_2010-1.pdf is now
+    standings (was scoreboard): Two-page BOCA printout headed ''Final Scoreboard'' whose table has only
+    the columns #, User, Name and Total, for 38 teams (read by OCR) (description round run10-2026-12-12,
+    second reading; applied 2026-12-14)'
   notes: 432 teams; from icpc-history master_contests (family ruling 2026-09-04)
 - id: brazil-first-phase-2011
   season: 2012
@@ -2374,7 +2444,7 @@ contests:
       is held in icpc-problem-archive/brazil-first-phase-2011
   - url: https://maratona.sbc.org.br/hist/2011/primeira-fase/erechim/score.pdf
     roles:
-    - scoreboard
+    - standings
     scope: erechim
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2011/primeira-fase/erechim
       (added 2026-12-08); checked 2026-12-09: a BOCA final scoreboard'
@@ -2394,7 +2464,7 @@ contests:
     - brazil-first-phase/brazil-first-phase-2011/scoreboard/20261209-live-a9d805cc/page.pdf
   - url: https://maratona.sbc.org.br/hist/2011/primeira-fase/lavras/finalScoreboard.pdf
     roles:
-    - scoreboard
+    - standings
     scope: lavras
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2011/primeira-fase/lavras
       (added 2026-12-08); checked 2026-12-09: a BOCA final scoreboard'
@@ -2571,6 +2641,7 @@ contests:
     scope: practice session
   - url: https://maratona.sbc.org.br/hist/2011/primeira-fase/aracatuba/results-Aracatuba.rar
     roles:
+    - scoreboard
     - report
     scope: aracatuba
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2011/primeira-fase/aracatuba
@@ -2580,7 +2651,7 @@ contests:
     url_checked: '2026-12-09'
   - url: https://maratona.sbc.org.br/hist/2011/primeira-fase/cuiaba/resultsCuiaba.rar
     roles:
-    - report
+    - scoreboard
     scope: cuiaba
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2011/primeira-fase/cuiaba
       (added 2026-12-08); checked 2026-12-09: listed, not unpacked: saved judge pages of the site (scoreboard)'
@@ -2596,7 +2667,7 @@ contests:
     url_checked: '2026-12-09'
   - url: https://maratona.sbc.org.br/hist/2011/primeira-fase/juizdefora/html.rar
     roles:
-    - report
+    - scoreboard
     scope: juizdefora
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2011/primeira-fase/juizdefora
       (added 2026-12-08); checked 2026-12-09: listed, not unpacked: saved judge pages of the site (scoreboard)'
@@ -2612,6 +2683,7 @@ contests:
     url_checked: '2026-12-09'
   - url: https://maratona.sbc.org.br/hist/2011/primeira-fase/lavras/resultados_Lavras.rar
     roles:
+    - scoreboard
     - report
     scope: lavras
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2011/primeira-fase/lavras
@@ -2621,7 +2693,7 @@ contests:
     url_checked: '2026-12-09'
   - url: https://maratona.sbc.org.br/hist/2011/primeira-fase/parnaiba/resultado_maratona.rar
     roles:
-    - report
+    - scoreboard
     scope: parnaiba
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2011/primeira-fase/parnaiba
       (added 2026-12-08); checked 2026-12-09: listed, not unpacked: saved judge pages of the site (scoreboard)'
@@ -2677,6 +2749,7 @@ contests:
     url_checked: '2026-12-09'
   - url: https://maratona.sbc.org.br/hist/2011/primeira-fase/sorocaba/SorocabaReports.tar
     roles:
+    - scoreboard
     - report
     scope: sorocaba
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2011/primeira-fase/sorocaba
@@ -2686,6 +2759,7 @@ contests:
     url_checked: '2026-12-09'
   - url: https://maratona.sbc.org.br/hist/2011/primeira-fase/vitoria/Resultado_Vitoria_ES.rar
     roles:
+    - scoreboard
     - report
     scope: vitoria
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2011/primeira-fase/vitoria
@@ -2729,6 +2803,7 @@ contests:
     url_checked: '2026-12-09'
   - url: https://maratona.sbc.org.br/hist/2011/primeira-fase/portovelho/reports.rar
     roles:
+    - scoreboard
     - report
     scope: portovelho
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2011/primeira-fase/portovelho
@@ -2758,6 +2833,46 @@ contests:
   - https://maratona.sbc.org.br/hist/2011/primeira-fase/vassouras/Sede-USS-Vassouras2011-Summary%20-%20Programming%20Contest.pdf
     was filed as report from its name; its copy is the PC² summary of the site (rank, solved, time, per-problem
     cells) (scoreboard; read 2026-12-09)
+  - 'https://maratona.sbc.org.br/hist/2011/primeira-fase/erechim/score.pdf is now standings (was scoreboard):
+    One-page BOCA ''Contest - Site'' Final Scoreboard of 23 teams giving only rank, login, name and number
+    solved with total time, no per-problem columns (description round run10-2026-12-12, second reading;
+    applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2011/primeira-fase/lavras/finalScoreboard.pdf is now standings (was
+    scoreboard): One-page BOCA ''The 2011 South America/Brazil First Phase - Fagammon'' scoreboard of
+    18 teams with only rank, user, name and total, no per-problem columns (description round run10-2026-12-12,
+    second reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2011/primeira-fase/aracatuba/results-Aracatuba.rar is now scoreboard/report
+    (was report): The RAR holds four saved BOCA pages of ''XVI Maratona de Programacao 2011 - Maratona
+    - Site'': short and detailed final scoreboards of 17 teams (A-I tries/time), a run list of 185 runs
+    and 9 clarifications (description round run10-2026-12-12, second reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2011/primeira-fase/cuiaba/resultsCuiaba.rar is now scoreboard (was
+    report): The RAR holds two saved BOCA ''Maratona de Programação SBC - 1a. Fase - Site'' Final Scoreboard
+    pages, short and detailed (A-I tries/time), of 4 UFMT teams (description round run10-2026-12-12, second
+    reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2011/primeira-fase/juizdefora/html.rar is now scoreboard (was report):
+    The RAR holds five PC² 9.1.5 HTML pages (summary, full, sumatt, sumtime, fullnums) ranking 13 teams
+    on problems A-I with attempts and times, last updated Sat Sep 17 18:58:38 BRT 2011 (description round
+    run10-2026-12-12, second reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2011/primeira-fase/lavras/resultados_Lavras.rar is now scoreboard/report
+    (was report): The RAR holds three saved BOCA pages of ''The 2011 South America/Brazil First Phase
+    - Fagammon'': short and detailed final scoreboards of 18 teams (Problema A-I tries/time) and the run
+    list of 161 runs (description round run10-2026-12-12, second reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2011/primeira-fase/parnaiba/resultado_maratona.rar is now scoreboard
+    (was report): The RAR holds one saved BOCA Judge''s Page score tab (''contest not running'') ranking
+    10 teams on problems acido to incidente, Uespi 40 first with 2 (114) (description round run10-2026-12-12,
+    second reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2011/primeira-fase/sorocaba/SorocabaReports.tar is now scoreboard/report
+    (was report): The tar holds five saved BOCA pages of ''MARATONA REGIONAL FASE I - ETAPA REGIONAL -
+    SOROCABA'': Final Scoreboard of 24 teams on A-I, run list of 308 runs, 25 clarifications, statistics
+    and start/stop log (description round run10-2026-12-12, second reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2011/primeira-fase/vitoria/Resultado_Vitoria_ES.rar is now scoreboard/report
+    (was report): The RAR holds a saved BOCA ''Maratona Regional 2011 - Contest'' Final Scoreboard of
+    7 teams (UFES, FAESA, CCA-UFES) on A-I and a run list of 65 runs (description round run10-2026-12-12,
+    second reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2011/primeira-fase/portovelho/reports.rar is now scoreboard/report
+    (was report): The RAR holds the eleven PC² 9.1.6 report files of 18 Sep 2011, among them two Standings
+    XML reports ranking 12 teams with per-problem attempts and times (description round run10-2026-12-12,
+    second reading; applied 2026-12-14)'
   notes: 536 teams; from icpc-history master_contests (family ruling 2026-09-04)
 - id: brazil-first-phase-2012
   season: 2013
@@ -2966,6 +3081,7 @@ contests:
   - url: https://maratona.sbc.org.br/hist/2012/primeira-fase/solucoes.pdf
     roles:
     - problemset
+    - editorial
     url_state: live
     url_checked: '2026-11-23'
     note: 'found inside https://maratona.sbc.org.br/hist/2012/index.html by the content check Moved from
@@ -2999,7 +3115,7 @@ contests:
     url_checked: '2026-12-09'
   - url: https://maratona.sbc.org.br/hist/2012/primeira-fase/Santos/Score_Santos.zip
     roles:
-    - report
+    - scoreboard
     scope: santos
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2012/primeira-fase/Santos/
       (added 2026-12-08); checked 2026-12-09: listed, not unpacked: saved judge pages of the site ()'
@@ -3022,6 +3138,14 @@ contests:
   - 'https://maratona.sbc.org.br/hist/2012/primeira-fase/solucoes.pdf was filed as editorial; it is "Caderno
     de Problemas e Soluções" (problem and solution booklet), each problem''s statement with its solution:
     problemset, statement and solutions (read 2026-12-10)'
+  - 'https://maratona.sbc.org.br/hist/2012/primeira-fase/solucoes.pdf is now problemset/editorial (was
+    problemset): 28-page ''Caderno de Problemas e Soluções'' dated 15 de Setembro de 2012 with problems
+    A-L matching the pack''s list, each followed by a ''Solução'' section (description round run10-2026-12-12,
+    second reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2012/primeira-fase/Santos/Score_Santos.zip is now scoreboard (was
+    report): The zip holds one saved BOCA admin score page with 28 teams against problems A-L (tries/time
+    per problem), i.e. a scoreboard rather than a report (description round run10-2026-12-12, second reading;
+    applied 2026-12-14)'
   notes: 547 teams; from icpc-history master_contests (family ruling 2026-09-04)
 - id: brazil-first-phase-2013
   season: 2014
@@ -3141,7 +3265,7 @@ contests:
     - brazil-first-phase/brazil-first-phase-2013/scoreboard/20261209-live-1139882c/final_scoreboard_campinas.pdf
   - url: https://maratona.sbc.org.br/hist/2013/primeira-fase/prim-fase2013/campinas/rum_list_campinas.pdf
     roles:
-    - scoreboard
+    - report
     scope: campinas
     note: published on the contest's site, linked from https://maratona.sbc.org.br/hist/2013/primeira-fase/prim-fase2013/campinas
       (added 2026-12-08); a scan, a browser print or a Word file whose text could not be extracted; not
@@ -3162,7 +3286,7 @@ contests:
     - brazil-first-phase/brazil-first-phase-2013/scoreboard/20261209-live-14a41245/page.pdf
   - url: https://maratona.sbc.org.br/hist/2013/primeira-fase/prim-fase2013/crato/Scoreboard.pdf
     roles:
-    - scoreboard
+    - standings
     scope: crato
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2013/primeira-fase/prim-fase2013/crato
       (added 2026-12-08); checked 2026-12-09: a BOCA final scoreboard'
@@ -3192,7 +3316,7 @@ contests:
     - brazil-first-phase/brazil-first-phase-2013/scoreboard/20261209-live-57ffe1f0/page.pdf
   - url: https://maratona.sbc.org.br/hist/2013/primeira-fase/prim-fase2013/olinda/Final%20Scoreboard.pdf
     roles:
-    - scoreboard
+    - standings
     scope: olinda
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2013/primeira-fase/prim-fase2013/olinda
       (added 2026-12-08); checked 2026-12-09: a BOCA final scoreboard'
@@ -3428,6 +3552,7 @@ contests:
   - url: https://maratona.sbc.org.br/hist/2013/primeira-fase/prim-fase2013/belem/relato%cc%81rio.txt
     roles:
     - report
+    - scoreboard
     scope: belem
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2013/primeira-fase/prim-fase2013/belem
       (added 2026-12-08); checked 2026-12-09: a PC² report of the site'
@@ -3500,7 +3625,7 @@ contests:
     url_checked: '2026-12-09'
   - url: https://maratona.sbc.org.br/hist/2013/primeira-fase/prim-fase2013/saopaulo/Report%20Page%203.pdf
     roles:
-    - scoreboard
+    - standings
     scope: saopaulo
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2013/primeira-fase/prim-fase2013/saopaulo
       (added 2026-12-08); checked 2026-12-09: a BOCA final scoreboard'
@@ -3565,6 +3690,7 @@ contests:
     url_checked: '2026-12-09'
   - url: https://maratona.sbc.org.br/hist/2013/primeira-fase/prim-fase2013/vitoria/BocaPages.zip
     roles:
+    - scoreboard
     - report
     scope: vitoria
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2013/primeira-fase/prim-fase2013/vitoria
@@ -3592,6 +3718,30 @@ contests:
   - https://maratona.sbc.org.br/hist/2013/primeira-fase/prim-fase2013/saopaulo/Report%20Page%208.pdf was
     filed as report from its name; its copy is the BOCA scoreboard as it stood before the end ('as of
     … minutes to go') (frozen_scoreboard; read 2026-12-09)
+  - 'https://maratona.sbc.org.br/hist/2013/primeira-fase/prim-fase2013/campinas/rum_list_campinas.pdf
+    is now report (was scoreboard): OCR of the 20 scanned pages shows the BOCA ''Run List'' (run, site,
+    user, time, problem, language, filename, status, judge, answer), not a scoreboard; the last run is
+    number 411 (description round run10-2026-12-12, second reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2013/primeira-fase/prim-fase2013/crato/Scoreboard.pdf is now standings
+    (was scoreboard): One-page BOCA ''Final Scoreboard'' of ''Contest IFCE Crato - Site'' with only the
+    columns #, User, Name and Total: no per-problem cells (description round run10-2026-12-12, second
+    reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2013/primeira-fase/prim-fase2013/olinda/Final%20Scoreboard.pdf is
+    now standings (was scoreboard): One-page BOCA ''Final Scoreboard'' with only the columns #, User,
+    Name and Total for 25 teams: no per-problem cells (description round run10-2026-12-12, second reading;
+    applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2013/primeira-fase/prim-fase2013/belem/relato%cc%81rio.txt is now
+    report/scoreboard (was report): Text of the PC² 9.2.1 ''All Reports'' report: accounts, clarifications,
+    runs, problems and a Standings XML with per-team, per-problem attempts and solution times for nine
+    teams (description round run10-2026-12-12, second reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2013/primeira-fase/prim-fase2013/saopaulo/Report%20Page%203.pdf
+    is now standings (was scoreboard): Two-page BOCA ''Final Scoreboard'' with only the columns #, User,
+    Name and Total for 36 teams: no per-problem cells, and the Name column is empty (description round
+    run10-2026-12-12, second reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2013/primeira-fase/prim-fase2013/vitoria/BocaPages.zip is now scoreboard/report
+    (was report): Zip archive of three saved BOCA pages headed ''Maratona - Site'': a Final Scoreboard
+    with columns A-J for ten teams, a Run List and a Clarification List (description round run10-2026-12-12,
+    second reading; applied 2026-12-14)'
   notes: 586 teams; from icpc-history master_contests (family ruling 2026-09-04)
 - id: brazil-first-phase-2014
   season: 2015
@@ -4211,7 +4361,7 @@ contests:
     - brazil-first-phase/brazil-first-phase-2015/scoreboard/20261209-live-1b50ad28/page.pdf
   - url: https://maratona.sbc.org.br/hist/2015/primeira-fase/manaus/Scoreboard%20-%20UFAM.pdf
     roles:
-    - scoreboard
+    - standings
     scope: manaus
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2015/primeira-fase/manaus/
       (added 2026-12-08); checked 2026-12-09: a BOCA final scoreboard'
@@ -4231,7 +4381,7 @@ contests:
     - brazil-first-phase/brazil-first-phase-2015/scoreboard/20261209-live-24a3d24a/marilia.pdf
   - url: https://maratona.sbc.org.br/hist/2015/primeira-fase/natal/natal_scoreboard_2015.pdf
     roles:
-    - scoreboard
+    - standings
     scope: natal
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2015/primeira-fase/natal/
       (added 2026-12-08); checked 2026-12-09: a BOCA final scoreboard'
@@ -4251,7 +4401,7 @@ contests:
     - brazil-first-phase/brazil-first-phase-2015/scoreboard/20261209-live-46fe4465/page.pdf
   - url: https://maratona.sbc.org.br/hist/2015/primeira-fase/olinda/Scoreboard.pdf
     roles:
-    - scoreboard
+    - standings
     scope: olinda
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2015/primeira-fase/olinda/
       (added 2026-12-08); checked 2026-12-09: a BOCA final scoreboard'
@@ -4665,7 +4815,7 @@ contests:
     url_checked: '2026-12-09'
   - url: https://maratona.sbc.org.br/hist/2015/primeira-fase/araras/Araras-Report%20Page-2.pdf
     roles:
-    - scoreboard
+    - standings
     scope: araras
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2015/primeira-fase/araras/
       (added 2026-12-08); checked 2026-12-09: a BOCA final scoreboard'
@@ -4721,7 +4871,7 @@ contests:
     url_checked: '2026-12-09'
   - url: https://maratona.sbc.org.br/hist/2015/primeira-fase/riodejaneiro/Report%20Page.pdf
     roles:
-    - scoreboard
+    - standings
     scope: riodejaneiro
     note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2015/primeira-fase/riodejaneiro/
       (added 2026-12-08); checked 2026-12-09: a BOCA final scoreboard'
@@ -4874,6 +5024,23 @@ contests:
     problem (B in the repo): a per-problem source (2026-12-10)'
   - 'https://maratona.sbc.org.br/hist/2015/primeira-fase/tests_warmup/C.zip holds the data of one practice
     problem (C in the repo): a per-problem source (2026-12-10)'
+  - 'https://maratona.sbc.org.br/hist/2015/primeira-fase/manaus/Scoreboard%20-%20UFAM.pdf is now standings
+    (was scoreboard): Two-page BOCA ''Final Scoreboard'' whose table has only #, User, Name and Total,
+    for 24 teams (description round run10-2026-12-12, second reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2015/primeira-fase/natal/natal_scoreboard_2015.pdf is now standings
+    (was scoreboard): One-page BOCA ''Final Scoreboard'' of ''Contest - Site'' whose table has only #,
+    User, Name and Total, for 16 teams (description round run10-2026-12-12, second reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2015/primeira-fase/olinda/Scoreboard.pdf is now standings (was scoreboard):
+    One-page BOCA report of ''Olinda-PE'' whose table has only #, User, Name and Total, for 28 teams (description
+    round run10-2026-12-12, second reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2015/primeira-fase/araras/Araras-Report%20Page-2.pdf is now standings
+    (was scoreboard): Two-page BOCA ''Final Scoreboard'' of ''Maratona SBC 2015 - 1a Fase - Araras - Site''
+    whose table has only #, User, Name and Total, for 31 teams (description round run10-2026-12-12, second
+    reading; applied 2026-12-14)'
+  - 'https://maratona.sbc.org.br/hist/2015/primeira-fase/riodejaneiro/Report%20Page.pdf is now standings
+    (was scoreboard): Two-page BOCA ''Final Scoreboard'' of ''Maratona da SBC Primeira Fase - Site'' whose
+    table has only #, User, Name and Total, for 35 teams and 2 test accounts (description round run10-2026-12-12,
+    second reading; applied 2026-12-14)'
   notes: 639 teams; from icpc-history master_contests (family ruling 2026-09-04)
 - id: brazil-first-phase-2016
   season: 2017

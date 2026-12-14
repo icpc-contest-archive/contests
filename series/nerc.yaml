@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/drop_administrative_sites_2026_12_12.py.
+# Maintained in-repo; last bulk edit: tools/apply_roles_runs9_12_2026_12_14.py.
 series:
   id: nerc
   name: ICPC Northern Eurasia Finals
@@ -798,7 +798,7 @@ contests:
     note: found by the data scan 2026-11-23 (sibling nerc-2026 pattern (nerc.itmo.ru/regional/nef-2026.html))
   - url: https://nerc.itmo.ru/archive/2025/standings.html
     roles:
-    - scoreboard
+    - frozen_scoreboard
     as_of: '20251217124200'
     archived:
     - nerc/nerc-2025/scoreboard/20251217-wayback-ceb62641/standings.html
@@ -863,6 +863,10 @@ contests:
   - date 2025-12-17 read from https://news.itmo.ru/en/news/14646 (data scan 2026-11-23)
   - location St. Petersburg, Novosibirsk, Almaty, Tbilisi read from https://neerc.ifmo.ru/archive/2025/nef-2025-statement.pdf
     (data scan 2026-11-23)
+  - 'https://nerc.itmo.ru/archive/2025/standings.html is now frozen_scoreboard (was scoreboard): The page
+    headed ''ICPC 2025—2026, NERC — Northern Eurasia Finals'' has the status line ''over, frozen'' and
+    403 cells shown as a question mark with a number instead of a result, in 265 of the 318 team rows
+    (description round run12-2026-12-12, second reading; applied 2026-12-14)'
 - id: nerc-2026
   status: upcoming
   season: 2027
