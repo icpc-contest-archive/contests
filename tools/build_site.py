@@ -3912,7 +3912,7 @@ def build(out: Path):
     # a crawl seeded from a document that is not a website source (a PDF, a results page) is not a website
     COV = CV.Coverage(series_docs, SETS, held=src_held, placed=lambda c: bool(held_at(c)[0]),
                       web_held=lambda c: any(src_held(c, s) and COV.web_kind(c, s) == "own" for s in by_role(c, "web")),   # the card follows the Website section: a held copy of a web source
-                      lost=lambda c, s: bool(avail(s["url"], c["id"], s)["lost"]),   # a lost source is not a copy we could fetch (the known level of a ladder)
+                      lost=lambda c, s: bool(avail(s["url"], c["id"], s)["lost"]) or lid(s["url"]) in EMPTY_STANDINGS or lid(s["url"]) in HELD_IN,   # a lost source, an empty CMS standings page, or a pack kept in the problem archive (never captured here) is not a copy we could fetch (the known level of a ladder)
                       where=where_known)
 
     # ---- contests, series, seasons ----

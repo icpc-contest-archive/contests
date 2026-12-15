@@ -278,8 +278,13 @@ class Coverage:
                 out[key] = "link only"
             else:
                 out[key] = "not recorded" if unknown else "not held"
-            if reach is not None and out[key] != "all" and any(not (self._counts(s) and self.held(c, s)) and not self.lost(c, s) for c, s in giving):
-                reach.add(key)
+            if reach is not None and out[key] != "all":
+                # the component is within reach when fetching every source we could still fetch would complete it, by the
+                # same rule as above (a copy of some problems' files does not complete the set)
+                could = [(c, s) for c, s in giving if self._counts(s) and (self.held(c, s) or not self.lost(c, s))]
+                if len(could) > len(mine) and (whole_set([s for _c, s in could if "problemset" in s["roles"]]) or (
+                        total and len({self._problem_of(doc, c, s) for c, s in could if "problemset" not in s["roles"]}) >= total)):
+                    reach.add(key)
         eds = [(c, s) for c, s in srcs if "editorial" in s["roles"]]
         out["editorial"] = "all" if any(self.held(c, s) for c, s in eds) else "link only" if eds else "not held"
         return out
