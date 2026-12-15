@@ -17,6 +17,10 @@ An address that several problems of the set share is not one problem's (2026-12-
 Before, both were given the role `problem` and the first problem's letter, which put back what a role
 correction or the refiling of a whole-set file had taken away.
 
+Luogu's pages are sources like any other judge's (ruled 2026-12-14; they are not primary sources): the page
+shows Luogu's machine translation into Chinese, and the statement as the contest set it is in the page's data
+(archive/tools/luogu_statements.py writes it out beside the copy). The source's note says so.
+
 Only held copies (option 1 of the ruling). A judge link we hold no copy of stays a link - whether
 every judge link should be a source is an open question (reports/open-questions.md in the project).
 Safe to run again: it adds what is missing and changes nothing else.
@@ -35,6 +39,13 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import build_site as B  # noqa: E402
 from catalogue import add_source, dump_series, find_source, load_series, set_letters  # noqa: E402
+
+
+# what a reader should know about a judge's copies; goes into the note of a source the tool adds
+JUDGE_NOTE = {
+    "luogu": "a copy on Luogu, not a primary source: the page shows Luogu's machine translation into Chinese; the "
+             "statement as the contest set it is in the page's data, written out beside our copy (statement.<locale>.md)",
+}
 
 
 def good_copy(url: str):
@@ -97,7 +108,8 @@ def main() -> int:
                     if find_source(c, addr) is not None and "problem" in find_source(c, addr)["roles"]:
                         stats["already a source"] += 1
                         continue
-                    add_source(c, addr, "problem", judge=j["judge"], problem=str(letter) if letter else None, contains=["statement"], as_of=as_of)
+                    add_source(c, addr, "problem", judge=j["judge"], problem=str(letter) if letter else None, contains=["statement"],
+                               as_of=as_of, note=JUDGE_NOTE.get(j["judge"]))
                     stats[f"source added: {j['judge']}"] += 1
                     if not letter:
                         stats["added without a letter (the contest's lettering is not recorded)"] += 1
