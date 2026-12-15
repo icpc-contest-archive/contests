@@ -442,9 +442,21 @@ simplification, and that is accepted.
 - **Problems** — package > statement, data, solutions > statement, data > statement > names >
   count only. Held for every problem of the contest, or not at that level; statements and solutions
   without data count as statement. `partly`: a part of a higher level is held.
-- **Website** — website > report. A contest that had no website (`none: [web]`, or a season before
-  `coverage.WEB_FROM` with no `web` source: the website answer is then *none* without anyone
-  marking it) counts by its report alone, and with the report held it is at the top.
+- **Website** — website > report (rulings of 2026-12-14). A contest marked as having had no website
+  (`none: [web]`: somebody looked) can reach *report* at most: there is nothing more to get, but it
+  is not complete. The year alone never says there was none: an unmarked contest with no `web`
+  source wants the website's address. A page that three or more contests of one season cite as
+  their website is the season's hub and counts as a report; a series site cited over three or more
+  seasons counts for an edition only as a snapshot of that edition's season (`as_of`).
+- **Results, a part only** — a result that covers only a part of the contest counts as what it
+  gives in full: a partial scoreboard, standings or rankings as *winners*, a partial team list as
+  nothing; `partly` then says a part of a higher level is held.
+- **Unconfirmed** — `unconfirmed: [date]`, `[place]`: a day we chose by rule or a place known only
+  from an announcement counts on the contest data ladder but never at its top level; what is wanted
+  is then "the day, confirmed" or "the place, confirmed".
+- **A part of a set** — a set-level file with a `scope` that is not one of the contest's divisions
+  does not make a component complete; a set whose components are complete but whose problem count
+  is unknown wants "the problem count".
 - **Contest data** — *what, when, where* (ruling of 2026-12-11, replacing a count of fields):
   **name, day, venue** (the official name, the full date, and every site placed at its venue, an
   institution, or the contest ran online) > **day and city** (the day, and every site placed at

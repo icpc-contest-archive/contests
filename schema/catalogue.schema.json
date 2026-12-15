@@ -119,6 +119,18 @@
     "problems": {
      "$ref": "#/$defs/problemsBlock"
     },
+    "unconfirmed": {
+     "type": "array",
+     "minItems": 1,
+     "uniqueItems": true,
+     "items": {
+      "enum": [
+       "date",
+       "place"
+      ]
+     },
+     "description": "facts on this entry that are our choice or an announcement, not confirmed by a document of the contest as held: they count on the contest data ladder, never at its top level (ruling of 2026-12-14)"
+    },
     "provenance": {
      "type": "array",
      "items": {

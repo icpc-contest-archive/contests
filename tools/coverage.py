@@ -33,6 +33,8 @@ from __future__ import annotations
 
 import re
 import sys
+from collections import Counter
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -54,9 +56,6 @@ PMETA = (("names", "names"), ("letters", "letters"), ("short_names", "short name
 # only possibly wrong, and that is for fact-checking (review mode), not for coverage.
 META = (("name", "name"), ("date", "full date"), ("location", "location"), ("cms", "CMS id"))
 WEBSITE = ("held", "no copy", "no address", "none")
-# The first season whose contests are expected to have had a website. An earlier contest with no `web` source
-# had none: its website answer is "none" without anyone marking it (trial of 2026-12-10; the season is a first guess).
-WEB_FROM = 1996
 
 # ---- ladders: progress as four measures, each a line of levels, best first (2026-12-10, rulings of 2026-12-11) ----
 # A contest is at ONE level of each ladder: the highest it reaches in full. Counting "this level or better"
@@ -73,6 +72,7 @@ WEB_FROM = 1996
 #             day and city        the day, and every site placed at least to its city (the name does not matter here)
 #             day and country     the day, and some site placed only to a country or state
 #             day or place        one without the other
+#           a day or place marked `unconfirmed` (chosen by rule, or announced) never reaches the top level
 #           (a place with no day shares a level with a day with no place: the simplification of this ladder)
 NOTHING = "nothing"
 LADDERS = (
@@ -158,6 +158,31 @@ def is_partial(srcs: list[dict], level: str) -> bool:
     return not (len(scopes) >= 2 and all(DIVISION.match(x) for x in scopes))
 
 
+def whole_level(srcs: list[dict]) -> tuple[str, bool]:
+    """(the highest level of the results ladder these sources give in full, is a part of a higher level there).
+    A result that covers only a part of the contest (is_partial) counts as what it gives in full (ruling of
+    2026-12-14): a partial scoreboard, standings or rankings names the winners, so it is `winners`; a partial team
+    list is nothing. A winners source is whole whatever its scope says (the scope names which winners)."""
+    best, part = len(RESULT_LADDER), len(RESULT_LADDER)
+    for i, lv in enumerate(RESULT_LADDER):
+        if not any(lv in s["roles"] for s in srcs):
+            continue
+        if lv == "winners" or not is_partial(srcs, lv):
+            best = min(best, i)
+        else:
+            part = min(part, i)
+            if lv != "teams":
+                best = min(best, RESULT_LADDER.index("winners"))
+    return (RESULT_LADDER[best] if best < len(RESULT_LADDER) else "none"), part < best
+
+
+def whole_set(srcs: list[dict]) -> bool:
+    """Do these set-level sources give the whole set? Yes when one has no `scope`, or their scopes are the
+    divisions of the contest (two or more); a file marked as a part of the set does not (ruling of 2026-12-14)."""
+    scopes = {str(s.get("scope") or "") for s in srcs}
+    return bool(srcs) and ("" in scopes or (len(scopes) >= 2 and all(DIVISION.match(x) for x in scopes)))
+
+
 def _share(n: int, total: int) -> str:
     return "missing" if not n else "all" if n >= total else "some"
 
@@ -173,7 +198,8 @@ class Coverage:
         catalogue alone does not know what kind of node a site points at; the site builder passes the real answer)."""
         self.sets = sets
         self.held = held or (lambda c, s: bool(archived(s)))
-        self.web_held = web_held or (lambda c: any(self.held(c, s) for s in by_role(c, "web")))
+        self.web_held = web_held or (lambda c: any(self.held(c, s) and self.web_kind(c, s) == "own" for s in by_role(c, "web")))
+        self._web = None
         self.placed = placed or (lambda c: bool(c.get("sites")))
         self.lost = lost or (lambda c, s: False)
         self.where = where or (lambda c: 3 if self.placed(c) or any(s.get("type") == "online" for s in c.get("sites") or []) else 0)
@@ -244,7 +270,7 @@ class Coverage:
             singles = [(c, s) for c, s in mine if "problemset" not in s["roles"]]
             # per problem: files or pages of their own; the set is complete when every problem has one
             per = len({self._problem_of(doc, c, s) for c, s in singles})
-            if arch == "full" or len(mine) > len(singles) or (total and per >= total):
+            if arch == "full" or whole_set([s for _c, s in mine if "problemset" in s["roles"]]) or (total and per >= total):
                 out[key] = "all"
             elif arch == "partial" or mine:
                 out[key] = "some"
@@ -298,22 +324,47 @@ class Coverage:
         res = L["results"]["held"]
         web = L["website"]
         w = self.where(c)
+        unc = set(c.get("unconfirmed") or [])
+        doc = self.sets.get(set_id_of(c) or "") or {}
+        uncounted = set_counts(doc)[0] is None and any(r["problems"][k] == "all" for k in ("statement", "data", "solutions", "package"))
         return {"results": [] if res == "scoreboard" else ["any result"] if res == NOTHING else ["a scoreboard"],
                 # a set of reused problems only (ruling of 2026-12-14) wants nothing: its problems are other contests'
                 "problems": [] if (self.sets.get(set_id_of(c) or "") or {}).get("reused") else
-                [PROBLEM_WANT[L["problems"]["held"]]] if L["problems"]["held"] in PROBLEM_WANT else [],
+                ([PROBLEM_WANT[L["problems"]["held"]]] if L["problems"]["held"] in PROBLEM_WANT else [])
+                + (["the problem count"] if uncounted else []),
                 "website": [] if web["held"] == "website" else ([] if web["held"] == "report" else ["a report"]) if web.get("no_site")
                 else ["a copy of the website"] if r["website"] == "no copy" else ["the website's address"],
                 "data": ([] if c.get("name") else ["the official name"]) + ([] if r["meta"]["date"] == "have" else ["the day"])
-                + ([PLACE_WANT[w]] if w < 3 else [])}
+                + ([PLACE_WANT[w]] if w < 3 else [])
+                + (["the day, confirmed"] if "date" in unc and r["meta"]["date"] == "have" else [])
+                + (["the place, confirmed"] if "place" in unc and w else [])}
 
     # ---- website, metadata ----
     def website(self, c: dict) -> str:
         if self.web_held(c):
             return "held"
-        if by_role(c, "web"):
+        if any(self.web_kind(c, s) == "own" for s in by_role(c, "web")):
             return "no copy"
-        return "none" if "web" in (c.get("none") or []) or season_year(c) < WEB_FROM else "no address"
+        # "none" only where somebody looked and marked it; the year alone says nothing (ruling of 2026-12-14)
+        return "none" if "web" in (c.get("none") or []) else "no address"
+
+    def web_kind(self, c: dict, s: dict) -> str:
+        """What a `web` source is to this contest (ruling of 2026-12-14): "own" the contest's website; "hub" an address
+        three or more contests of the same season cite (a season's page over many contests: it counts as a report);
+        "unpinned" a series site cited by contests of three or more seasons with no snapshot of this contest's season
+        (`as_of` in the season's years; the current season keeps today's page): it does not count for this edition."""
+        if self._web is None:
+            self._web = {}
+            for x in self.contests.values():
+                for w in by_role(x, "web"):
+                    self._web.setdefault(w["url"], Counter())[season_year(x)] += 1
+        seasons, y = self._web.get(s["url"]) or {}, season_year(c)
+        if seasons.get(y, 0) >= 3:
+            return "hub"
+        if len(seasons) >= 3:
+            a = str(s.get("as_of") or "")[:4]
+            return "own" if (int(a) in (y - 1, y) if a.isdigit() else y >= date.today().year) else "unpinned"
+        return "own"
 
     def meta(self, c: dict) -> dict:
         return {"name": "have" if c.get("name") else "missing",
@@ -353,13 +404,13 @@ class Coverage:
         # results: the ladder; a complete frozen scoreboard alone is a team list (it lists the teams)
         srcs = sources(c)
         frozen = [s for s in srcs if "frozen_scoreboard" in s["roles"] and not s.get("scope")]
-        held = r["results"]
+        held, partly = whole_level([s for s in srcs if self.held(c, s)])
         if held == "none":
             held = "teams" if any(self.held(c, s) for s in frozen) else NOTHING
-        known = level_of([s for s in srcs if self.held(c, s) or not self.lost(c, s)])
+        known = whole_level([s for s in srcs if self.held(c, s) or not self.lost(c, s)])[0]
         if known == "none":
             known = "teams" if any(self.held(c, s) or not self.lost(c, s) for s in frozen) else NOTHING
-        out["results"] = {"held": held, "known": known, "partly": False}
+        out["results"] = {"held": held, "known": known, "partly": partly}
         # problems
         st, pm = r["problems"], r["pmeta"]
         listed = r["set"] in ("count only", "partly listed", "listed") or pm["letters"] != "missing"
@@ -373,16 +424,18 @@ class Coverage:
         # website: website > report; where the contest had no website, a report is all there is to hold, and it counts
         # as a report, not as complete (ruling of 2026-12-14)
         no_site = r["website"] == "none"
-        reports = by_role(c, "report")
+        webs = by_role(c, "web")
+        reports = by_role(c, "report") + [s for s in webs if self.web_kind(c, s) == "hub"]   # a season's hub page is a report
         rep_held = any(self.held(c, s) for s in reports)
         rep_known = rep_held or any(not self.lost(c, s) for s in reports)
         top = lambda has: "report" if has else NOTHING
         held = "website" if r["website"] == "held" else top(rep_held)
-        web_known = r["website"] == "held" or any(not self.lost(c, s) for s in by_role(c, "web"))
+        web_known = r["website"] == "held" or any(not self.lost(c, s) for s in webs if self.web_kind(c, s) == "own")
         out["website"] = {"held": held, "known": "website" if web_known else top(rep_known), "partly": False, "no_site": no_site}
         # contest data: what, when, where
         n, d, w = bool(c.get("name")), r["meta"]["date"] == "have", self.where(c)
-        held = "complete" if n and d and w == 3 else "city" if d and w >= 2 else "country" if d and w == 1 else "half" if d or w else NOTHING
+        unc = set(c.get("unconfirmed") or [])   # a day or place we chose or took from an announcement: never the top level
+        held = "complete" if n and d and w == 3 and not unc else "city" if d and w >= 2 else "country" if d and w == 1 else "half" if d or w else NOTHING
         out["data"] = {"held": held, "known": held, "partly": False}
         for key, L in out.items():   # the known level is never below the held one
             ks = level_keys(key)

@@ -196,10 +196,30 @@ class LadderTests(unittest.TestCase):
         self.assertEqual(w({"id": "s-2001", "sources": [src("a", ["web"], True), src("b", ["report"], True)]}), "website")
         self.assertEqual(w({"id": "s-2001", "sources": [src("b", ["report"], True)]}), "report")
         self.assertEqual(w({"id": "s-2001", "sources": [src("a", ["web"])]}), CV.NOTHING)
-        self.assertEqual(w({"id": "s-1985", "sources": [src("b", ["report"], True)]}), "report")   # no website to have, but a report is a report, not complete
-        self.assertEqual(w({"id": "s-1985", "sources": []}), CV.NOTHING)
+        self.assertEqual(w({"id": "s-1985", "none": ["web"], "sources": [src("b", ["report"], True)]}), "report")   # no website to have, but a report is a report, not complete
+        self.assertEqual(w({"id": "s-1985", "none": ["web"], "sources": []}), CV.NOTHING)
         c = {"id": "s-1985", "sources": []}
-        self.assertEqual(cov([c]).record(c)["website"], "none")
+        self.assertEqual(cov([c]).record(c)["website"], "no address")   # the year alone does not say there was none
+
+    def test_a_season_hub_is_a_report_and_a_series_site_needs_its_season(self):
+        hub = lambda i: {"id": f"h{i}-2005", "sources": [src("hub", ["web"], True)]}
+        cs = [hub(1), hub(2), hub(3)]
+        self.assertEqual(cov(cs).record(cs[0])["ladder"]["website"]["held"], "report")
+        ser = [{"id": f"s-{y}", "sources": [{**src("site", ["web"], True), **({"as_of": "20031101000000"} if y == 2003 else {})}]} for y in (2003, 2004, 2005)]
+        k = cov(ser)
+        self.assertEqual([k.record(c)["ladder"]["website"]["held"] for c in ser], ["website", CV.NOTHING, CV.NOTHING])
+
+    def test_a_partial_result_counts_as_winners(self):
+        r = lambda *s: self.lad({"id": "s-2001", "sources": list(s)})["results"]
+        self.assertEqual(r(src("a", ["scoreboard"], True, scope="top 10")), {"held": "winners", "known": "winners", "partly": True})
+        self.assertEqual(r(src("a", ["scoreboard"], True, scope="top 10"), src("b", ["standings"], True))["held"], "standings")
+        self.assertEqual(r(src("a", ["teams"], True, scope="teams advancing"))["held"], CV.NOTHING)
+        self.assertEqual(r(src("a", ["winners"], True, scope="champion")), {"held": "winners", "known": "winners", "partly": False})
+
+    def test_an_unconfirmed_day_or_place_is_never_the_top(self):
+        c = {"id": "s-2001", "name": "First", "date": "2001-11-03", "sites": [{"location": "x"}], "unconfirmed": ["date"]}
+        r = cov([c]).record(c)
+        self.assertEqual((r["ladder"]["data"]["held"], r["want"]["data"]), ("city", ["the day, confirmed"]))
 
     def test_contest_data_is_what_when_where(self):
         def d(c, where=None):
@@ -221,9 +241,9 @@ class LadderTests(unittest.TestCase):
         k = CV.Coverage({"s": {"series": {"id": "s"}, "contests": [c]}}, {"x": {"id": "x", "count": 3, "statement": "full", "contests": [{"contest": "s-2001"}]}})
         w = k.record(c)["want"]
         self.assertEqual((w["results"], w["problems"], w["website"]), (["a scoreboard"], ["test data"], ["a copy of the website"]))
-        c2 = {"id": "s-1985"}
+        c2 = {"id": "s-1985", "none": ["web"]}
         self.assertEqual(cov([c2]).record(c2)["want"]["website"], ["a report"])               # it had no website
-        c3 = {"id": "s-1985", "sources": [src("b", ["report"], True)]}
+        c3 = {"id": "s-1985", "none": ["web"], "sources": [src("b", ["report"], True)]}
         self.assertEqual(cov([c3]).record(c3)["want"]["website"], [])                         # nothing more to get
 
 

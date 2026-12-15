@@ -703,8 +703,8 @@ PROGRESS_ORDER = tuple(x for _key, lab, levels in CV.LADDERS for x in (
     f"{lab}: {CV.NOTHING}", f"{lab}: can move up", f"{lab}: partly above its level"))
 
 
-WANT_ORDER = ("any result", "a scoreboard", *CV.PROBLEM_WANT.values(), "the website's address", "a copy of the website", "a report",
-              "the official name", "the day", *CV.PLACE_WANT, "nothing")
+WANT_ORDER = ("any result", "a scoreboard", *CV.PROBLEM_WANT.values(), "the problem count", "the website's address", "a copy of the website", "a report",
+              "the official name", "the day", *CV.PLACE_WANT, "the day, confirmed", "the place, confirmed", "nothing")
 
 
 def want_value(c: dict) -> str:
@@ -2056,9 +2056,7 @@ def contest_page(cid: str, c: dict, rel: str) -> str:
     if webs:
         b.append(source_table(cid, webs, rel, "web"))
     elif rec(c)["website"] == "none":
-        b.append('<p class="empty">' + R.U("none", "This contest had no website of its own — looked for and confirmed." if "web" in (c.get("none") or [])
-                                           else f"No website is expected: the contest is from before the {CV.WEB_FROM - 1}–{CV.WEB_FROM} season, when contests began to have websites. "
-                                           "That is a rule of thumb by year; nobody has looked for one.", "none", "website") + "</p>")
+        b.append('<p class="empty">' + R.U("none", "This contest had no website of its own — looked for and confirmed.", "none", "website") + "</p>")
     else:
         b.append('<p class="empty">' + R.U("none", "No website known. Nobody has found an address yet; that is not the same as there being none.", "", "website") + "</p>")
     b.append(R.slot("source", "add a website", "website", tag="p"))
@@ -3304,10 +3302,10 @@ def _sort_key(p: list[int], i: int = 0) -> int:
 
 
 LADDER_NOTE = {
-    "results": "A complete frozen scoreboard with nothing else counts as a team list.",
+    "results": "A complete frozen scoreboard with nothing else counts as a team list. A result that covers only a part of the contest counts as winners.",
     "problems": "A level is held when we hold it for every problem of the contest. Statements and solutions without test data count as statement.",
-    "website": "A contest that had no website can reach the report level at most: its report is all there is to hold.",
-    "data": "What, when, where: the official name, the day, and the place. Complete is all three with every site at its venue, or online.",
+    "website": "A page shared by the contests of a season counts as a report; a series site counts for an edition only as a snapshot of its season. A contest marked as having had no website can reach the report level at most.",
+    "data": "What, when, where: the official name, the day, and the place. Complete is all three with every site at its venue, or online, and neither the day nor the place marked unconfirmed.",
 }
 
 
@@ -3913,7 +3911,7 @@ def build(out: Path):
     # a website is held when the contest has a `web` source and we hold a crawl of it (or a copy of the source):
     # a crawl seeded from a document that is not a website source (a PDF, a results page) is not a website
     COV = CV.Coverage(series_docs, SETS, held=src_held, placed=lambda c: bool(held_at(c)[0]),
-                      web_held=lambda c: any(src_held(c, s) for s in by_role(c, "web")),   # the card follows the Website section: a held copy of a web source
+                      web_held=lambda c: any(src_held(c, s) and COV.web_kind(c, s) == "own" for s in by_role(c, "web")),   # the card follows the Website section: a held copy of a web source
                       lost=lambda c, s: bool(avail(s["url"], c["id"], s)["lost"]),   # a lost source is not a copy we could fetch (the known level of a ladder)
                       where=where_known)
 
