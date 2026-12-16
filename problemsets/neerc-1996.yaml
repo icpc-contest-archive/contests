@@ -5,7 +5,7 @@ count: 7
 statement: full
 data: full
 solutions: full
-package: none
+package: full
 contests:
 - contest: neerc-1996
   letters:
@@ -20,6 +20,7 @@ problems:
 - id: p-e0c7fb41
   uuid: caceb13b-44a4-42e6-a300-83ef32d434b3
   name: Random Number
+  short_name: randomnumber
   judges:
   - judge: uva
     url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=445
@@ -43,7 +44,9 @@ problems:
     url: https://www.spoj.com/problems/RNUMBER/
     id: RNUMBER
 - id: p-7a1f7a28
+  uuid: e9d278f4-4cf0-4d6d-bb07-f56ca3beb944
   name: Table
+  short_name: table
   judges:
   - judge: livearchive
     url: https://icpcarchive.ecs.baylor.edu/index.php?option=com_onlinejudge&Itemid=8&category=417&page=show_problem&problem=3645
@@ -60,7 +63,9 @@ problems:
     url: http://poj.org/problem?id=1441
     id: '1441'
 - id: p-14c5e6f3
+  uuid: 60ddc845-7a9b-4692-b26d-66c706c8159b
   name: Black Box
+  short_name: blackbox
   judges:
   - judge: livearchive
     url: https://icpcarchive.ecs.baylor.edu/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=3646
@@ -77,7 +82,9 @@ problems:
     url: http://poj.org/problem?id=1442
     id: '1442'
 - id: p-8da954cb
-  name: DEL command
+  uuid: fe0603d5-4d26-4322-9f28-7ac73bf866a4
+  name: '"DELel" command'
+  short_name: delelcommand
   judges:
   - judge: uva
     url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=443
@@ -100,8 +107,12 @@ problems:
   - judge: spoj
     url: https://www.spoj.com/problems/DELCOMM/
     id: DELCOMM
+  other_names:
+  - DEL command
 - id: p-33bb31bb
+  uuid: 0f3bbd52-7e2a-48e4-a135-4e993d8092d6
   name: Parallelepiped walk
+  short_name: parallelepipedwalk
   judges:
   - judge: uva
     url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=444
@@ -122,7 +133,9 @@ problems:
     url: http://poj.org/problem?id=1444
     id: '1444'
 - id: p-996c0a88
+  uuid: 354fd3d9-4495-4aba-a052-7aba0a2669f7
   name: Moscow time
+  short_name: moscowtime
   judges:
   - judge: uva
     url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=446
@@ -143,6 +156,7 @@ problems:
     url: http://poj.org/problem?id=1446
     id: '1446'
 - id: p-532c2d53
+  uuid: 48ceb1a0-074e-4581-ba75-93d3bafdfb50
   name: Turing calculator
   short_name: turingcalculator
 provenance:
@@ -157,3 +171,5 @@ provenance:
 - letters read off icpc-problem-archive/neerc-1996/status.yaml (repo comparison 2026-12-08)
 - uva links matched by title, confirmed by neighbouring UVa numbers or a UVa contest category (tools/apply_uva_links_2026_12_12.py)
 - '1 UUID we had made up dropped: no package carries them (ruling of 2026-12-14)'
+- problem D titled as in the statement ("DELel" command), UVa's "DEL command" kept as another name (2026-12-15)
+- short names and UUIDs read off the repo's packages (repo package scan 2026-12-14)

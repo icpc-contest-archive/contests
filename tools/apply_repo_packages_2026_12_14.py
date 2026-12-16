@@ -4,7 +4,7 @@
 
 For every set whose repo is icpc-problem-archive/<set id>, each package problems/<short_name>/ (problem.yaml
 plus data/) listed under `problems:` or `unused-problems:` in the repo's status.yaml is matched to a catalogue
-row of the set: by short name, else by UUID, else by title (the status.yaml or problem.yaml name, compared
+row of the set: by short name, else by UUID, else by title (the status.yaml or problem.yaml name against the row's name or other_names, compared
 case- and punctuation-blind; it must pick out exactly one row). Never by letter alone. A matched row gets the
 package's short name and UUID where it has none. A row whose UUID we made up (it is not in the Kattis export of 2026-11-01) takes the package's UUID (ruling of
 2026-12-14); for Kattis UUIDs the packages were fixed instead. A row whose short name or a Kattis UUID differs
@@ -105,7 +105,8 @@ def main() -> int:
             pool = unused if k == "unused-problems" else rows
             m = [r for r in pool if r.get("short_name") == sn] or ([r for r in pool if u and r.get("uuid") == u])
             if not m:
-                m = [r for r in pool if norm(r.get("name")) in titles and not r.get("short_name")]
+                m = [r for r in pool if not r.get("short_name")
+                     and ({norm(r.get("name"))} | {norm(t) for t in r.get("other_names") or []}) & titles]
             info = dict(set=sid, repo_kind=k or "not in status.yaml", short_name=sn, uuid=u, label=e.get("label"), name=e.get("name") or py.get("name"))
             if len(m) != 1:
                 if k == "unused-problems" and not m and info["name"]:
@@ -141,6 +142,7 @@ def main() -> int:
                     tally["held: UUID differs in another set"] += 1
                 else:
                     r["uuid"] = u; changed = True; tally["UUID added"] += 1
+                    seen[r["id"]] = {u}   # a second package of the same problem later in this run must match it
         if changed:
             tally["sets changed"] += 1
             prov = doc.setdefault("provenance", [])
