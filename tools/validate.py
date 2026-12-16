@@ -369,6 +369,17 @@ def main() -> int:
     for u, ids_ in uuid_owner.items():
         if len(ids_) > 1:
             err(f"uuid {u} appears under two problem ids {sorted(ids_)} — merge them (aliases)")
+    # a short name belongs to one problem in the whole catalogue, and a problem has one (ruling of 2026-12-15)
+    short_owner: dict[str, set] = defaultdict(set)
+    for i, rws in pid_rows.items():
+        names = {r["short_name"] for _s, r in rws if r.get("short_name")}
+        if len(names) > 1:
+            err(f"problem id {i} has several short names: {sorted(names)}")
+        for x in names:
+            short_owner[x].add(i)
+    for x, ids_ in short_owner.items():
+        if len(ids_) > 1:
+            err(f"short name {x!r} belongs to {len(ids_)} problems {sorted(ids_)} — number all but one ({x}2, {x}3)")
     # a problem that several sets share has one row per set; the rows agree (ruling of 2026-11-26):
     # the same judge links, and a set's own title is listed under `other_names` by the others
     for i, rws in pid_rows.items():

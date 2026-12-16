@@ -615,6 +615,11 @@ several contests: NCPC + UKIEPC 2013, shared North American sets):
   problem has at most one; a problem without a uuid is allowed. Kattis's uuid wins (rulings of
   2026-12-14 and 2026-12-15). `tools/check_kattis.py` compares the catalogue with a Kattis export on
   the local disk; the export itself is never committed.
+  A short name belongs to one problem in the whole catalogue, and a problem has one; a problem without a
+  short name is allowed. Kattis's name wins (its `oldkattis.` names do not count). When two problems would
+  have the same name, the plain one goes to the problem on Kattis, then to one with a package, then to the
+  oldest, and the others get the next number free here and on Kattis (`squares`, `squares2`; rulings of
+  2026-12-15).
   `contests:` lists the contests that used the set, each with its own `letters:` map
   (letter → problem id; letters can differ between contests sharing a set);
   `labels: [A, B, …]` on a contest using the set holds the letters alone, read off the contest's scoreboard,
@@ -675,7 +680,8 @@ problems the first time) and lists what it left alone in `data/shared-problems-2
 its row has the earlier problem's id (the old id becomes an alias) and `reused_from: {set: <earlier set>}`. A problem
 whose earliest known appearance is an online judge keeps its own id and gets `reused_from: {judge, id}`. This is not a
 shared problem: shared problems are sat by several contests of one season (often on one day); a reused one comes back
-years later. A set whose contest had no problems of its own (Hungary's national contests of 2009 to 2016 are
+years later. Reuse between years is never read off the title: it needs the same statement or the same test data
+(ruling of 2026-12-16); a reworked problem (reworded, other input format) is a problem of its own. A set whose contest had no problems of its own (Hungary's national contests of 2009 to 2016 are
 compilations of other contests' and UVa's problems, often with their original labels and setters) has `reused: true`;
 its rows carry `reused_from` where the origin was found. Reused problems are not new problems: they do not add to what
 the archive wants. The first list came from comparing statement texts (tools/apply_reuse_2026_12_14.py;

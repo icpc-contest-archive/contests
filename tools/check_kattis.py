@@ -4,7 +4,7 @@
   python3 tools/check_kattis.py <export.jsonl>      (problem_name, title, source, problem_uuid per line)
 
 Reports, for every problem (unused and practice ones too):
-  name differs   the problem is on Kattis under another short name (`oldkattis.` names do not count)
+  name differs   the problem is on Kattis under another short name (names with a prefix, `oldkattis.x`, do not count)
   name taken     the short name belongs to a different problem on Kattis
   uuid differs   the problem's Kattis link leads to a problem with another uuid
 Exit status 1 when there is anything to report.
@@ -31,7 +31,7 @@ def main() -> int:
         for p in [p for sec in ("problems", "unused", "practice") for p in doc.get(sec) or []]:
             uuid, short = p.get("uuid"), p.get("short_name")
             theirs = by_uuid.get(uuid)
-            if theirs and theirs.startswith("oldkattis."):
+            if theirs and "." in theirs:  # `oldkattis.x`, `contest.x`: not a name of the problem itself
                 theirs = None
             if theirs and short and short != theirs:
                 found["name differs"].add((sid, p["id"], short, theirs))
