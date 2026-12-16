@@ -1204,6 +1204,12 @@ def avail(url: str, cid: str | None = None, e: dict | None = None) -> dict:
     # A series' site outside the edition's window shows another edition (decision 26); when the Wayback Machine
     # took no copy inside the window, the edition's site is gone whatever the address answers today.
     gone = live["s"] == "no" and wb["s"] in ("no", "part")
+    # the address answers, but with another document (another edition, the host's front page): what we fetched there
+    # was read and is not it, and the Wayback Machine has no copy that is. Gone as well (2026-12-16)
+    if not gone and not cs and wb["s"] in ("no", "part") and st != "blocked" and live["s"] in ("yes", "part") and any(
+            p.get("via") == "live" and re.search(r"another edition|says nothing of|another document|sends to|now shows", p.get("evidence") or "")
+            for p in ours_junk):   # not an app shell: a browser may still get the document from the address
+        gone = True
     win = SITE_WINDOWS.get((cid, L.get("key")))
     if win and not cs and (cid, L.get("key")) in SITE_NONE and win[1] < datetime.date.today().strftime("%Y%m%d"):
         wb = _place("no", "no snapshot", f"the Wayback Machine has no copy from the edition's season ({win[0][:4]}-{win[0][4:6]}-{win[0][6:]} to "
