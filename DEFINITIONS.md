@@ -610,6 +610,11 @@ several contests: NCPC + UKIEPC 2013, shared North American sets):
   `unused:` lists problems the judges prepared that were not used in the contest (same fields
   as a problem): they are in the statement or among the packages, and are listed but not counted
   or lettered (ruling 2026-12-06; the problem repos have the same list, `unused-problems`).
+  `practice:` lists the problems of the practice session the same way (the repos' `practice-problems`).
+  A uuid belongs to one problem in the whole catalogue, unused and practice problems included, and a
+  problem has at most one; a problem without a uuid is allowed. Kattis's uuid wins (rulings of
+  2026-12-14 and 2026-12-15). `tools/check_kattis.py` compares the catalogue with a Kattis export on
+  the local disk; the export itself is never committed.
   `contests:` lists the contests that used the set, each with its own `letters:` map
   (letter → problem id; letters can differ between contests sharing a set);
   `labels: [A, B, …]` on a contest using the set holds the letters alone, read off the contest's scoreboard,

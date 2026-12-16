@@ -35,6 +35,11 @@ from catalogue import load_series, load_sets  # noqa: E402
 REPORT = ROOT / "data" / "shared-problems-2026-11-26.json"
 
 
+def all_rows(d: dict) -> list[dict]:
+    """The problems of a set, those the judges did not use and the practice session's (ruling of 2026-12-15)."""
+    return [p for sec in ("problems", "unused", "practice") for p in d.get(sec) or []]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--dry-run", action="store_true")
@@ -49,7 +54,7 @@ def main() -> int:
     def seasons(sid: str) -> set:
         return {contests[e["contest"]].get("season") for e in sets[sid]["contests"] if e["contest"] in contests} - {None}
 
-    rows = [(sid, p) for sid, d in sorted(sets.items()) for p in d.get("problems") or []]
+    rows = [(sid, p) for sid, d in sorted(sets.items()) for p in all_rows(d)]
     idx = {(sid, p["id"]): n for n, (sid, p) in enumerate(rows)}
     assert len(idx) == len(rows)
     # pairwise evidence between rows of different sets

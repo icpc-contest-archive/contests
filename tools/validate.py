@@ -45,6 +45,11 @@ def refs(value) -> list[str]:
     return value if isinstance(value, list) else [value]
 
 
+def all_rows(doc: dict) -> list[dict]:
+    """Every problem a set lists: the contest's, those the judges did not use, the practice session's."""
+    return [p for sec in ("problems", "unused", "practice") for p in doc.get(sec) or []]
+
+
 def parse_date(s):
     try:
         return datetime.date.fromisoformat(s)
@@ -258,9 +263,11 @@ def main() -> int:
     for sid_, doc in sets.items():
         probs = doc.get("problems") or []
         ids = [p["id"] for p in probs]
-        if len(set(ids)) != len(ids):
+        # unused and practice problems follow the same rules as the contest's own (ruling of 2026-12-15)
+        listed = all_rows(doc)
+        if len({p["id"] for p in listed}) != len(listed):
             err(f"problemsets/{sid_}.yaml: duplicate problem id")
-        for p in probs:
+        for p in listed:
             pid_owner[p["id"]].add((p.get("uuid"), p["name"]))
             pid_rows[p["id"]].append((sid_, p))
             if p.get("uuid"):
@@ -284,7 +291,7 @@ def main() -> int:
             d = parse_date(c.get("date"))
             if c.get("status") == "upcoming" or (d and d > TODAY):
                 # names, letters and even the number of problems count as problem data (ruling 2026-11-01)
-                if (probs or doc.get("repo") or doc.get("count") or e.get("labels") or e.get("letters") or e.get("divisions")
+                if (listed or doc.get("repo") or doc.get("count") or e.get("labels") or e.get("letters") or e.get("divisions")
                         or any(doc.get(k) not in (None, "none") for k in ("statement", "data", "solutions", "package"))):
                     err(f"problemsets/{sid_}.yaml: problem data on a contest that has not run yet ({m}, {c.get('date')}) — not publishable")
             letters = e.get("letters") or {}
@@ -343,14 +350,14 @@ def main() -> int:
     # merged ids (set `aliases`, problem `aliases`): never a live id, never claimed twice — old pages redirect by them
     set_alias: dict[str, str] = {}
     prob_alias: dict[str, str] = {}
-    live_pids = {p["id"] for d in sets.values() for p in d.get("problems") or []}
+    live_pids = {p["id"] for d in sets.values() for p in all_rows(d)}
     for sid_, doc in sets.items():
         for old in doc.get("aliases") or []:
             if old in sets:
                 err(f"problemsets/{sid_}.yaml: alias {old!r} is also a set — an id merged away is not reused")
             if set_alias.setdefault(old, sid_) != sid_:
                 err(f"problemsets/{sid_}.yaml: alias {old!r} is also claimed by {set_alias[old]}")
-        for pr in doc.get("problems") or []:
+        for pr in all_rows(doc):
             for old in pr.get("aliases") or []:
                 if old in live_pids:
                     err(f"problemsets/{sid_}.yaml {pr['id']}: alias {old} is also a problem id")
