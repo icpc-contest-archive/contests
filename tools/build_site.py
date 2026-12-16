@@ -1207,7 +1207,7 @@ def avail(url: str, cid: str | None = None, e: dict | None = None) -> dict:
     # the address answers, but with another document (another edition, the host's front page): what we fetched there
     # was read and is not it, and the Wayback Machine has no copy that is. Gone as well (2026-12-16)
     if not gone and not cs and wb["s"] in ("no", "part") and st != "blocked" and live["s"] in ("yes", "part") and any(
-            p.get("via") == "live" and re.search(r"another edition|says nothing of|another document|sends to|now shows", p.get("evidence") or "")
+            p.get("via") == "live" and re.search(r"another edition|says nothing of|another document|sends to|now shows|page not found", p.get("evidence") or "")
             for p in ours_junk):   # not an app shell: a browser may still get the document from the address
         gone = True
     win = SITE_WINDOWS.get((cid, L.get("key")))
