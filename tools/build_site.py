@@ -827,6 +827,7 @@ PLACE_TIP = {   # the sentence behind each word, the same wherever the word is s
     "n/a": "does not apply",
     "problem archive": "a pack of problem material: its content is in the ICPC Problem Archive, not in this archive",
 }
+LOST_NOTE: dict = {}   # (contest, source id) -> why the source is lost, ruled by hand (`lost:` on the source, 2026-12-16)
 HELD_IN: dict = {}   # source id -> the problem-archive repo that holds its content (`held_in`: a problem pack, never captured here)
 EXTRA_HELD: dict = defaultdict(list)   # source id -> copies the resource graph files under another address
 EMPTY_STANDINGS: dict = {}   # source id -> date asked: ICPC standings pages the open API has no rows for (data/icpc-standings-empty.json)
@@ -1210,6 +1211,9 @@ def avail(url: str, cid: str | None = None, e: dict | None = None) -> dict:
             p.get("via") == "live" and re.search(r"another edition|says nothing of|another document|sends to|now shows|page not found", p.get("evidence") or "")
             for p in ours_junk):   # not an app shell: a browser may still get the document from the address
         gone = True
+    lost_note = LOST_NOTE.get((cid, k)) or next((v for (c_, k_), v in LOST_NOTE.items() if k_ == k and cid is None), None)
+    if lost_note and not cs:
+        gone = True   # ruled lost by hand: no route to a copy is left that the rules above can see
     win = SITE_WINDOWS.get((cid, L.get("key")))
     if win and not cs and (cid, L.get("key")) in SITE_NONE and win[1] < datetime.date.today().strftime("%Y%m%d"):
         wb = _place("no", "no snapshot", f"the Wayback Machine has no copy from the edition's season ({win[0][:4]}-{win[0][4:6]}-{win[0][6:]} to "
@@ -1228,7 +1232,7 @@ def avail(url: str, cid: str | None = None, e: dict | None = None) -> dict:
         live = _place("part", "empty", checked=when)
         ours = _place("na", "n/a", "does not apply: the page is empty, there is nothing to hold", ts=None)
     elif gone:
-        ours = _place("no", "lost", PLACE_TIP["lost"] + ("; the copy we took is not the document: " + plain_why(ours_junk[-1].get("evidence"))[:140]
+        ours = _place("no", "lost", PLACE_TIP["lost"] + (f"; {lost_note}" if lost_note else "") + ("; the copy we took is not the document: " + plain_why(ours_junk[-1].get("evidence"))[:140]
                                                           if ours_junk else ""), ts=None)
     elif ours_junk:
         ours = _place("part", "bad copy", PLACE_TIP["bad copy"] + ": " + plain_why(ours_junk[-1].get("evidence"))[:160], ts=None)
@@ -3902,6 +3906,8 @@ def build(out: Path):
                 website_of[e["contest"]] = e
     index_extra_copies(contests)
     index_docs()
+    LOST_NOTE.clear()
+    LOST_NOTE.update({(c["id"], lid(e["url"])): e["lost"] for c in contests.values() for e in sources(c) if e.get("lost")})
     HELD_IN.clear()
     HELD_IN.update({lid(e["url"]): e["held_in"] for c in contests.values() for e in sources(c) if e.get("held_in")})
     EMPTY_STANDINGS.clear()

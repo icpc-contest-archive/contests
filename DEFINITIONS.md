@@ -474,7 +474,7 @@ simplification, and that is accepted.
 left out: when it is above `held`, the contest *can move up* by fetching (blue). It counts a source
 only while a route to a copy is open (ruling of 2026-12-12). A source is **lost** when the address
 no longer shows the document (dead, or replaced by something else) and the Wayback Machine has no
-copy that is the document: none at all, or one that was read and is not it. A citation of a series'
+copy that is the document: none at all, or one that was read and is not it. A source is also lost when the address answers with another document (another edition, a front page that says nothing of the contest, "page not found"), what we fetched there was read and is not it, and the Wayback Machine has no copy that is the document; and when it is ruled lost by hand: `lost: <why>` on the source (2026-12-16). A citation of a series'
 site (decision 26) is lost when the Wayback Machine took no copy inside the edition's window, whatever
 the address answers today: outside the window it shows another edition. An address that names its
 year and is cited by the contests of one season only (`2008.bapc.eu`, `maratona.sbc.org.br/hist/2005/`)
