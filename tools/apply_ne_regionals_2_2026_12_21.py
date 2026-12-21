@@ -131,7 +131,11 @@ def main() -> int:
         repo = f"icpc-problem-archive/{SHARED.get(sid, sid)}"
         for x in c["sources"]:
             u = x["url"]
-            if "held_in" not in x and (("sp.urfu.ru/qf/" in u and re.search(r"/qual/(statements|editorial|tutorial)\.pdf$", u))
+            if "problemset" not in x["roles"]:  # held_in is for problem material; editorials do not take it
+                if "sp.urfu.ru/qf/" in u and x.pop("held_in", None):
+                    touched.add(where[sid][0])
+                continue
+            if "held_in" not in x and (("sp.urfu.ru/qf/" in u and re.search(r"/qual/statements\.pdf$", u))
                                        or "/arch/2009_internet_tasks" in u or "2012_rybinsk_tasks_and_tests" in u or "ual_qf_esib_201" in u.lower()
                                        or "/static/problem_text-cid-" in u or ("acm.bsu.by" in u and "/statements/" in u)):
                 x["held_in"] = repo
