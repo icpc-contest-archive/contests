@@ -599,8 +599,8 @@ several contests: NCPC + UKIEPC 2013, shared North American sets):
 - **Per contest**, `problems: {set: <set-id>, note?}` — only the link to the set.
 - **Per set**, `problemsets/<set-id>.yaml` (`schema/problemsets.schema.json`): `id`,
   optional `name`, `repo` (the archive repo — `icpc-problem-archive/<name>`; the name
-  usually equals the contest id but need not, e.g. `benelux-2022` for `bapc-2022`, and
-  `statement-only` for statements only), `count`, `complete`, and one of `full` /
+  usually equals the contest id but need not, e.g. `benelux-2022` for `bapc-2022`; a set held
+  only as a statement has a repo too, ruling of 2026-12-16), `count`, `complete`, and one of `full` /
   `partial` / `none` for each kind of material: `statement`, `data`, `solutions`,
   `package`, with `counts:` giving the exact number for kinds marked partial. These four say
   what the problem archive holds; what we hold from anywhere is the coverage record
