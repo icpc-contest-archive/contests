@@ -73,6 +73,11 @@ def main() -> int:
             old_counts = doc.get("counts") or {}
             for kind in KINDS:
                 old = doc.get(kind)
+                if kind == "data" and old == "partial" and new[kind] == "full":
+                    new[kind] = old   # a problem with any test counts above; that not every input is held was checked by hand
+                    if kind in old_counts:
+                        counts[kind] = old_counts[kind]
+                    continue
                 if RANK[old] > RANK[new[kind]] or (old == "partial" == new[kind] and old_counts.get(kind, 0) > counts[kind]):
                     new[kind] = old
                     counts.pop(kind, None)
