@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Repos built from online-judge copies, and data levels corrected (Fredrik, 2026-12-21: "yes" to both).
 
-- 22 Northern Eurasia sets whose statements are held only from online judges have a repo now: repo, statement and
+- 23 Northern Eurasia sets whose statements are held only from online judges have a repo now: repo, statement and
   short names are read off its status.yaml. south-russia-2003 gets its tenth problem, moscow-2023 its letters.
 - far-east-russia-2003, 2004, 2016 and 2018: data is partial. The packages do not hold every test input (the rest are
   generated at judging time); full came from counting any test (apply_repo_holdings_2026_12_08.py).
@@ -19,12 +19,12 @@ import sys
 import yaml
 
 from apply_ne_regionals_2026_12_21 import ARCHIVE, DAY, ROOT, pid
-from catalogue import dump_series, load_series
+from catalogue import add_source, dump_series, load_series
 from merge_problemsets import dump_set
 
 TOOL = "apply_judge_repos_2026_12_21.py"
 SETS = ([f"central-russia-{y}" for y in (2000, 2001, 2002, 2003, 2020, 2021)] + ["north-russia-2002"]
-        + [f"moscow-{y}" for y in (2018, 2021, 2022, 2023, 2024, 2025)] + [f"south-russia-{y}" for y in (2002, 2003, 2004)]
+        + [f"moscow-{y}" for y in (2018, 2021, 2022, 2023, 2024, 2025)] + [f"south-russia-{y}" for y in (2002, 2003, 2004, 2011)]
         + [f"urals-{y}" for y in (2006, 2007, 2008)] + [f"west-neerc-{y}" for y in (2001, 2003, 2004)])
 PARTIAL = ["far-east-russia-2003", "far-east-russia-2004", "far-east-russia-2016", "far-east-russia-2018"]
 ORDER = ["id", "name", "aliases", "repo", "count", "complete", "letters", "statement", "data", "solutions", "package", "counts", "contests"]
@@ -78,6 +78,11 @@ def main() -> int:
             n += save(doc)
 
     series = load_series()
+    c = next(c for c in series["south-russia"]["contests"] if c["id"] == "south-russia-2011")
+    if add_source(c, "https://codeforces.com/gym/100151/problems", "problemset", contains=["statement"], judge="codeforces",
+                  held_in="icpc-problem-archive/south-russia-2011", note="all the statements on one page", url_state="live", url_checked=DAY)[1]:
+        dump_series("south-russia", series["south-russia"], TOOL)
+        n += 1
     c = next(c for c in series["urals"]["contests"] if c["id"] == "urals-2005")
     keep = [s for s in c["sources"] if s["url"] != TIMUS]
     if len(keep) != len(c["sources"]):
