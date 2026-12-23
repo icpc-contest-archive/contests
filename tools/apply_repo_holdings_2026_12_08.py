@@ -5,9 +5,10 @@ For every problem set:
   - a repo folder of the set's own id with a status.yaml: `repo:` is set to it and the four holdings are
     read off the status.yaml (a problem counts for statement, data, solutions when its list is not empty,
     for package when it is complete or verified; full when the number reaches the set's count); where the
-    status.yaml lists no statement but statements/ holds the document for the whole set, statement is full;
-  - else a file statement-only/<id>.<ext>: `repo:` is statement-only and `statement:` is full, unless the
-    README of statement-only has a remark on the file (those are left for a person).
+    status.yaml lists no statement but statements/ holds the document for the whole set, statement is full.
+A partial statement stays partial where the set's problem list is not complete (`complete: false`, as nkp-1994).
+Data that is partial with no count stays so: somebody saw that not every test is held (the rest are generated
+at judging time), and a count of the problems with any test would say more than we know.
 Sets that keep per-problem `have` rows get the same additions there.
 A holding the catalogue already records at a higher level is kept (a package known from the progress
 sheet that is not in the repo yet). Nothing else is touched. A second run changes nothing.
@@ -36,17 +37,9 @@ RANK = {None: 0, "none": 0, "partial": 1, "full": 2}
 LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 
-def remarked() -> set[str]:
-    f = ARCHIVE / "statement-only" / "README.md"
-    return set(re.findall(r"^\| `([^`]+)\.[a-z0-9]+` \|", f.read_text(), re.M)) if f.exists() else set()
-
-
 def main() -> int:
     dry = "--dry-run" in sys.argv
-    so = {p.stem for p in (ARCHIVE / "statement-only").iterdir() if p.is_file() and not p.name.startswith(".")}
-    skip = remarked()
     tally: Counter = Counter()
-    left = []
     for f in sorted(PS.glob("*.yaml")):
         doc = yaml.load(f.read_text(), Loader=LOADER)
         sid = doc["id"]
@@ -77,6 +70,14 @@ def main() -> int:
                     new[kind] = old   # a problem with any test counts above; that not every input is held was checked by hand
                     if kind in old_counts:
                         counts[kind] = old_counts[kind]
+                    continue
+                if kind == "statement" and old == "partial" and new[kind] == "full" and doc.get("complete") is False:
+                    new[kind] = old   # every listed problem is held, but the list itself lacks some
+                    if kind in old_counts:
+                        counts[kind] = old_counts[kind]
+                    continue
+                if kind == "data" and old == "partial" == new[kind] and kind not in old_counts:
+                    counts.pop(kind, None)   # partial without a count was judged by hand
                     continue
                 if RANK[old] > RANK[new[kind]] or (old == "partial" == new[kind] and old_counts.get(kind, 0) > counts[kind]):
                     new[kind] = old
@@ -113,21 +114,6 @@ def main() -> int:
             if setdoc:
                 line = f"repo set; the statement is the whole-set document in icpc-problem-archive/{sid}/statements {NOTE}"
             what = "own repo"
-        elif sid in so:
-            if sid in skip:
-                left.append(sid)
-                continue
-            doc["repo"] = "icpc-problem-archive/statement-only"
-            if RANK[doc.get("statement")] < 2:
-                doc["statement"] = "full"
-                if doc.get("counts"):
-                    doc["counts"].pop("statement", None)
-                    if not doc["counts"]:
-                        doc.pop("counts")
-            for kind in KINDS[1:]:
-                doc.setdefault(kind, "none")
-            line = f"the set's statement is held as icpc-problem-archive/statement-only/{sid} {NOTE}"
-            what = "statement-only"
         else:
             continue
         after = {x: doc.get(x) for x in ("repo", *KINDS, "counts")}
@@ -146,7 +132,6 @@ def main() -> int:
             f.write_text(dump_set(doc))
     for key in sorted(tally):
         print(f"{tally[key]:5d}  {key}")
-    print("left for a person (remark in statement-only/README.md):", ", ".join(left) or "none")
     return 0
 
 
