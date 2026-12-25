@@ -24,7 +24,11 @@ contests:
     M: p-f746000f
 problems:
 - id: p-d7eeb7bc
+  uuid: 3749aeed-fd14-40c0-9b48-12816dbabf04
+  aliases:
+  - p-e77d314f
   name: Scrambled Scrabble
+  short_name: scrambledscrabble
   judges:
   - judge: qoj
     url: https://qoj.ac/problem/10571
@@ -50,7 +54,11 @@ problems:
     url: https://tlx.toki.id/problems/icpc-jakarta-2024/B
     id: icpc-jakarta-2024-B
 - id: p-bb55c6b1
+  uuid: cbabc560-6051-49bd-b0ab-e150774a3d88
+  aliases:
+  - p-33ddbfc5
   name: Saraga
+  short_name: saraga
   judges:
   - judge: qoj
     url: https://qoj.ac/problem/10573
@@ -73,7 +81,11 @@ problems:
     url: https://www.luogu.com.cn/problem/P15671
     id: P15671
 - id: p-c5c1b3fb
+  uuid: 6e90666a-cbbc-4685-a847-bda2373589cf
+  aliases:
+  - p-34d37afe
   name: Narrower Passageway
+  short_name: narrowerpassageway
   judges:
   - judge: qoj
     url: https://qoj.ac/problem/10575
@@ -121,7 +133,11 @@ problems:
     url: https://tlx.toki.id/problems/icpc-jakarta-2024/H
     id: icpc-jakarta-2024-H
 - id: p-2e1a5092
+  uuid: 6470e282-8fc6-4080-8839-2f3931404612
+  aliases:
+  - p-c1b693e6
   name: Microwavable Subsequence
+  short_name: microwavablesubsequence
   judges:
   - judge: qoj
     url: https://qoj.ac/problem/10579
@@ -181,12 +197,48 @@ practice:
   name: ICPC Provincial
   short_name: icpcprovincial
   uuid: e42eff95-f391-4210-b522-f14e7ae96ed3
-- id: p-cf43e426
+- id: p-b9c0388c
   name: Palindromic Parentheses
   short_name: palindromicparentheses
-- id: p-5544a821
+  aliases:
+  - p-cf43e426
+  judges:
+  - judge: codeforces
+    url: https://codeforces.com/contest/1906/problem/L
+    id: 1906L
+  - judge: luogu
+    url: https://www.luogu.com.cn/problem/P15693
+    id: P15693
+  - judge: tlx
+    url: https://tlx.toki.id/problems/icpc-jakarta-2023/L
+    id: icpc-jakarta-2023-L
+  - judge: qoj
+    url: https://qoj.ac/problem/10569
+    id: '10569'
+  reused_from:
+    set: jakarta-2023
+  uuid: 2548edcf-de15-4204-b1f1-8f70ffb4eaf5
+- id: p-d67c1df8
   name: Triangle Construction
   short_name: triangleconstruction
+  aliases:
+  - p-5544a821
+  judges:
+  - judge: codeforces
+    url: https://codeforces.com/contest/1906/problem/M
+    id: 1906M
+  - judge: luogu
+    url: https://www.luogu.com.cn/problem/P15694
+    id: P15694
+  - judge: tlx
+    url: https://tlx.toki.id/problems/icpc-jakarta-2023/M
+    id: icpc-jakarta-2023-M
+  - judge: qoj
+    url: https://qoj.ac/problem/10570
+    id: '10570'
+  reused_from:
+    set: jakarta-2023
+  uuid: 9e8187a4-4e21-4e3a-9d27-a46729cf4744
 - id: p-0937d501
   name: Red Panda
   short_name: redpanda
@@ -197,3 +249,4 @@ provenance:
   as mirrored by vjudge.net, read 2026-11-13; letters not known (tools/import_vjudge_qoj.py)
 - repo and holdings read off icpc-problem-archive/jakarta-2024/status.yaml (repo scan 2026-12-08)
 - short names and UUIDs read off the repo's packages (repo package scan 2026-12-25)
+- the same problem in several sets has one id (53 pairs ruled on 2026-12-25; tools/apply_same_problems_2026_12_25.py)

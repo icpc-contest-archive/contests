@@ -9,7 +9,7 @@ package: full
 contests:
 - contest: gny-1999
   letters:
-    A: p-c999fb28
+    A: p-520a15bb
     B: p-978831db
     C: p-9915436b
     D: p-3d97bd5b
@@ -18,8 +18,31 @@ contests:
     G: p-0943cd8d
     H: p-8dd22625
 problems:
-- id: p-c999fb28
+- id: p-520a15bb
+  uuid: d1a730cc-ea91-4ed5-9ee7-cdb8437fa95e
+  aliases:
+  - p-c999fb28
   name: Polynomial Showdown
+  short_name: polynomialshowdown
+  judges:
+  - judge: uva
+    url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=328
+    id: '392'
+    statement_url: https://onlinejudge.org/external/3/p392.pdf
+  - judge: livearchive
+    url: https://icpcarchive.ecs.baylor.edu/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=3310
+    id: '5309'
+    as_of: '20150309161346'
+    statement_url: https://icpcarchive.ecs.baylor.edu/external/53/5309.pdf
+  - judge: baekjoon
+    url: https://www.acmicpc.net/problem/4682
+    id: '4682'
+    as_of: '20201124181633'
+  - judge: pintia
+    url: https://pintia.cn/problem-sets/91827364500/exam/problems/type/7?problemSetProblemId=91827365219
+    id: '1720'
+  reused_from:
+    set: mcpc-1996
 - id: p-978831db
   uuid: 74d987c0-ae12-4c12-910a-8e2260b25959
   name: Knight's Charge
@@ -55,3 +78,4 @@ provenance:
   2026-11-13)
 - repo and holdings read off icpc-problem-archive/gny-1999/status.yaml (repo scan 2026-12-08)
 - short names and UUIDs read off the repo's packages (repo package scan 2026-12-25)
+- the same problem in several sets has one id (53 pairs ruled on 2026-12-25; tools/apply_same_problems_2026_12_25.py)

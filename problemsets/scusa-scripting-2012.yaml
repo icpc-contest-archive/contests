@@ -9,16 +9,34 @@ package: full
 contests:
 - contest: scusa-scripting-2012
   letters:
-    '1': p-627e623b
+    '1': p-319347aa
     '2': p-36dd212d
     '3': p-25db2f13
     '4': p-1dc8eab3
-    '5': p-61f069bb
+    '5': p-ccd0bde3
     '6': p-2e3037a5
 problems:
-- id: p-627e623b
+- id: p-319347aa
+  uuid: c10995bf-9cbd-420a-ac3e-f55cea5278c4
+  aliases:
+  - p-627e623b
   name: Quick Change
   short_name: quickchange
+  judges:
+  - judge: qoj
+    url: https://qoj.ac/problem/1466
+    id: '1466'
+  - judge: hit
+    url: http://acm.hit.edu.cn/hoj/problem/view?id=2411
+    id: '2411'
+    as_of: '20140325102606'
+  - judge: livearchive
+    url: https://icpcarchive.ecs.baylor.edu/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=1390
+    id: '3389'
+    as_of: '20150309152445'
+    statement_url: https://icpcarchive.ecs.baylor.edu/external/33/3389.pdf
+  reused_from:
+    set: gny-2006
 - id: p-36dd212d
   uuid: cd09a190-cb5f-4804-ad1c-f1df922e296d
   name: Grey Area
@@ -35,9 +53,27 @@ problems:
   - judge: kattis
     url: https://open.kattis.com/problems/egypt
     id: egypt
-- id: p-61f069bb
+- id: p-ccd0bde3
+  uuid: 6a59015f-0f00-43d6-b76c-12a6e01954c0
+  aliases:
+  - p-61f069bb
   name: Triangular Sums
   short_name: triangularsums
+  judges:
+  - judge: qoj
+    url: https://qoj.ac/problem/1467
+    id: '1467'
+  - judge: hit
+    url: http://acm.hit.edu.cn/hoj/problem/view?id=2412
+    id: '2412'
+    as_of: '20140325113355'
+  - judge: livearchive
+    url: https://icpcarchive.ecs.baylor.edu/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=1393
+    id: '3392'
+    as_of: '20150309152446'
+    statement_url: https://icpcarchive.ecs.baylor.edu/external/33/3392.pdf
+  reused_from:
+    set: gny-2006
 - id: p-2e3037a5
   uuid: d66d28e1-98c3-450f-92bc-458af0b74d9e
   name: User Names
@@ -47,3 +83,4 @@ provenance:
   read from the organisers' statements held there)
 - short names and UUIDs read off the repo's packages (repo package scan 2026-12-25)
 - repo and holdings read off icpc-problem-archive/scusa-scripting-2012/status.yaml (repo scan 2026-12-08)
+- the same problem in several sets has one id (53 pairs ruled on 2026-12-25; tools/apply_same_problems_2026_12_25.py)

@@ -77,7 +77,7 @@ def main() -> int:
     write = "--write" in sys.argv
     kattis = [json.loads(x) for x in open(export, encoding="utf-8") if x.strip()]
     kattis_name = {k["problem_name"]: k["problem_uuid"].lower() for k in kattis}
-    wait = {i for x in json.loads((ROOT / "data" / "possible-same-problems-2026-12-25.json").read_text())["pairs"] for i in x["ids"]}
+    wait = {i for x in json.loads((ROOT / "data" / "possible-same-problems-2026-12-25.json").read_text())["pairs"] if not x.get("ruling") for i in x["ids"]}
     tally: Counter = Counter()
     held: list[str] = []
     docs = {f: yaml.load(f.read_text(), Loader=LOADER) for f in sorted((ROOT / "problemsets").glob("*.yaml"))}

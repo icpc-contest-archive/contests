@@ -281,7 +281,11 @@ problems:
     url: https://matcomgrader.com/problem/9340/joining-couples/
     id: '9340'
 - id: p-4265df66
+  uuid: 7158ab02-2d5d-4054-a581-d86b65d503f8
+  aliases:
+  - p-b641b2fc
   name: Different Digits
+  short_name: differentdigits
   judges:
   - judge: eolymp
     url: https://basecamp.eolymp.com/en/problems/6598
@@ -315,7 +319,11 @@ problems:
     url: https://matcomgrader.com/problem/9339/interval-product/
     id: '9339'
 - id: p-d766da95
+  uuid: 79570edf-7227-495e-9fe7-4e5910801aa9
+  aliases:
+  - p-83eb753f
   name: Hours and Minutes
+  short_name: hoursandminutes
   judges:
   - judge: uva
     url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=3976
@@ -334,13 +342,32 @@ practice:
   name: Hot Dogs
   short_name: hotdogs2
   uuid: e2eb5bcd-4721-4775-9e62-40adf5383894
-- id: p-c96daa63
+- id: p-2829070a
   name: Tornado!
   short_name: tornado
   aliases:
   - p-21aa2049
+  - p-c96daa63
+  - p-f94b3b9a
   reused_from:
-    set: latam-2006
+    set: latam-2005
+  judges:
+  - judge: baekjoon
+    url: https://www.acmicpc.net/problem/5667
+    id: '5667'
+    as_of: '20150416161441'
+  - judge: livearchive
+    url: https://icpcarchive.ecs.baylor.edu/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=1469
+    id: '3468'
+    as_of: '20150309155146'
+    statement_url: https://icpcarchive.ecs.baylor.edu/external/34/3468.pdf
+  - judge: beecrowd
+    url: https://judge.beecrowd.com/en/problems/view/1266
+    id: '1266'
+  - judge: matcom
+    url: https://matcomgrader.com/problem/9418/tornado/
+    id: '9418'
+  uuid: 8f66afc4-e0bb-4780-967f-e67a65d1bebe
 provenance:
 - Baekjoon ICPC category tree via Wayback (2026-11-02); site closed 2026-04-28
 - online-judge pages (2026-11-02, tools/mine_judge_links.py)
@@ -357,3 +384,4 @@ provenance:
 - repo and holdings read off icpc-problem-archive/latam-2012/status.yaml (repo scan 2026-12-08)
 - uva links matched by title, confirmed by neighbouring UVa numbers or a UVa contest category (tools/apply_uva_links_2026_12_12.py)
 - short names and UUIDs read off the repo's packages (repo package scan 2026-12-25)
+- the same problem in several sets has one id (53 pairs ruled on 2026-12-25; tools/apply_same_problems_2026_12_25.py)

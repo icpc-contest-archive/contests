@@ -12,7 +12,7 @@ contests:
     A: p-ff610a2b
     B: p-40f9c4c9
     C: p-844d3872
-    D: p-df7e5317
+    D: p-e75de649
     E: p-77373b4e
     F: p-6d2325a7
     G: p-2cc7fd87
@@ -47,13 +47,23 @@ problems:
     url: https://www.acmicpc.net/problem/15195
     id: '15195'
     as_of: '20190721001521'
-- id: p-df7e5317
+- id: p-e75de649
+  uuid: 370ba6da-870f-4b34-9fc8-d1e390bb6cad
+  aliases:
+  - p-df7e5317
   name: Kalendar
+  short_name: kalendar
   judges:
+  - judge: baekjoon
+    url: https://www.acmicpc.net/problem/14158
+    id: '14158'
+    as_of: '20201020235935'
   - judge: baekjoon
     url: https://www.acmicpc.net/problem/15196
     id: '15196'
     as_of: '20190721001521'
+  reused_from:
+    set: croatia-2007
 - id: p-77373b4e
   uuid: 496e99df-467d-4b55-9569-d1e604c8ef25
   name: Letovi
@@ -113,3 +123,4 @@ provenance:
 - online-judge pages (2026-11-02, tools/mine_judge_links.py)
 - repo and holdings read off icpc-problem-archive/croatia-2017/status.yaml (repo scan 2026-12-08)
 - short names and UUIDs read off the repo's packages (repo package scan 2026-12-25)
+- the same problem in several sets has one id (53 pairs ruled on 2026-12-25; tools/apply_same_problems_2026_12_25.py)
