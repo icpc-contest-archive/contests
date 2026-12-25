@@ -602,7 +602,8 @@ several contests: NCPC + UKIEPC 2013, shared North American sets):
   usually equals the contest id but need not, e.g. `benelux-2022` for `bapc-2022`; a set held
   only as a statement has a repo too, ruling of 2026-12-16), `count`, `complete`, and one of `full` /
   `partial` / `none` for each kind of material: `statement`, `data`, `solutions`,
-  `package`, with `counts:` giving the exact number for kinds marked partial. These four say
+  `package`, with `counts:` giving the exact number for kinds marked partial (`data: partial` with no
+  count: not every test of the jury is held, ruling 2026-12-21; it stays so when the set is packaged). These four say
   what the problem archive holds; what we hold from anywhere is the coverage record
   (*Coverage*).
   `count` is the number of *distinct* problems: a problem used in two divisions counts once

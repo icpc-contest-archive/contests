@@ -335,6 +335,8 @@ def main() -> int:
         rank = {"none": 0, "partial": 1, "full": 2}
         if doc.get("package") in rank:
             for kind in ("statement", "data", "solutions"):
+                if kind == "data" and doc.get(kind) == "partial" and kind not in (doc.get("counts") or {}):
+                    continue   # judged by hand: not every test of the jury is held (ruling 2026-12-21), a package or not
                 if doc.get(kind) in rank and rank[doc[kind]] < rank[doc["package"]]:
                     err(f"problemsets/{sid_}.yaml: package is {doc['package']} but {kind} is {doc[kind]} — a package holds its {kind}")
         for kind in ("statement", "data", "solutions", "package"):

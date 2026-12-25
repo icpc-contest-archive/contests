@@ -9,6 +9,7 @@ For every problem set:
 A partial statement stays partial where the set's problem list is not complete (`complete: false`, as nkp-1994).
 Data that is partial with no count stays so: somebody saw that not every test is held (the rest are generated
 at judging time), and a count of the problems with any test would say more than we know.
+Data that is partial by a count of problems becomes full when every problem has a package: a package holds its data.
 Sets that keep per-problem `have` rows get the same additions there.
 A holding the catalogue already records at a higher level is kept (a package known from the progress
 sheet that is not in the repo yet). Nothing else is touched. A second run changes nothing.
@@ -43,7 +44,8 @@ def main() -> int:
     for f in sorted(PS.glob("*.yaml")):
         doc = yaml.load(f.read_text(), Loader=LOADER)
         sid = doc["id"]
-        sf = ARCHIVE / sid / "status.yaml"
+        rid = sid if (ARCHIVE / sid).is_dir() else (doc.get("repo") or sid).split("/")[-1]   # tehran-first-round-2002's repo has another name
+        sf = ARCHIVE / rid / "status.yaml"
         before = {x: doc.get(x) for x in ("repo", *KINDS, "counts")}
         setdoc = False
         rows_changed = False
@@ -53,20 +55,20 @@ def main() -> int:
             k = {"statement": sum(1 for e in probs if e.get("statement")), "data": sum(1 for e in probs if e.get("data")),
                  "solutions": sum(1 for e in probs if e.get("solutions")),
                  "package": sum(1 for e in probs if e.get("package") in ("complete", "verified"))}
-            new = {"repo": f"icpc-problem-archive/{sid}"}
+            new = {"repo": f"icpc-problem-archive/{rid}"}
             counts = {}
             for kind, v in k.items():
                 new[kind] = "full" if cnt and v >= cnt else ("none" if v == 0 else "partial")
                 if new[kind] == "partial":
                     counts[kind] = v
-            sd = ARCHIVE / sid / "statements"
+            sd = ARCHIVE / rid / "statements"
             if k["statement"] == 0 and sd.is_dir() and any(q.name == sid or q.stem == sid for q in sd.iterdir()):
                 new["statement"] = "full"   # the document for the whole set, no per-problem entries yet
                 setdoc = True
             old_counts = doc.get("counts") or {}
             for kind in KINDS:
                 old = doc.get(kind)
-                if kind == "data" and old == "partial" and new[kind] == "full":
+                if kind == "data" and old == "partial" and new[kind] == "full" and not (kind in old_counts and new["package"] == "full"):
                     new[kind] = old   # a problem with any test counts above; that not every input is held was checked by hand
                     if kind in old_counts:
                         counts[kind] = old_counts[kind]
@@ -110,9 +112,9 @@ def main() -> int:
                             have.append(kind)
                             rows_changed = True
                     r["have"] = [x for x in ("statement", "data", "input_validator", "output_validator", "solutions", "package") if x in have]
-            line = f"repo and holdings read off icpc-problem-archive/{sid}/status.yaml {NOTE}"
+            line = f"repo and holdings read off icpc-problem-archive/{rid}/status.yaml {NOTE}"
             if setdoc:
-                line = f"repo set; the statement is the whole-set document in icpc-problem-archive/{sid}/statements {NOTE}"
+                line = f"repo set; the statement is the whole-set document in icpc-problem-archive/{rid}/statements {NOTE}"
             what = "own repo"
         else:
             continue
