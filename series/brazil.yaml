@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/mark_unconfirmed_2026_12_14.py.
+# Maintained in-repo; last bulk edit: tools/apply_repo_results_2026_12_25.py.
 series:
   id: brazil
   name: ICPC South America Brazil Finals
@@ -2649,6 +2649,10 @@ contests:
     url_checked: '2026-12-09'
     archived:
     - brazil/brazil-2020/scoreboard/20261209-live-ea087aba/latam.pdf
+  - url: https://maratona.sbc.org.br/hist/2020/final20/resultados/reportsbr/BrasilScore.html
+    roles:
+    - scoreboard
+    note: the teams of the Brazilian sites
   - url: https://icpc.global/regionals/finder/South-America-Brazil-2021/standings
     roles:
     - standings
@@ -2699,23 +2703,6 @@ contests:
     as_of: '20230609222142'
     contains:
     - statement
-  - url: https://maratona.sbc.org.br/hist/2020/final20/resultados/contest/pdfs/contest_times.pdf
-    roles:
-    - report
-    scope: time limits
-    note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2020/resfinal20.html
-      (added 2026-12-08); checked 2026-12-09: a time-limit sheet'
-    as_of: '20220316132303'
-    url_state: live
-    url_checked: '2026-12-09'
-  - url: https://maratona.sbc.org.br/hist/2020/final20/resultados/contest/pdfs/info_sheet.pdf
-    roles:
-    - report
-    scope: information sheet
-    note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2020/resfinal20.html
-      (added 2026-12-08); checked 2026-12-09: an information sheet'
-    url_state: live
-    url_checked: '2026-12-09'
   - url: https://maratona.sbc.org.br/hist/2020/final20/resultados/warmup/pacotes/A.zip
     roles:
     - problemset
@@ -2746,14 +2733,6 @@ contests:
     held_in: icpc-problem-archive/latam-2020
     note: published on the contest's site, linked from https://maratona.sbc.org.br/hist/2020/resfinal20.html
       (added 2026-12-08)
-  - url: https://maratona.sbc.org.br/hist/2020/final20/resultados/warmup/pdfs/info_sheet.pdf
-    roles:
-    - report
-    scope: information sheet of the practice session
-    note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2020/resfinal20.html
-      (added 2026-12-08); checked 2026-12-09: an information sheet'
-    url_state: live
-    url_checked: '2026-12-09'
   - url: https://maratona.sbc.org.br/hist/2020/final20/resultados/warmup/pdfs/warmup.pdf
     roles:
     - problemset
@@ -2765,24 +2744,6 @@ contests:
     as_of: '20220316132327'
     url_state: live
     url_checked: '2026-12-09'
-  - url: https://maratona.sbc.org.br/hist/2020/final20/resultados/warmup/pdfs/warmup_times.pdf
-    roles:
-    - report
-    scope: time limits of the practice session
-    note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2020/resfinal20.html
-      (added 2026-12-08); checked 2026-12-09: a time-limit sheet'
-    url_state: live
-    url_checked: '2026-12-09'
-  - url: https://scorelatam.naquadah.com.br/latam-2020/pdfs/info_sheet.pdf
-    roles:
-    - report
-    scope: information sheet
-    note: 'published on the contest''s site, linked from https://scorelatam.naquadah.com.br/latam-2020/
-      (added 2026-12-08); checked 2026-12-10: opens “ICPC Latin American Regional – 2020 International
-      Collegiate Programming”'
-    as_of: '20210726154313'
-    url_state: live
-    url_checked: '2026-12-10'
   - url: https://scorelatam.naquadah.com.br/latam-2020/pdfs/contest.pdf
     roles:
     - problemset
@@ -2792,16 +2753,6 @@ contests:
       (added 2026-12-08); checked 2026-12-10: opens “International Collegiate Programming Contest 2020
       Latin American Regional Contests”; all 14 titles of the set'
     as_of: '20210726175804'
-    url_state: live
-    url_checked: '2026-12-10'
-  - url: https://scorelatam.naquadah.com.br/latam-2020/pdfs/contest_times.pdf
-    roles:
-    - report
-    scope: time limits
-    note: 'published on the contest''s site, linked from https://scorelatam.naquadah.com.br/latam-2020/
-      (added 2026-12-08); checked 2026-12-10: opens “ICPC Latin American Regional – 2020 International
-      Collegiate Programming”; all 14 titles of the set'
-    as_of: '20210726163012'
     url_state: live
     url_checked: '2026-12-10'
   - url: https://scorelatam.naquadah.com.br/latam-2020/pacotes-boca.tar
@@ -2953,6 +2904,59 @@ contests:
     held_in: icpc-problem-archive/latam-2020
     note: published on the contest's site, linked from https://maratona.sbc.org.br/hist/2020/resfinal20.html
       (added 2026-12-08)
+  - url: https://maratona.sbc.org.br/hist/2020/final20/resultados/contest/pdfs/contest_times.pdf
+    roles:
+    - report
+    scope: time limits
+    note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2020/resfinal20.html
+      (added 2026-12-08); checked 2026-12-09: a time-limit sheet'
+    as_of: '20220316132303'
+    url_state: live
+    url_checked: '2026-12-09'
+  - url: https://maratona.sbc.org.br/hist/2020/final20/resultados/contest/pdfs/info_sheet.pdf
+    roles:
+    - report
+    scope: information sheet
+    note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2020/resfinal20.html
+      (added 2026-12-08); checked 2026-12-09: an information sheet'
+    url_state: live
+    url_checked: '2026-12-09'
+  - url: https://maratona.sbc.org.br/hist/2020/final20/resultados/warmup/pdfs/info_sheet.pdf
+    roles:
+    - report
+    scope: information sheet of the practice session
+    note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2020/resfinal20.html
+      (added 2026-12-08); checked 2026-12-09: an information sheet'
+    url_state: live
+    url_checked: '2026-12-09'
+  - url: https://maratona.sbc.org.br/hist/2020/final20/resultados/warmup/pdfs/warmup_times.pdf
+    roles:
+    - report
+    scope: time limits of the practice session
+    note: 'published on the contest''s site, linked from https://maratona.sbc.org.br/hist/2020/resfinal20.html
+      (added 2026-12-08); checked 2026-12-09: a time-limit sheet'
+    url_state: live
+    url_checked: '2026-12-09'
+  - url: https://scorelatam.naquadah.com.br/latam-2020/pdfs/info_sheet.pdf
+    roles:
+    - report
+    scope: information sheet
+    note: 'published on the contest''s site, linked from https://scorelatam.naquadah.com.br/latam-2020/
+      (added 2026-12-08); checked 2026-12-10: opens “ICPC Latin American Regional – 2020 International
+      Collegiate Programming”'
+    as_of: '20210726154313'
+    url_state: live
+    url_checked: '2026-12-10'
+  - url: https://scorelatam.naquadah.com.br/latam-2020/pdfs/contest_times.pdf
+    roles:
+    - report
+    scope: time limits
+    note: 'published on the contest''s site, linked from https://scorelatam.naquadah.com.br/latam-2020/
+      (added 2026-12-08); checked 2026-12-10: opens “ICPC Latin American Regional – 2020 International
+      Collegiate Programming”; all 14 titles of the set'
+    as_of: '20210726163012'
+    url_state: live
+    url_checked: '2026-12-10'
   - url: https://maratona.sbc.org.br/hist/2020/final20/final.pdf
     roles:
     - report
