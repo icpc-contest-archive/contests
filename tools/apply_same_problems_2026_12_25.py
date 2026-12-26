@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The 53 pairs of data/possible-same-problems-2026-12-25.json, ruled on by Fredrik on 2026-12-25: 51 are one problem, 2 are not.
+"""The 53 pairs of data/possible-same-problems-2026-12-25.json, ruled on by Fredrik on 2026-12-25: 50 are one problem, 2 are not, and Classy is kept apart for its formats.
 
-  - 8 are shared by regionals of the same day: one problem id on every row (the row with a UUID keeps its id);
+  - 7 are shared by regionals of the same day: one problem id on every row (the row with a UUID keeps its id);
   - 29 are contest problems used again as practice problems, 10 were used again in the South Central USA scripting contest
     and 4 in a contest years later: the later rows get the earliest set's id (the old id an alias) and `reused_from`;
   - Model Rocket Height (gny-2005 / gny-2007) and Simple Collatz Sequence (gny-2019 / gny-2021) are different tasks.
@@ -26,6 +26,7 @@ from catalogue import load_non_mainline, load_series, load_sets  # noqa: E402
 LIST = ROOT / "data" / "possible-same-problems-2026-12-25.json"
 DIFFERENT = {
     "modelrocketheight": "different: gny-2005 finds the height by the geodesic method, gny-2007 by the vertical line method",
+    "classy": "separate: the same task, but rmc-2015 has another input and output format than pacnw-2015 and seusa-2015 (first merged, split again the same day)",
     "simplecollatzsequence": "different: gny-2019 asks for the steps from n, gny-2021 how many numbers take m steps",
 }
 NOTE = "the same problem in several sets has one id (53 pairs ruled on 2026-12-25; tools/apply_same_problems_2026_12_25.py)"
@@ -53,6 +54,9 @@ def main() -> int:
         if w in DIFFERENT:
             q["ruling"] = DIFFERENT[w]
             kinds["different"] += 1
+            continue
+        if str(q.get("ruling") or "").startswith("same"):   # done; later rulings may have moved the origin on
+            kinds["done"] += 1
             continue
         rs = rows(set(q["ids"]))
         if not rs:

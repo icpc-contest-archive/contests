@@ -10,8 +10,12 @@ package: none
 contests:
 - contest: werc-1992
 problems:
-- id: p-ae552296
+- id: p-38392199
+  uuid: 3725be6a-632f-41ba-8f50-ab871cba4859
+  aliases:
+  - p-ae552296
   name: Permalex
+  short_name: permalex
   judges:
   - judge: uva
     url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=89
@@ -25,16 +29,26 @@ problems:
   - judge: spoj
     url: https://www.spoj.com/problems/PRMLX/
     id: PRMLX
-- id: p-69d6c4fa
+  reused_from:
+    set: nzpc-1992
+- id: p-b14c4250
+  aliases:
+  - p-69d6c4fa
   name: Caesar Cypher
+  short_name: caesarcypher
   judges:
   - judge: livearchive
     url: https://icpcarchive.ecs.baylor.edu/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=3576
     id: '5575'
     as_of: '20150309155815'
     statement_url: https://icpcarchive.ecs.baylor.edu/external/55/5575.pdf
-- id: p-8f62b57d
+  reused_from:
+    set: nzpc-1991
+- id: p-b7a3e104
+  aliases:
+  - p-8f62b57d
   name: Orchard Trees
+  short_name: orchardtrees
   judges:
   - judge: uva
     url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=79
@@ -45,8 +59,13 @@ problems:
     id: '5571'
     as_of: '20150309154922'
     statement_url: https://icpcarchive.ecs.baylor.edu/external/55/5571.pdf
-- id: p-7153b29f
+  reused_from:
+    set: nzpc-1991
+- id: p-9d2d1836
+  aliases:
+  - p-7153b29f
   name: Bandwidth
+  short_name: bandwidth3
   judges:
   - judge: uva
     url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=76
@@ -57,8 +76,14 @@ problems:
     id: '5570'
     as_of: '20150309160726'
     statement_url: https://icpcarchive.ecs.baylor.edu/external/55/5570.pdf
-- id: p-d3052fd6
+  reused_from:
+    set: nzpc-1991
+- id: p-3f2c4ee8
+  uuid: 1cefe041-cd80-4a55-a7dd-e5de4289c3bd
+  aliases:
+  - p-d3052fd6
   name: Bridge Hands
+  short_name: bridgehands
   judges:
   - judge: uva
     url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=496
@@ -69,8 +94,13 @@ problems:
     id: '5576'
     as_of: '20150309155958'
     statement_url: https://icpcarchive.ecs.baylor.edu/external/55/5576.pdf
-- id: p-0c592fd5
+  reused_from:
+    set: nzpc-1992
+- id: p-f6d593be
+  aliases:
+  - p-0c592fd5
   name: Student Grants
+  short_name: studentgrants
   judges:
   - judge: uva
     url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=80
@@ -81,8 +111,14 @@ problems:
     id: '5572'
     as_of: '20150309154923'
     statement_url: https://icpcarchive.ecs.baylor.edu/external/55/5572.pdf
-- id: p-89b609f9
+  reused_from:
+    set: nzpc-1991
+- id: p-8ec0738e
+  uuid: ca52ef55-dd84-4272-9ca1-fad16731ae51
+  aliases:
+  - p-89b609f9
   name: Amazing
+  short_name: amazing2
   judges:
   - judge: uva
     url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=497
@@ -93,9 +129,20 @@ problems:
     id: '5577'
     as_of: '20150309155816'
     statement_url: https://icpcarchive.ecs.baylor.edu/external/55/5577.pdf
-- id: p-9940c010
+  reused_from:
+    set: nzpc-1992
+- id: p-a8ad920b
+  uuid: 5a620bdb-9ae0-49da-9cf8-e2cbf7864691
+  aliases:
+  - p-305a5a9a
+  - p-9940c010
   name: All Squares
+  short_name: allsquares
   judges:
+  - judge: baekjoon
+    url: https://www.acmicpc.net/problem/9958
+    id: '9958'
+    as_of: '20210126221900'
   - judge: uva
     url: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=91
     id: '155'
@@ -105,9 +152,16 @@ problems:
     id: '5574'
     as_of: '20150309160320'
     statement_url: https://icpcarchive.ecs.baylor.edu/external/55/5574.html
+  reused_from:
+    set: nzpc-1992
 provenance:
 - ICPC Problem Archive progress sheet (2026-11-01)
 - online-judge pages (2026-11-02, tools/mine_judge_links.py)
 - repo and holdings read off icpc-problem-archive/werc-1992/status.yaml (repo scan 2026-12-08)
 - uva links matched by title, confirmed by neighbouring UVa numbers or a UVa contest category (tools/apply_uva_links_2026_12_12.py)
-- uva links of titles found in several sets, decided by comparing the UVa statement with the held statements (tools/apply_uva_links_text_2026_12_12.py)
+- uva links of titles found in several sets, decided by comparing the UVa statement with the held statements
+  (tools/apply_uva_links_text_2026_12_12.py)
+- 'the contest had no problems of its own: all eight are New Zealand''s, from nzpc-1991 and nzpc-1992
+  (statements compared; ruling of 2026-12-25)'
+- problems used in several sets, ruled on 2026-12-25 (tools/apply_reuse_2026_12_26.py)
+reused: true
