@@ -11,14 +11,14 @@ short name; it must pick out exactly one. Never by letter alone. Then, by the ru
     that of the earliest contest, on every row of the problem;
   - a short name the catalogue has stays; a problem without one takes the folder's name if no other problem of the
     catalogue or of Kattis has it (the oldest first), else the next free number (fence, fence2, ...);
-  - pairs in data/possible-same-problems-2026-12-25.json (same folder name, and statements or tests that agree) wait for a
+  - pairs in data/possible-same-problems-*.json (same folder name, and statements or tests that agree) wait for a
     ruling: a problem of such a pair gets no new short name or UUID;
   - packages listed as unused or practice problems that no row matches are added there, and a set with no
     problem list at all gets the list of its repo.
 What the repos have to change to agree (folder names, UUIDs) is written to --repo-changes.
 The Kattis export is read only for the names and UUIDs that are taken; it is never committed. A second run changes nothing.
 
-    python3 tools/apply_repo_packages_2026_12_25.py <problem-archive dir> <kattis export.jsonl> [--write] [--repo-changes out.json]
+    python3 tools/apply_repo_packages_2026_12_25.py <problem-archive dir> <kattis export.jsonl> [--write] [--date YYYY-MM-DD] [--repo-changes out.json]
 """
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ from merge_problemsets import dump_set  # noqa: E402
 
 LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
-NOTE = "short names and UUIDs read off the repo's packages (repo package scan 2026-12-25)"
+NOTE = "short names and UUIDs read off the repo's packages (repo package scan {})"
 SECTION = {"problems": "problems", "practice-problems": "practice", "unused-problems": "unused"}
 
 
@@ -75,9 +75,10 @@ def packages(repo: Path) -> tuple[dict, dict]:
 def main() -> int:
     arch, export = Path(sys.argv[1]).expanduser(), sys.argv[2]
     write = "--write" in sys.argv
+    note = NOTE.format(sys.argv[sys.argv.index("--date") + 1] if "--date" in sys.argv else "2026-12-25")
     kattis = [json.loads(x) for x in open(export, encoding="utf-8") if x.strip()]
     kattis_name = {k["problem_name"]: k["problem_uuid"].lower() for k in kattis}
-    wait = {i for x in json.loads((ROOT / "data" / "possible-same-problems-2026-12-25.json").read_text())["pairs"] if not x.get("ruling") for i in x["ids"]}
+    wait = {i for x in (q for f in sorted((ROOT / "data").glob("possible-same-problems-*.json")) for q in json.loads(f.read_text())["pairs"]) if not x.get("ruling") for i in x["ids"]}
     tally: Counter = Counter()
     held: list[str] = []
     docs = {f: yaml.load(f.read_text(), Loader=LOADER) for f in sorted((ROOT / "problemsets").glob("*.yaml"))}
@@ -207,8 +208,8 @@ def main() -> int:
     tally["sets changed"] = len(changed)
     for f in changed:
         prov = docs[f].setdefault("provenance", [])
-        if NOTE not in prov:
-            prov.append(NOTE)
+        if note not in prov:
+            prov.append(note)
         if write:
             f.write_text(dump_set(docs[f]))
     for key, n in tally.items():

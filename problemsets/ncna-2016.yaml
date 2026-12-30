@@ -4,14 +4,16 @@ repo: icpc-problem-archive/ncna-2016
 count: 8
 letters: unknown
 statement: full
-data: none
-solutions: none
-package: none
+data: full
+solutions: full
+package: full
 contests:
 - contest: ncna-2016
 problems:
 - id: p-4368358d
+  uuid: 5cc94a61-ebdd-46a5-a439-f75ea749988e
   name: Bumper-to-Bumper Traffic
+  short_name: bumpertobumpertraffic
   judges:
   - judge: livearchive
     url: https://icpcarchive.ecs.baylor.edu/index.php?option=com_onlinejudge&Itemid=8&category=755&page=show_problem&problem=6007
@@ -19,7 +21,9 @@ problems:
     as_of: '20190721044609'
     statement_url: https://icpcarchive.ecs.baylor.edu/external/79/7985.pdf
 - id: p-c2a9c911
+  uuid: cb7a4e50-79cb-4ac1-9b98-805d4bd58238
   name: Delivering Goods
+  short_name: deliveringgoods
   judges:
   - judge: livearchive
     url: https://icpcarchive.ecs.baylor.edu/index.php?option=com_onlinejudge&Itemid=8&category=755&page=show_problem&problem=6008
@@ -27,35 +31,60 @@ problems:
     statement_url: https://icpcarchive.ecs.baylor.edu/external/79/7986.pdf
     as_of: '20190719041329'
 - id: p-aaafda00
+  uuid: 369b9bf5-503b-4279-b26b-01b3ae5fc27d
   name: Enemy of my Enemy is my Friend
+  short_name: enemyofmyenemyismyfriend
   judges:
   - judge: livearchive
     url: https://icpcarchive.ecs.baylor.edu/index.php?option=onlinejudge&Itemid=8&category=754&page=show_problem&problem=6009
     id: '7987'
     as_of: '20210304004610'
-- id: p-867d21ba
+- id: p-e363cd5b
+  uuid: 6ae525b7-bdb4-4112-8903-338212285910
+  aliases:
+  - p-867d21ba
   name: Flow Shop
+  short_name: flowshop
   judges:
   - judge: livearchive
     url: https://icpcarchive.ecs.baylor.edu/index.php?option=com_onlinejudge&Itemid=8&category=755&page=show_problem&problem=6010
     id: '7988'
     as_of: '20190716043823'
+  - judge: kattis
+    url: https://rmc16.kattis.com/contests/rmc16/problems/flowshop
+    id: flowshop
+  - judge: baekjoon
+    url: https://www.acmicpc.net/problem/14767
+    id: '14767'
+    as_of: '20191215051946'
+  - judge: kattis
+    url: https://open.kattis.com/problems/flowshop
+    id: flowshop
+  - judge: qoj
+    url: https://qoj.ac/problem/15944
+    id: '15944'
 - id: p-d9f10621
+  uuid: 8ba28a86-1d2f-483b-ac27-e93b6580e84f
   name: Intruder Alert
+  short_name: intruderalert
   judges:
   - judge: livearchive
     url: https://icpcarchive.ecs.baylor.edu/index.php?option=onlinejudge&Itemid=8&category=754&page=show_problem&problem=6011
     id: '7989'
     as_of: '20210304004913'
 - id: p-1fe2d3a0
+  uuid: 0b155bea-e3b1-46c4-bb94-af136f3641a1
   name: Knight's Tour
+  short_name: knightstour
   judges:
   - judge: livearchive
     url: https://icpcarchive.ecs.baylor.edu/index.php?option=onlinejudge&Itemid=8&category=754&page=show_problem&problem=6012
     id: '7990'
     as_of: '20210304010417'
 - id: p-c8c4bf24
+  uuid: e4f549b1-41bf-4832-95e2-dca12df4c285
   name: Road Messages
+  short_name: roadmessages
   judges:
   - judge: livearchive
     url: https://icpcarchive.ecs.baylor.edu/index.php?option=onlinejudge&Itemid=8&category=754&page=show_problem&problem=6013
@@ -63,7 +92,9 @@ problems:
     statement_url: https://icpcarchive.ecs.baylor.edu/external/79/7991.pdf
     as_of: '20210304004055'
 - id: p-22315c40
+  uuid: ae0b820d-344c-4b08-8b72-b997333c3018
   name: Wedgie
+  short_name: wedgie
   judges:
   - judge: livearchive
     url: https://icpcarchive.ecs.baylor.edu/index.php?option=onlinejudge&Itemid=8&category=754&page=show_problem&problem=6014
@@ -75,3 +106,7 @@ provenance:
   as mirrored by vjudge.net (UVALive), read 2026-11-13; the archive numbers problems, letters not known
   (tools/import_vjudge_livearchive.py)
 - repo and holdings read off icpc-problem-archive/ncna-2016/status.yaml (repo scan 2026-12-08)
+- the same problem in several sets has one id (rulings of 2026-12-25; tools/apply_same_problems_2026_12_30.py)
+- short names and UUIDs read off the repo's packages (repo package scan 2026-12-30)
+- 'no official test data is held for 4 of the 8 problems: the tests were written for the packages (repo
+  README, 2026-12-29)'

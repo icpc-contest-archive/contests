@@ -223,6 +223,10 @@ non_mainline_contests:
     as_of: '20170925020921'
     note: found by the data scan 2026-11-23 (sibling pattern webdocs.cs.ualberta.ca/~acpc/YYYY/ (alberta-2006/2007
       web); Wayback CDX)
+  - url: http://ugweb.cs.ualberta.ca/~acpc/2010
+    roles:
+    - web
+    as_of: '20111018174823'
   - url: http://webdocs.cs.ualberta.ca/~contest/ACPC2010/contest/scores.php
     roles:
     - scoreboard
@@ -231,6 +235,10 @@ non_mainline_contests:
     - alberta/alberta-2010/scoreboard/2026-09-01-wayback-ee014f52/page.html
     url_state: dead
     url_checked: '2026-11-16'
+  - url: https://www.andrew.cmu.edu/course/15-295-archive/f10/101016Bboard.html
+    roles:
+    - scoreboard
+    note: a copy of the final scoreboard on a course page of Carnegie Mellon University
   - url: https://onlinejudge.org/contests/274-2a1acb25/ACPC2010Problems.pdf
     roles:
     - problemset
@@ -3582,6 +3590,13 @@ non_mainline_contests:
   cms_ids: []
   next: dkp-2003
   sources:
+  - url: http://www.nkp2002.nl/voorronden/
+    roles:
+    - web
+    - standings
+    as_of: '20021016025802'
+    note: the page of the preliminary round of 5 October 2002, with the places, problems solved and scores
+      of its five teams
   - url: https://chipcie.wisv.ch/archive/2002/dkp/opgaven.pdf
     roles:
     - problemset
@@ -4604,6 +4619,14 @@ non_mainline_contests:
   name: Calgary Collegiate Programming Contest 2009
   cms_ids: []
   sources:
+  - url: http://psc.cpsc.ucalgary.ca/ccpc/2009/
+    roles:
+    - web
+    as_of: '20210101'
+  - url: http://psc.cpsc.ucalgary.ca/ccpc/2009/contest/scores.php
+    roles:
+    - scoreboard
+    as_of: '20170926'
   - url: http://psc.cpsc.ucalgary.ca/ccpc/2009/practice/problems/X.pdf
     roles:
     - problemset
@@ -5840,14 +5863,22 @@ non_mainline_contests:
   name: CTU FEE Local Contest 2004
   cms_ids: []
   sources:
+  - url: https://contest.felk.cvut.cz/04fee/solved/
+    roles:
+    - problemset
+    contains:
+    - statement
+    - data
+    note: the page of the problems, with the official inputs and answers
+    held_in: icpc-problem-archive/ctu-fee-local-2004
   - url: http://contest.felk.cvut.cz/04fee/solved/aching.ps
     roles:
     - problem
     contains:
     - statement
     as_of: '20041109174323'
-    note: the organisers' statement of Oh, Those Achin' Feet (PostScript), from the contest's page of
-      solved problems; held in icpc-problem-archive/ctu-fee-local-2004
+    note: the organisers' statement of Oh, Those Achin' Feet (PostScript), from the contest's page of solved
+      problems; held in icpc-problem-archive/ctu-fee-local-2004
   - url: http://contest.felk.cvut.cz/04fee/solved/cable.ps
     roles:
     - problem
@@ -5870,8 +5901,8 @@ non_mainline_contests:
     contains:
     - statement
     as_of: '20041109171731'
-    note: the organisers' statement of Frame Stacking (PostScript), from the contest's page of solved
-      problems; held in icpc-problem-archive/ctu-fee-local-2004
+    note: the organisers' statement of Frame Stacking (PostScript), from the contest's page of solved problems;
+      held in icpc-problem-archive/ctu-fee-local-2004
   - url: http://contest.felk.cvut.cz/04fee/solved/game.ps
     roles:
     - problem
@@ -6745,6 +6776,30 @@ non_mainline_contests:
   prev: unb-spring-2004
   next: unb-spring-2005
   sources:
+  - url: http://www.cs.unb.ca/programmingclub/contests/09022004/summary_div1.html
+    roles:
+    - scoreboard
+    as_of: '200411'
+    scope: Division 1
+  - url: http://www.cs.unb.ca/programmingclub/contests/09022004/summary_div2.html
+    roles:
+    - scoreboard
+    as_of: '200411'
+    scope: Division 2
+  - url: http://www.cs.unb.ca/programmingclub/contests/09022004/contest_div1.html
+    roles:
+    - winners
+    - editorial
+    as_of: '200411'
+    note: the winners and the judges' comments on every problem
+    scope: Division 1
+  - url: http://www.cs.unb.ca/programmingclub/contests/09022004/contest_div2.html
+    roles:
+    - winners
+    - editorial
+    as_of: '200411'
+    note: the winners and the judges' comments on every problem
+    scope: Division 2
   - url: http://www.cs.unb.ca/programmingclub/contests/09022004/
     roles:
     - problemset
@@ -7335,6 +7390,12 @@ non_mainline_contests:
   date: '2012-02-04'
   cms_ids: []
   sources:
+  - url: http://icpc.informatik.uni-erlangen.de/local_winter_2012.php
+    roles:
+    - web
+    - scoreboard
+    as_of: '20120708203759'
+    note: 'two tables: all universities, and Erlangen alone'
   - url: http://icpc.informatik.uni-erlangen.de/problemset_winter_2012.pdf
     roles:
     - problemset
@@ -7903,6 +7964,21 @@ non_mainline_contests:
   cms_ids: []
   next: ime-usp-1999
   sources:
+  - url: http://www.ime.usp.br/~cef/IImaratona/
+    roles:
+    - web
+  - url: http://www.ime.usp.br/~cef/IImaratona/m-senior.html
+    roles:
+    - standings
+    - winners
+    note: the winners by name, the teams by number
+    scope: Sênior
+  - url: http://www.ime.usp.br/~cef/IImaratona/m-junior.html
+    roles:
+    - standings
+    - winners
+    note: the winners by name, the teams by number
+    scope: Júnior
   - url: http://www.ime.usp.br/~cef/IImaratona/prova-senior.ps
     roles:
     - problemset
@@ -7932,8 +8008,17 @@ non_mainline_contests:
     - solutions
     as_of: '20070729074712'
     held_in: icpc-problem-archive/ime-usp-1998
-    note: 'the judges'' folder IImaratona/prova-senior/prog-testes/ (51 files: data, solutions); files
-      fetched one by one from the Wayback Machine 2026-12-10'
+    note: 'the judges'' folder IImaratona/prova-senior/prog-testes/ (51 files: data, solutions); files fetched
+      one by one from the Wayback Machine 2026-12-10'
+  - url: http://www.ime.usp.br/~cef/IImaratona/prova-junior/prog-testes/
+    roles:
+    - problemset
+    contains:
+    - data
+    - solutions
+    note: the judges' solutions and tests
+    scope: Júnior
+    held_in: icpc-problem-archive/ime-usp-1998
   problems:
     set: ime-usp-1998
   reason: outside the advancement hierarchy (the selection contest of the University of São Paulo's Institute
@@ -7943,6 +8028,16 @@ non_mainline_contests:
   cms_ids: []
   next: ime-usp-2000
   sources:
+  - url: http://ime.usp.br:80/~cef/IIImaratona/m-subsumm.txt
+    roles:
+    - scoreboard
+    as_of: '20080609031335'
+    note: the judging system's submission summary (attempts/solved per team and problem A-G, printed 1999-08-22),
+      on the IME-USP marathon pages
+  - url: http://www.ime.usp.br/~cef/IIImaratona/m-stand.html
+    roles:
+    - standings
+    as_of: '20080609082125'
   - url: http://www.ime.usp.br:80/~cef/IIImaratona/m-questoes.ps
     roles:
     - problemset
@@ -7950,12 +8045,6 @@ non_mainline_contests:
     - statement
     as_of: '20031119233257'
     note: statement document (ime-usp-1999.ps in the repo), on the IME-USP marathon pages
-  - url: http://ime.usp.br:80/~cef/IIImaratona/m-subsumm.txt
-    roles:
-    - scoreboard
-    as_of: '20080609031335'
-    note: the judging system's submission summary (attempts/solved per team and problem A-G, printed 1999-08-22),
-      on the IME-USP marathon pages
   - url: http://www.ime.usp.br/~cef/IIImaratona/m-sol/
     roles:
     - problemset
@@ -7963,8 +8052,8 @@ non_mainline_contests:
     - solutions
     as_of: '20090409181555'
     held_in: icpc-problem-archive/ime-usp-1999
-    note: 'the judges'' folder IIImaratona/m-sol/ (13 files: solutions); files fetched one by one from
-      the Wayback Machine 2026-12-10'
+    note: 'the judges'' folder IIImaratona/m-sol/ (13 files: solutions); files fetched one by one from the
+      Wayback Machine 2026-12-10'
   - url: http://www.ime.usp.br/~cef/IIImaratona/m-testes/
     roles:
     - problemset
