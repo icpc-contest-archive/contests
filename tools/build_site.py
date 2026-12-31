@@ -225,12 +225,12 @@ PRIVATE = ("provenance", "notes", "note")   # where data came from: kept in the 
 
 
 def public(o):
-    """A copy of catalogue data without its notes and provenance, for the published dumps."""
+    """A copy of catalogue data without its notes and provenance, and without the registration groups among a contest's
+    sites (`type: group`, never shown: ruling of 2026-12-31), for the published dumps."""
     if isinstance(o, dict):
-        return {k: public(v) for k, v in o.items() if k not in PRIVATE}
-    if isinstance(o, list):
-        return [public(x) for x in o]
-    return o
+        return {k: public([x for x in v if x.get("type") != "group"] if k == "sites" and isinstance(v, list) else v)
+                for k, v in o.items() if k not in PRIVATE}
+    return [public(x) for x in o] if isinstance(o, list) else o
 
 
 def stub(path: Path, target: str) -> None:

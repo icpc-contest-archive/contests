@@ -476,11 +476,13 @@ def main() -> int:
                 # the CMS's bookkeeping groups are not places and are not stored (ruling of 2026-12-12,
                 # tools/drop_administrative_sites_2026_12_12.py; DEFINITIONS.md, Locations)
                 err(f"{cid}: sites[{i}] is an administrative CMS group — not a place, not stored (ruling of 2026-12-12)")
+            if st.get("type") == "group" and not st.get("name"):
+                err(f"{cid}: sites[{i}] is a group without a name")
             loc = st.get("location")
             if loc is not None:
                 if loc not in nodes:
                     err(f"{cid}: sites[{i}].location {loc!r} does not resolve (locations.yaml)")
-                else:
+                elif st.get("type") != "group":
                     located = True
             if not (loc or st.get("name") or st.get("type")):
                 err(f"{cid}: sites[{i}] is empty")

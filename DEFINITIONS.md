@@ -151,7 +151,7 @@ not the calendar date.
   *the site moved, now at …*. An edition published on the new host has the new host as its address
   (ruling of 2026-12-02; first entry: seerc.icpc.global → seerc.euc.icpc.global).
 - `sites` — where the contest was held: `[{location: <locations.yaml node id>, name?, date?,
-  type?: online}]`, one entry per site (see *Locations*). The free-text
+  type?: online|group}]`, one entry per site (see *Locations*). The free-text
   `location` string stays alongside until `sites` covers every contest.
 - `provenance` — free-text lines recording where the entry's facts came from: where a
   date was read, proof that a contest with no results ran. Kept in the data, never shown
@@ -749,7 +749,11 @@ Australia) › **city** › **institution** (a university or other venue). Every
   node's name (`Perth Schools`, a division label, an unplaced institution).
 - `date` — the site's own date when it differs from the contest's (staggered sites).
 - `type` — `online` for teams competing remotely (with a location when the organising site is
-  known); a site without a type is a physical site.
+  known); `group` for a registration group that is not a place (ruling of 2026-12-31): a kind of
+  team ("Unofficial site", "Střední školy", Taiwan's categories A, B and C) or another contest or
+  an earlier round that the CMS files under this one. A group keeps its `name`, is never shown and
+  counts for nothing: neither as a place nor as a wanted venue. A site without a type is a
+  physical site.
 - **The CMS's administrative groups are not stored** (ruling of 2026-12-12: "We store locations,
   we don't care about administrative sites at all."). Its "Administrative Site Location", staff,
   guest, hidden-team, placeholder and registration groups, and the host groups it types
