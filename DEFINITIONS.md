@@ -451,8 +451,9 @@ simplification, and that is accepted.
 - **Results, a part only** — a result that covers only a part of the contest counts as what it
   gives in full: a partial scoreboard, standings or rankings as *winners*, a partial team list as
   nothing; `partly` then says a part of a higher level is held.
-- **Unconfirmed** — `unconfirmed: [date]`, `[place]`: a day we chose by rule or a place known only
-  from an announcement counts on the contest data ladder but never at its top level; what is wanted
+- **Unconfirmed** — `unconfirmed: [date]`, `[place]`: a day we chose by rule, or a place known only
+  from an announcement or assumed (the German contest's sites at the local universities; a city whose
+  host was the same before and after a gap: rulings of 2026-12-31), counts on the contest data ladder but never at its top level; what is wanted
   is then "the day, confirmed" or "the place, confirmed".
 - **A part of a set** — a set-level file with a `scope` that is not one of the contest's divisions
   does not make a component complete; a set whose components are complete but whose problem count

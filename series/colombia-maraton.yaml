@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_venues_multisite_2026_12_31.py.
+# Maintained in-repo; last bulk edit: tools/apply_venues_same_host_2026_12_31.py.
 series:
   id: colombia-maraton
   name: Colombia Maratón Nacional de Programación (ACIS/REDIS)
@@ -393,11 +393,11 @@ contests:
   - 1432
   sites:
   - location: co-bogota-andes
-  - location: co-bucaramanga
+  - location: co-bucaramanga-upb
   - location: co-cali
-  - location: co-manizales
-  - location: co-medellin
-  - location: co-barranquilla
+  - location: co-manizales-uam
+  - location: co-medellin-eafit
+  - location: co-barranquilla-norte
   parent: south-america-north-2012
   next: colombia-maraton-2013
   sources:
@@ -433,7 +433,13 @@ contests:
   provenance:
   - 'venues read from the held copy of the contest''s website, ''La sede de Bogotá compite en Uniandes'':
     Universidad de los Andes (2026-12-31)'
+  - 'venues assumed, not read: the same institution hosted the city in the nearest earlier and later editions
+    with a known venue (Fredrik, 2026-12-31): UPB (colombia-maraton-2011 and colombia-maraton-2024); UAM
+    (colombia-maraton-2011 and colombia-maraton-2024); EAFIT (colombia-maraton-2011 and colombia-maraton-2024);
+    Universidad del Norte (colombia-maraton-2011 and colombia-maraton-2024)'
   notes: 102 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)
+  unconfirmed:
+  - place
 - id: colombia-maraton-2013
   season: 2014
   name: 2013 Colombia - XXVII Maraton Nacional de Programacion ACIS / REDIS 2013
@@ -442,12 +448,12 @@ contests:
   cms_ids:
   - 1898
   sites:
-  - location: co-manizales
-  - location: co-barranquilla
-  - location: co-bucaramanga
+  - location: co-manizales-uam
+  - location: co-barranquilla-norte
+  - location: co-bucaramanga-upb
   - location: co-bogota
   - location: co-cali
-  - location: co-medellin
+  - location: co-medellin-eafit
   parent: south-america-north-2013
   next: colombia-maraton-2014
   sources:
@@ -483,7 +489,13 @@ contests:
     set: colombia-maraton-2013
   provenance:
   - date 2013-09-15 read from https://onlinejudge.org/contests/325-f88f7643/ (data scan 2026-11-23)
+  - 'venues assumed, not read: the same institution hosted the city in the nearest earlier and later editions
+    with a known venue (Fredrik, 2026-12-31): UAM (colombia-maraton-2011 and colombia-maraton-2024); Universidad
+    del Norte (colombia-maraton-2011 and colombia-maraton-2024); UPB (colombia-maraton-2011 and colombia-maraton-2024);
+    EAFIT (colombia-maraton-2011 and colombia-maraton-2024)'
   notes: 90 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)
+  unconfirmed:
+  - place
 - id: colombia-maraton-2014
   season: 2015
   name: 2014 Colombia - XXVIII Maraton Nacional de Programacion ACIS REDIS
@@ -492,14 +504,15 @@ contests:
   cms_ids:
   - 2451
   sites:
-  - location: co-medellin
-  - location: co-bucaramanga
-  - location: co-barranquilla
-  - location: co-manizales
+  - location: co-medellin-eafit
+  - location: co-bucaramanga-upb
+  - location: co-barranquilla-norte
+  - location: co-manizales-uam
   - location: co-cali
   - location: co-bogota
   unconfirmed:
   - date
+  - place
   parent: south-america-north-2014
   next: colombia-maraton-2015
   sources:
@@ -533,6 +546,10 @@ contests:
   - 'date 2014-09-07 (was 2014-09-06): the UVa online judge''s page for the contest is dated September
     7, 2014 (https://onlinejudge.org/contests/340-3bd1241d/); a third party''s page; the contest day is
     not confirmed (decision 38, 2026-11-26)'
+  - 'venues assumed, not read: the same institution hosted the city in the nearest earlier and later editions
+    with a known venue (Fredrik, 2026-12-31): EAFIT (colombia-maraton-2011 and colombia-maraton-2024);
+    UPB (colombia-maraton-2011 and colombia-maraton-2024); Universidad del Norte (colombia-maraton-2011
+    and colombia-maraton-2024); UAM (colombia-maraton-2011 and colombia-maraton-2024)'
 - id: colombia-maraton-2015
   season: 2016
   name: Colombia - XXIX Maraton Nacional de Programacion ACIS REDIS
@@ -541,12 +558,12 @@ contests:
   cms_ids:
   - 2815
   sites:
-  - location: co-barranquilla
-  - location: co-bucaramanga
+  - location: co-barranquilla-norte
+  - location: co-bucaramanga-upb
   - location: co-bogota
   - location: co-cali
-  - location: co-manizales
-  - location: co-medellin
+  - location: co-manizales-uam
+  - location: co-medellin-eafit
   parent: south-america-north-2015
   next: colombia-maraton-2016
   sources:
@@ -570,17 +587,24 @@ contests:
     url_checked: '2026-11-23'
   problems:
     set: colombia-maraton-2015
+  provenance:
+  - 'venues assumed, not read: the same institution hosted the city in the nearest earlier and later editions
+    with a known venue (Fredrik, 2026-12-31): Universidad del Norte (colombia-maraton-2011 and colombia-maraton-2024);
+    UPB (colombia-maraton-2011 and colombia-maraton-2024); UAM (colombia-maraton-2011 and colombia-maraton-2024);
+    EAFIT (colombia-maraton-2011 and colombia-maraton-2024)'
   notes: 101 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)
+  unconfirmed:
+  - place
 - id: colombia-maraton-2016
   season: 2017
   name: Colombia - XXX Maraton Nacional de Programacion ACIS REDIS
   date: '2016-09-17'
   location: Colombia
   sites:
-  - location: co-medellin
-  - location: co-manizales
-  - location: co-barranquilla
-  - location: co-bucaramanga
+  - location: co-medellin-eafit
+  - location: co-manizales-uam
+  - location: co-barranquilla-norte
+  - location: co-bucaramanga-upb
   - location: co-cali
   - location: co-bogota
   cms_ids:
@@ -605,9 +629,16 @@ contests:
     as_of: '20251012083003'
     url_state: live
     url_checked: '2026-11-23'
+  provenance:
+  - 'venues assumed, not read: the same institution hosted the city in the nearest earlier and later editions
+    with a known venue (Fredrik, 2026-12-31): EAFIT (colombia-maraton-2011 and colombia-maraton-2024);
+    UAM (colombia-maraton-2011 and colombia-maraton-2024); Universidad del Norte (colombia-maraton-2011
+    and colombia-maraton-2024); UPB (colombia-maraton-2011 and colombia-maraton-2024)'
   notes: 110 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)
   problems:
     set: colombia-maraton-2016
+  unconfirmed:
+  - place
 - id: colombia-maraton-2017
   season: 2018
   name: Colombia - XXXI Maraton Nacional de Programacion ACIS REDIS
@@ -616,12 +647,12 @@ contests:
   cms_ids:
   - 3454
   sites:
-  - location: co-bucaramanga
+  - location: co-bucaramanga-upb
   - location: co-cali
-  - location: co-manizales
-  - location: co-barranquilla
+  - location: co-manizales-uam
+  - location: co-barranquilla-norte
   - location: co-bogota
-  - location: co-medellin
+  - location: co-medellin-eafit
   parent: south-america-north-2017
   next: colombia-maraton-2018
   sources:
@@ -651,7 +682,14 @@ contests:
     url_checked: '2026-11-23'
   problems:
     set: colombia-maraton-2017
+  provenance:
+  - 'venues assumed, not read: the same institution hosted the city in the nearest earlier and later editions
+    with a known venue (Fredrik, 2026-12-31): UPB (colombia-maraton-2011 and colombia-maraton-2024); UAM
+    (colombia-maraton-2011 and colombia-maraton-2024); Universidad del Norte (colombia-maraton-2011 and
+    colombia-maraton-2024); EAFIT (colombia-maraton-2011 and colombia-maraton-2024)'
   notes: 123 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)
+  unconfirmed:
+  - place
 - id: colombia-maraton-2018
   season: 2019
   name: Colombia - XXXII Maraton Nacional de Programacion ACIS REDIS
@@ -662,10 +700,10 @@ contests:
   sites:
   - location: co-cartagena
   - location: co-cali
-  - location: co-manizales
-  - location: co-medellin
+  - location: co-manizales-uam
+  - location: co-medellin-eafit
   - location: co-bogota
-  - location: co-bucaramanga
+  - location: co-bucaramanga-upb
     date: '2018-09-14'
   parent: south-america-north-2018
   next: colombia-maraton-2019
@@ -702,7 +740,12 @@ contests:
     set: colombia-maraton-2018
   provenance:
   - date 2018-09-15 read from https://onlinejudge.org/contests/384-1338eeb6/ (data scan 2026-11-23)
+  - 'venues assumed, not read: the same institution hosted the city in the nearest earlier and later editions
+    with a known venue (Fredrik, 2026-12-31): UAM (colombia-maraton-2011 and colombia-maraton-2024); EAFIT
+    (colombia-maraton-2011 and colombia-maraton-2024); UPB (colombia-maraton-2011 and colombia-maraton-2024)'
   notes: 118 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)
+  unconfirmed:
+  - place
 - id: colombia-maraton-2019
   season: 2020
   name: Colombia - XXXIII Maraton Nacional de Programacion ACIS REDIS
@@ -711,11 +754,11 @@ contests:
   cms_ids:
   - 4249
   sites:
-  - location: co-bucaramanga
-  - location: co-medellin
+  - location: co-bucaramanga-upb
+  - location: co-medellin-eafit
   - location: co-cartagena
   - location: co-bogota
-  - location: co-manizales
+  - location: co-manizales-uam
   - location: co-cali
   parent: south-america-north-2019
   next: colombia-maraton-2020
@@ -738,7 +781,13 @@ contests:
     note: found by the data scan 2026-11-23 (icpc.global CMS standings, 119 rows)
   problems:
     set: colombia-maraton-2019
+  provenance:
+  - 'venues assumed, not read: the same institution hosted the city in the nearest earlier and later editions
+    with a known venue (Fredrik, 2026-12-31): UPB (colombia-maraton-2011 and colombia-maraton-2024); EAFIT
+    (colombia-maraton-2011 and colombia-maraton-2024); UAM (colombia-maraton-2011 and colombia-maraton-2024)'
   notes: 119 teams; from icpc-history master_contests (family ruling 2026-09-04; +series lineage)
+  unconfirmed:
+  - place
 - id: colombia-maraton-2020
   season: 2021
   name: Colombia - XXXIV Maraton Nacional de Programacion ACIS REDIS
@@ -817,10 +866,10 @@ contests:
   date: '2022-09-17'
   location: Colombia
   sites:
-  - location: co-medellin
-  - location: co-manizales
+  - location: co-medellin-eafit
+  - location: co-manizales-uam
   - location: co-cartagena
-  - location: co-bucaramanga
+  - location: co-bucaramanga-upb
   - location: co-cali
   - location: co-bogota
   cms_ids:
@@ -844,9 +893,15 @@ contests:
     archived:
     - colombia-maraton/colombia-maraton-2022/standings/api-20261113/standings.html
     note: added by url-hunt 2026-09-01 (round9-research)
+  provenance:
+  - 'venues assumed, not read: the same institution hosted the city in the nearest earlier and later editions
+    with a known venue (Fredrik, 2026-12-31): EAFIT (colombia-maraton-2011 and colombia-maraton-2024);
+    UAM (colombia-maraton-2011 and colombia-maraton-2024); UPB (colombia-maraton-2011 and colombia-maraton-2024)'
   notes: 105 teams; from icpc-history master_contests (family ruling 2026-09-04)
   problems:
     set: colombia-maraton-2022
+  unconfirmed:
+  - place
 - id: colombia-maraton-2023
   season: 2024
   name: 2023 ICPC Colombia - XXXVII Maraton Nacional de Programacion ACIS REDIS
@@ -857,10 +912,10 @@ contests:
   sites:
   - location: co-bogota
   - location: co-cali
-  - location: co-bucaramanga
+  - location: co-bucaramanga-upb
   - location: co-cartagena
-  - location: co-manizales
-  - location: co-medellin
+  - location: co-manizales-uam
+  - location: co-medellin-eafit
   parent: south-america-north-2023
   next: colombia-maraton-2024
   sources:
@@ -885,7 +940,13 @@ contests:
     as_of: '20251015212149'
     url_state: live
     url_checked: '2026-11-23'
+  provenance:
+  - 'venues assumed, not read: the same institution hosted the city in the nearest earlier and later editions
+    with a known venue (Fredrik, 2026-12-31): UPB (colombia-maraton-2011 and colombia-maraton-2024); UAM
+    (colombia-maraton-2011 and colombia-maraton-2024); EAFIT (colombia-maraton-2011 and colombia-maraton-2024)'
   notes: 107 teams; from icpc-history master_contests (family ruling 2026-09-04)
+  unconfirmed:
+  - place
 - id: colombia-maraton-2024
   season: 2025
   name: 2024 ICPC Colombia - XXXVIII Maraton Nacional de Programacion ACIS REDIS
