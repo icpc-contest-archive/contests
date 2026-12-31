@@ -603,7 +603,8 @@ several contests: NCPC + UKIEPC 2013, shared North American sets):
   only as a statement has a repo too, ruling of 2026-12-16), `count`, `complete`, and one of `full` /
   `partial` / `none` for each kind of material: `statement`, `data`, `solutions`,
   `package`, with `counts:` giving the exact number for kinds marked partial (`data: partial` with no
-  count: not every test of the jury is held, ruling 2026-12-21; it stays so when the set is packaged). These four say
+  count: not every test of the jury is held, ruling 2026-12-21). A set with a package for every problem is always
+  `full` for statement, data and solutions, wherever its tests come from (ruling 2026-12-31). These four say
   what the problem archive holds; what we hold from anywhere is the coverage record
   (*Coverage*).
   `count` is the number of *distinct* problems: a problem used in two divisions counts once

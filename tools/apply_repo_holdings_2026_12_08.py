@@ -7,9 +7,9 @@ For every problem set:
     for package when it is complete or verified; full when the number reaches the set's count); where the
     status.yaml lists no statement but statements/ holds the document for the whole set, statement is full.
 A partial statement stays partial where the set's problem list is not complete (`complete: false`, as nkp-1994).
-Data that is partial with no count stays so: somebody saw that not every test is held (the rest are generated
-at judging time), and a count of the problems with any test would say more than we know.
-Data that is partial by a count of problems becomes full when every problem has a package: a package holds its data.
+Data that is partial stays so while some problem has no package: somebody saw that not every test is held, and a
+count of the problems with any test would say more than we know. When every problem has a package it is full
+(ruling 2026-12-31).
 Sets that keep per-problem `have` rows get the same additions there.
 A holding the catalogue already records at a higher level is kept (a package known from the progress
 sheet that is not in the repo yet). Nothing else is touched. A second run changes nothing.
@@ -68,7 +68,7 @@ def main() -> int:
             old_counts = doc.get("counts") or {}
             for kind in KINDS:
                 old = doc.get(kind)
-                if kind == "data" and old == "partial" and new[kind] == "full" and not (kind in old_counts and new["package"] == "full"):
+                if kind == "data" and old == "partial" and new[kind] == "full" and "full" not in (new["package"], doc.get("package")):
                     new[kind] = old   # a problem with any test counts above; that not every input is held was checked by hand
                     if kind in old_counts:
                         counts[kind] = old_counts[kind]

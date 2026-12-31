@@ -71,7 +71,7 @@ def main() -> int:
         n += save(doc)
     for sid in PARTIAL:
         doc = load(sid)
-        if doc["data"] == "full":
+        if doc["data"] == "full" and doc.get("package") != "full":   # a packaged set is always full (ruling 2026-12-31)
             doc["data"] = "partial"
             doc.setdefault("provenance", []).append("data: partial, not full: the packages do not hold every test input, the rest are generated "
                                                     f"at judging time ({DAY})")
