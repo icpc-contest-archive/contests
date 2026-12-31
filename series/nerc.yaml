@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/enrich_from_archive.py.
+# Maintained in-repo; last bulk edit: tools/apply_venues_multisite_2026_12_31.py.
 series:
   id: nerc
   name: ICPC Northern Eurasia Finals
@@ -249,7 +249,7 @@ contests:
   - location: kz-almaty
   - location: ge-tbilisi
   - location: ru-barnaul
-  - location: ru-saint-petersburg
+  - location: ru-saint-petersburg-itmo
   parent: wf-2019
   next: nerc-2019
   sources:
@@ -460,6 +460,9 @@ contests:
     url_checked: '2026-12-14'
   problems:
     set: nerc-2018
+  provenance:
+  - 'venues read from the held copy of the contest''s website, the schedule: ''All events will take place
+    at'' ITMO University: ITMO University (2026-12-31)'
 - id: nerc-2019
   season: 2020
   name: 2019 Northern Eurasia Finals
@@ -470,7 +473,7 @@ contests:
   sites:
   - location: kz-almaty
   - location: ge-tbilisi
-  - location: ru-saint-petersburg
+  - location: ru-saint-petersburg-history-park
   - location: ru-barnaul
   parent: wf-2020
   next: nerc-2020
@@ -669,6 +672,9 @@ contests:
     url_checked: '2026-12-12'
   problems:
     set: nerc-2019
+  provenance:
+  - 'venues read from the held copy of the contest''s website, ''All events will take place at History
+    Park "Russia - My History"'': History Park "Russia - My History" (2026-12-31)'
 - id: nerc-2020
   season: 2021
   name: 2020-2021 Northern Eurasia Finals Offline
@@ -677,7 +683,7 @@ contests:
   cms_ids:
   - 4586
   sites:
-  - location: ru-saint-petersburg
+  - location: ru-saint-petersburg-history-park
   - location: by-minsk
   - location: ge-tbilisi
   - location: lv-riga
@@ -862,6 +868,8 @@ contests:
     and held both rounds
   - website http://nerc.itmo.ru/information/index.html pinned to the Wayback snapshot of 2021-04-22, which
     shows this edition (read 2026-11-25; decision 26)
+  - 'venues read from the held copy of the contest''s website, ''All events will take place at History
+    Park "Russia - My History"'' (3-4 April 2021): History Park "Russia - My History" (2026-12-31)'
   notes: Online & offline (problem archive sheet)
 - id: nerc-2021
   season: 2022
@@ -874,13 +882,13 @@ contests:
   - location: ge-tbilisi
     name: Southern Caucasus Group
     date: '2022-07-02'
-  - location: kz-almaty
+  - location: kz-almaty-kbtu
   - location: ru-barnaul
     name: Siberian Group
-  - location: ru-saint-petersburg
+  - location: ru-saint-petersburg-mts-live-hall
   - location: by-minsk
     date: '2022-04-13'
-  - location: am-yerevan
+  - location: am-yerevan-ysu
     date: '2022-04-13'
   parent: wf-2022
   next: nerc-2022
@@ -1096,6 +1104,10 @@ contests:
     set: nerc-2021
   provenance:
   - date 2022-04-13 read from https://neerc.ifmo.ru/archive/2021/nerc-2021-statement.pdf (data scan 2026-11-23)
+  - 'venues read from the held copy of the contest''s website, the schedule of the finals, city by city:
+    ''all events will take place at …'' (12-13 April 2022; the page is held with moscow-2021; the hall
+    was then called Tinkoff Arena): MTS Live Hall, Kazakh-British Technical University, Yerevan State
+    University (2026-12-31)'
 - id: nerc-2022
   season: 2023
   name: 2022 ICPC Northern Eurasia Finals
@@ -1104,7 +1116,7 @@ contests:
   sites:
   - location: ru-barnaul
     name: Siberian Group
-  - location: ru-saint-petersburg
+  - location: ru-saint-petersburg-mts-live-hall
   - location: ge-tbilisi
     name: Southern Caucasus Group
   - location: kz-almaty
@@ -1313,18 +1325,21 @@ contests:
     url_checked: '2026-12-14'
   problems:
     set: nerc-2022
+  provenance:
+  - 'venues read from the held copy of the contest''s website, the schedule: ''all events will take place
+    at M1 Arena (M1), Primorsky pr, 80'' (the page is held with north-russia-2022): MTS Live Hall (2026-12-31)'
 - id: nerc-2023
   season: 2024
   name: 2023 ICPC Northern Eurasia Finals
   date: '2023-12-13'
   location: Administrative Site Location; Kutaisi; Astana; St Petersburg; Novosibirsk
   sites:
-  - location: ge-kutaisi
+  - location: ge-kutaisi-atsu
     name: Georgia
-  - location: ru-saint-petersburg
-  - location: kz-astana
+  - location: ru-saint-petersburg-mts-live-hall
+  - location: kz-astana-it-university
     name: Kazakhstan
-  - location: ru-novosibirsk
+  - location: ru-novosibirsk-nsu
     name: Siberian Group
   cms_ids:
   - 7724
@@ -1533,6 +1548,9 @@ contests:
   provenance:
   - 'site Astana (was Kazakhstan, the country): the statements'' page header names St. Petersburg, Novosibirsk,
     Astana, Kutaisi (https://nerc.icpc.global/archive/2023/nef-2023-statement.pdf) (decision 33, 2026-11-25)'
+  - 'venues read from the held copy of the contest''s website, the schedule of the finals, city by city:
+    ''all events will take place at …'': MTS Live Hall, Novosibirsk State University, Astana IT University,
+    Akaki Tsereteli State University (2026-12-31)'
 - id: nerc-2024
   season: 2025
   name: 2024 ICPC Northern Eurasia Finals
@@ -1541,12 +1559,12 @@ contests:
   cms_ids:
   - 8884
   sites:
-  - location: kz-astana
+  - location: kz-astana-it-university
     name: Kazakhstan
-  - location: ru-novosibirsk
+  - location: ru-novosibirsk-nsu
     name: Siberian Group
-  - location: ru-saint-petersburg
-  - location: ge-tbilisi
+  - location: ru-saint-petersburg-mts-live-hall
+  - location: ge-tbilisi-seu
     name: Georgia
   parent: wf-2025
   next: nerc-2025
@@ -1751,6 +1769,9 @@ contests:
   provenance:
   - location St. Petersburg, Novosibirsk, Astana, Tbilisi read from http://nerc.itmo.ru/archive/2024/nef-2024-statement.pdf
     (description round 2026-11-16; placed 2026-12-10)
+  - 'venues read from the held copy of the contest''s website, the schedule of the finals, city by city:
+    ''all events will take place at …'' (Saint Petersburg by its address, Primorsky pr, 80): MTS Live
+    Hall, Novosibirsk State University, Astana IT University, Georgian National University SEU (2026-12-31)'
 - id: nerc-2025
   season: 2026
   name: 2025 ICPC Northern Eurasia Finals
@@ -1759,10 +1780,10 @@ contests:
   cms_ids:
   - 9152
   sites:
-  - location: ru-novosibirsk
+  - location: ru-novosibirsk-nsu
     name: Siberian Group
   - location: ru-saint-petersburg
-  - location: ge-tbilisi
+  - location: ge-tbilisi-alte
     name: South Caucasus
   - location: kz-almaty
     name: Central Asia
@@ -1985,16 +2006,18 @@ contests:
     headed ''ICPC 2025—2026, NERC — Northern Eurasia Finals'' has the status line ''over, frozen'' and
     403 cells shown as a question mark with a number instead of a result, in 265 of the 318 team rows
     (description round run12-2026-12-12, second reading; applied 2026-12-14)'
+  - 'venues read from the held copy of the contest''s website, the schedule of the finals, city by city:
+    ''all events will take place at …'': Novosibirsk State University, Alte University (2026-12-31)'
 - id: nerc-2026
   season: 2027
   name: 2026 ICPC Northern Eurasia Finals
   sites:
-  - location: ru-novosibirsk
+  - location: ru-novosibirsk-nsu
     name: Siberian Group
-  - location: ru-saint-petersburg
-  - location: ge-tbilisi
+  - location: ru-saint-petersburg-daa-expo
+  - location: ge-tbilisi-skillwill
     name: South Caucasus
-  - location: kz-almaty
+  - location: kz-almaty-kaznu
     name: Central Asia
   cms_ids:
   - 9779
@@ -2029,5 +2052,8 @@ contests:
   provenance:
   - 'ran on 2026-12-13: date and location from the statements (https://nerc.itmo.ru/archive/2026/nef-2026-statement.pdf,
     headed ''St. Petersburg, Novosibirsk, Almaty, Tbilisi, December 13th, 2026''), 2026-12-14'
+  - 'venues read from the held copy of the contest''s website, the schedule of the finals, city by city:
+    ''all events will take place at …'' (the page is held with armenia-2026 and others): DAA Expo, Novosibirsk
+    State University, Al-Farabi Kazakh National University, SKILLWILL Swiss College (2026-12-31)'
   problems:
     set: nerc-2026
