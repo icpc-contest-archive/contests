@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_hunt_captures_2027_01_01.py.
+# Maintained in-repo; last bulk edit: tools/apply_hunt_captures_2_2027_01_01.py.
 series:
   id: hungary
   name: ICPC Hungarian Programming Contest
@@ -496,18 +496,14 @@ contests:
     url_state: replaced
     url_checked: '2026-11-23'
     note: added by url-hunt 2026-09-01 (wave3-elte)
-  - url: https://acm.ngg.hu/v.html
-    roles:
-    - scoreboard
-    note: linked from the organisers' notice of 25 October 2016 as the results; not read yet (2027-01-01)
-    url_state: dead
-    url_checked: '2027-01-01'
   problems:
     set: hungary-2016
   provenance:
   - 'source replaced: https://versenyek.inf.elte.hu/2016/ (was web) is the yearly news archive of all
     of ELTE''s competitions; the posts about this contest inside it are cited instead: https://versenyek.inf.elte.hu/2016/10/04/acm-verseny-2016/
     (decision 29, 2026-11-25)'
+  - 'source https://acm.ngg.hu/v.html removed 2027-01-01: linked as the results of 2016, but its only
+    snapshot, 2017-10-11, is set up for the contest of 2017'
 - id: hungary-2017
   season: 2018
   name: 2017 Hungarian ACM Programming Contest
@@ -523,6 +519,18 @@ contests:
   - url: https://versenyek.inf.elte.hu/versenyek/orszagos-acm-verseny/acm2017/
     roles:
     - web
+  - url: https://acm.ngg.hu/v.html
+    roles:
+    - problemset
+    contains:
+    - names
+    as_of: '20171011213229'
+    url_state: dead
+    url_checked: '2027-01-01'
+    note: '''Hungarian ACM 2017. - Contest'', a uHunt virtual contest: 11 UVa problem numbers, 39 accounts,
+      team names of ELTE; a script drew the board, so the copy has no result (2027-01-01)'
+  problems:
+    set: hungary-2017
 - id: hungary-2018
   season: 2019
   name: 2018 Hungarian Programming Contest
@@ -594,7 +602,7 @@ contests:
     archived:
     - hungary/hungary-2022/scoreboard/2026-04-16-archive/2022-icpc-hungarian-programming-contest-2022.html
     - hungary/hungary-2022/scoreboard/20261020-live-e53ae157/page.html
-    url_state: dead
+    url_state: unknown
     url_checked: '2026-11-23'
   - url: https://versenyek.inf.elte.hu/2022/10/18/icpc-beszamolo/
     roles:
