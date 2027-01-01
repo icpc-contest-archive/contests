@@ -261,7 +261,8 @@ this edition, hold what its role says, and say with `scope` when it covers only 
 - `winners` (ruling of 2026-12-05): the champion, or the top few places (fewer than 10), with `scope`
   (`champion`, `top 3`). A medal list of the top places is `winners`. It is a result, below
   `rankings` on the ladder: it says who won, not how the field ended. One university's own placings
-  (a team-history page) are a `report`, not a result list; an unordered list of the teams that
+  (a team-history page) are a `report`, not a result list, unless its team came first: then the page
+  names the champion and is `winners` (ruling of 2027-01-01). An unordered list of the teams that
   advanced is `teams`.
 - A board that mixes outside participants (virtual, unofficial, practice) with the official teams is a
   results source only when the official teams can be told apart on the page.
