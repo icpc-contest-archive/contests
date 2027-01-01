@@ -6,7 +6,7 @@ packages. Run after tools/apply_url_states.py with the day's reports.
 - https://acm.ngg.hu/v.html is a live page that showed the running contest: its one snapshot is of the contest of 2017. It sets up
   a uHunt virtual contest and names 11 UVa problems and the teams, so it gives hungary-2017 its problem list (all reused), no result;
 - uHunt's pages of 2012 and 2013 stay empty in a browser too;
-- Dropbox no longer serves the seven files of Taiwan directly: the addresses are not checked;
+- Dropbox shows an error page for the seven files of Taiwan, in Fredrik's browser too, and the Wayback Machine refuses to list them: dead;
 - nwerc-2026: fully packaged (Fredrik, 2026-12-31: packaged sets are always full); short name haveyoubeen from the package.
 A second run changes nothing.
 """
@@ -69,8 +69,10 @@ def main() -> int:
         for s in c.get("sources") or []:
             if s["url"].startswith("https://2026.nwerc.eu/nwerc2026-pr") and s["url"].endswith(".zip"):
                 s["held_in"] = "icpc-problem-archive/nwerc-2026"
-            if "www.dropbox.com/s/" in s["url"] and cid.startswith("taiwan-ncpc") and "Dropbox" not in s["note"]:
-                s["note"] = NOT_READ.sub("", s["note"]) + "; Dropbox did not serve the file to our browser on 2027-01-01"
+            if "www.dropbox.com/s/" in s["url"] and cid.startswith("taiwan-ncpc"):
+                if "error page" not in s["note"]:
+                    s["note"] = NOT_READ.sub("", s["note"]).replace("; Dropbox did not serve the file to our browser on 2027-01-01", "") + "; Dropbox shows an error page (2027-01-01)"
+                s.update(url_state="dead", url_checked="2027-01-01")
             if s["url"].startswith("https://drive.google.com/") and cid.startswith("taiwan-ncpc") and s.get("url_state") == "replaced":
                 s["url_state"] = "live"   # the address is a viewer; the file behind it is the board
             if s["url"].startswith("https://domjudge.cms.inf.elte.hu/") and s.get("url_state") == "dead":
