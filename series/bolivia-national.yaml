@@ -1,4 +1,4 @@
-# Maintained in-repo; last bulk edit: tools/apply_venues_same_host_2026_12_31.py.
+# Maintained in-repo; last bulk edit: tools/apply_held_sites_2027_01_01.py.
 series:
   id: bolivia-national
   name: Competencia Boliviana de Programación
@@ -48,6 +48,13 @@ contests:
     - web
     url_state: live
     url_checked: '2026-11-14'
+  - url: http://www.icpc-bolivia.edu.bo/resultados/fase_1_Bolivia_2009/clasificados_final_2009.html
+    roles:
+    - teams
+    scope: teams advancing to the final
+    as_of: '20131225221045'
+    note: 'found in the held website copy of bolivia-national-2009 (2027-01-01): the teams that qualified
+      from the first phase, per department'
   notes: 94 teams; from icpc-history master_contests (family ruling 2026-09-04)
   provenance:
   - website http://www.icpc-bolivia.edu.bo/ pinned to the Wayback snapshot of 2009-09-04, which shows
@@ -424,6 +431,15 @@ contests:
     url_checked: '2026-11-23'
     archived:
     - bolivia-national/bolivia-national-2011/scoreboard/20111026-wayback-e698f2d7/Yacuiba-final.html
+  - url: http://www.icpc-bolivia.edu.bo/datasets/ICPC-Bolivia-dataset-2011.zip
+    roles:
+    - problemset
+    contains:
+    - statement
+    - data
+    as_of: '20120130071405'
+    note: 'found in the held website copy of bolivia-national-2011 (2027-01-01): ''Nacional de Programación
+      Bolivia'', 24 September 2011: the seven problems with data, and the warm-up'
   provenance:
   - date 2011-09-24 read from http://www.icpc-bolivia.edu.bo/index.html (Wayback 20111026012819) (data
     scan 2026-11-23)
@@ -432,6 +448,8 @@ contests:
   - site UDABOL, Santa Cruz de la Sierra (had been placed under a Brazilian town named Santa Cruz); the
     site's own name in the CMS says which is meant (decision 33, 2026-11-25)
   notes: 166 teams; from icpc-history master_contests (family ruling 2026-09-04)
+  problems:
+    set: bolivia-national-2011
 - id: bolivia-national-2012
   season: 2013
   name: 2012 Bolivia Preliminary Contest
